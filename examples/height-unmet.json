@@ -1,0 +1,87 @@
+{
+  "schema": "mechanica.modules/0.6",
+  "title": "高度承诺不足 · 反例",
+  "units": "mm",
+  "datum": {
+    "axis": "Z",
+    "origin": [
+      0,
+      0,
+      180
+    ]
+  },
+  "nodes": [
+    {
+      "id": "lift",
+      "op": "translate",
+      "from": "root:datum",
+      "params": {
+        "range": [
+          -60,
+          85
+        ]
+      }
+    },
+    {
+      "id": "base",
+      "op": "mount",
+      "from": "lift:carriage",
+      "params": {}
+    },
+    {
+      "id": "reach",
+      "op": "extend",
+      "from": "base:seat",
+      "params": {
+        "length": 32
+      }
+    },
+    {
+      "id": "table",
+      "op": "surface",
+      "from": "reach:seat",
+      "params": {
+        "width": 96,
+        "depth": 54
+      }
+    }
+  ],
+  "goals": [
+    {
+      "port": "table:work",
+      "require": {
+        "normal": "Z",
+        "datumRange": [
+          120,
+          275
+        ],
+        "travel": [
+          -60,
+          85
+        ],
+        "yaw": [
+          0,
+          0
+        ],
+        "width": 96,
+        "depth": 54,
+        "error": 0.28,
+        "angularError": 0.12,
+        "clearance": 0.4
+      }
+    }
+  ],
+  "workspace": [
+    125,
+    110,
+    360
+  ],
+  "policy": {
+    "allow": [
+      "cut",
+      "purchased"
+    ],
+    "budgetCNY": 275,
+    "maxSetupDirections": 0
+  }
+}

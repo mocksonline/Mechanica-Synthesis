@@ -2,6 +2,18 @@
 
 AI-oriented mechanical design synthesis: compile compact functional requirements into cost-aware, checkable mechanical assemblies. Software prototype, **not a fabrication release**.
 
+## v0.6: composable functional modules
+
+A typed module graph connects a datum, motion guide, mount, optional structural extension and work surface. It enumerates compatible implementations, validates the requested output promises, and forwards only eligible assemblies to the existing CAD compiler. The original v0.5 positioning stop and an independent vertical positioning surface reuse the same modules.
+
+```sh
+node src/compose-cli.mjs examples/height-modules.json out-height
+node src/serve.mjs out-height/cad
+node src/compose-cli.mjs examples/height-unmet.json out-height-fail  # expected exit 4
+```
+
+[中文模块组合说明](MODULES-zh.md). 64 regression tests, four browser examples, and two rejected cases were independently replayed. A serial graph with a translation and optional rotation is supported; closed loops, load, locking, fall protection and rigorous interval tolerance remain unverified.
+
 ## v0.5: function-graph lowering (positioning-stop family)
 
 Declare the functional face, linear travel, optional rotation, workspace, tolerance and manufacturing policy; the compiler generates candidate part/port assemblies, compares illustrative costs and worst-case error budgets, then calls the generic assembly and CAD verifiers. It currently implements a single reusable positioning-stop function family, not arbitrary mechanism synthesis.

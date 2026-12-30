@@ -2,6 +2,17 @@
 
 AI-oriented mechanical design synthesis: compile compact functional requirements into cost-aware, checkable mechanical assemblies. Software prototype, **not a fabrication release**.
 
+## v0.3: general assembly intent IR (experimental)
+
+The new independent `mechanica.assembly/0.3` entry point compiles inherited part/port definitions, unit-explicit parameters, fixed/prismatic/revolute joints and shared affine drivers into a deterministic placement plan. It detects underconstraint, redundant constraints and conflicts; a bounded manufacturing-route enumeration accounts for process and setup costs. Conservative adaptive OBB interval checks detect between-waypoint collisions in solid-box examples; unresolved contact or enclosure overlap cannot pass. It currently supports rooted directed assembly trees, not a closed-loop inverse solver or arbitrary B-rep continuous collision proof. Actual general CAD export and interactive motion display remain in development. The working bookbinding CAD demonstration remains separate.
+
+```sh
+node src/assembly-cli.mjs examples/index-stage.json plan.json
+node src/assembly-cli.mjs examples/index-stage-collision.json collision.json  # expected exit 4
+```
+
+[中文装配语言说明](README-assembly-zh.md). The good example was independently replayed with 129 samples and 84 pair-interval separation certificates. The adversarial example detected a collision between supplied waypoints at segment 0, t=0.625. All 46 repository tests pass.
+
 ## v0.2: bookbinding fixture demonstration
 
 This is a deliberately constrained compiler, not a general-purpose mechanical CAD system.

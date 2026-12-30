@@ -1,0 +1,1260 @@
+{
+  "schema": "mechanica.plan/0.3",
+  "status": "fail",
+  "units": {
+    "length": "mm",
+    "angle": "deg",
+    "matrix": "column-major"
+  },
+  "parameters": {
+    "gap": 2,
+    "blockZ": 12,
+    "length": 350,
+    "reach": 130
+  },
+  "kinematics": {
+    "independentDrivers": 2,
+    "grounded": [
+      "rail",
+      "stop"
+    ],
+    "joints": [
+      {
+        "id": "track",
+        "kind": "prismatic",
+        "from": "rail:guide",
+        "to": "slide:guide",
+        "driver": "stroke"
+      },
+      {
+        "id": "hinge",
+        "kind": "revolute",
+        "from": "slide:pivot",
+        "to": "pointer:pivot",
+        "driver": "turn"
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "id": "stroke",
+      "range": [
+        -130,
+        130
+      ],
+      "value": 0,
+      "unit": "mm"
+    },
+    {
+      "id": "turn",
+      "range": [
+        0,
+        180
+      ],
+      "value": 90,
+      "unit": "deg"
+    }
+  ],
+  "nominal": {
+    "status": "pass",
+    "q": {
+      "stroke": 0,
+      "turn": 90
+    },
+    "placement": [
+      {
+        "id": "rail",
+        "component": "demo-MGN12-rail",
+        "geometry": "solidBox",
+        "size": [
+          350,
+          20,
+          10
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "ports": [
+          {
+            "id": "top",
+            "kind": "datum",
+            "role": "functional_face",
+            "origin": [
+              0,
+              0,
+              5
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "linear_rail",
+            "origin": [
+              0,
+              0,
+              12
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "id": "slide",
+        "component": "demo-MGN12-block",
+        "geometry": "solidBox",
+        "size": [
+          20,
+          18,
+          10
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          12,
+          1
+        ],
+        "origin": [
+          0,
+          0,
+          12
+        ],
+        "ports": [
+          {
+            "id": "top",
+            "kind": "datum",
+            "role": "functional_face",
+            "origin": [
+              0,
+              0,
+              17
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "linear_block",
+            "origin": [
+              0,
+              0,
+              12
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bottom",
+            "kind": "datum",
+            "role": "functional_face",
+            "origin": [
+              0,
+              0,
+              7
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "id": "pivot",
+            "kind": "pin",
+            "origin": [
+              0,
+              0,
+              21
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pointer",
+        "geometry": "solidBox",
+        "size": [
+          44,
+          4,
+          4
+        ],
+        "center": [
+          20,
+          0,
+          0
+        ],
+        "matrix": [
+          6.123233995736766e-17,
+          1,
+          0,
+          0,
+          -1,
+          6.123233995736766e-17,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          21,
+          1
+        ],
+        "origin": [
+          0,
+          0,
+          21
+        ],
+        "ports": [
+          {
+            "id": "pivot",
+            "kind": "pin",
+            "origin": [
+              0,
+              0,
+              21
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "id": "tip",
+            "kind": "datum",
+            "origin": [
+              2.5717582782094417e-15,
+              42,
+              21
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stop",
+        "geometry": "solidBox",
+        "size": [
+          4,
+          4,
+          4
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -47,
+          0,
+          12,
+          1
+        ],
+        "origin": [
+          -47,
+          0,
+          12
+        ],
+        "ports": []
+      }
+    ],
+    "checks": [
+      {
+        "id": "slide_clearance",
+        "kind": "plane",
+        "distance": 2,
+        "residual": 0,
+        "tolerance": 0.1,
+        "angleError": 0,
+        "angleToleranceDeg": 0.05,
+        "status": "pass"
+      },
+      {
+        "id": "track_axis",
+        "kind": "coaxial",
+        "distance": 0,
+        "residual": 0,
+        "tolerance": 0.1,
+        "angleError": 0,
+        "angleToleranceDeg": 0.05,
+        "status": "pass"
+      },
+      {
+        "id": "flat",
+        "kind": "parallel",
+        "distance": 0,
+        "residual": 0,
+        "tolerance": 0.1,
+        "angleError": 0,
+        "angleToleranceDeg": 0.05,
+        "status": "pass"
+      },
+      {
+        "id": "radius",
+        "kind": "distance",
+        "distance": 42,
+        "residual": 0,
+        "tolerance": 0.01,
+        "angleError": 0,
+        "angleToleranceDeg": 0.05,
+        "status": "pass"
+      }
+    ],
+    "interference": {
+      "status": "pass",
+      "hits": [],
+      "unresolved": []
+    },
+    "checkStatus": "pass"
+  },
+  "motion": {
+    "status": "fail",
+    "path": [
+      {
+        "stroke": -130,
+        "turn": 0
+      },
+      {
+        "stroke": 0,
+        "turn": 90
+      },
+      {
+        "stroke": 130,
+        "turn": 180
+      }
+    ],
+    "maxSamples": 513,
+    "maxDepth": 12,
+    "samples": 129,
+    "provenIntervals": 86,
+    "hits": [
+      {
+        "a": "slide",
+        "b": "stop",
+        "segment": 0,
+        "t": 0.625,
+        "q": {
+          "stroke": -48.75,
+          "turn": 56.25
+        },
+        "projectionOverlap": 7,
+        "method": "solidBox SAT"
+      }
+    ],
+    "unresolved": [],
+    "sampledConstraintFailures": [],
+    "scope": "Piecewise-linear driver path only. Separation via midpoint SAT axis and conservative point-speed bounds. Only solid boxes confirm overlap. Envelope overlap, touching or exhausted budget cannot prove clearance. Functional checks sampled only; no tolerance, load or manufacturing proof."
+  },
+  "manufacturing": {
+    "status": "pass",
+    "selected": {
+      "id": "pointer=printed|rail=stock|slide=milled|stop=cut",
+      "selections": [
+        {
+          "part": "pointer",
+          "route": "printed",
+          "process": "fdm"
+        },
+        {
+          "part": "rail",
+          "route": "stock",
+          "process": "purchased"
+        },
+        {
+          "part": "slide",
+          "route": "milled",
+          "process": "cnc"
+        },
+        {
+          "part": "stop",
+          "route": "cut",
+          "process": "cut"
+        }
+      ],
+      "total_cost": 85.62,
+      "accepted": true,
+      "reasons": [],
+      "costs": [
+        {
+          "name": "pointer",
+          "op": "fdm",
+          "cost": 0
+        },
+        {
+          "name": "FDM material",
+          "cost": 0.02,
+          "quantity": 0.5,
+          "op": "fdm_print",
+          "part": "pointer"
+        },
+        {
+          "name": "FDM machine time",
+          "cost": 1.6,
+          "quantity": 10,
+          "op": "fdm_print",
+          "part": "pointer"
+        },
+        {
+          "name": "FDM postprocessing",
+          "cost": 1,
+          "quantity": 2,
+          "op": "labor",
+          "part": "pointer"
+        },
+        {
+          "name": "rail",
+          "op": "purchased",
+          "cost": 48
+        },
+        {
+          "name": "slide",
+          "op": "cnc",
+          "cost": 10
+        },
+        {
+          "name": "stop",
+          "op": "cut",
+          "cost": 4
+        },
+        {
+          "name": "Plate through holes on one face",
+          "cost": 3,
+          "quantity": 2,
+          "op": "drill_face"
+        },
+        {
+          "name": "Plate machining setup",
+          "op": "setup",
+          "process": "drill_face",
+          "quantity": 1,
+          "cost": 18
+        }
+      ],
+      "sideFeatures": 0,
+      "setupGroups": [
+        {
+          "key": "drill_face|flat_plate|+Z|slide",
+          "process": "drill_face",
+          "stock": "flat_plate",
+          "normal": "+Z",
+          "fixture": "slide",
+          "parts": [
+            "slide"
+          ],
+          "fee": 18
+        }
+      ]
+    },
+    "candidates": [
+      {
+        "id": "pointer=printed|rail=side|slide=milled|stop=cut",
+        "selections": [
+          {
+            "part": "pointer",
+            "route": "printed",
+            "process": "fdm"
+          },
+          {
+            "part": "rail",
+            "route": "side",
+            "process": "profile"
+          },
+          {
+            "part": "slide",
+            "route": "milled",
+            "process": "cnc"
+          },
+          {
+            "part": "stop",
+            "route": "cut",
+            "process": "cut"
+          }
+        ],
+        "total_cost": 75.62,
+        "accepted": false,
+        "reasons": [
+          {
+            "code": "FEATURE_NOT_ALLOWED",
+            "message": "Profile side features exceed the permitted count",
+            "required": 2,
+            "allowed": 0
+          }
+        ],
+        "costs": [
+          {
+            "name": "pointer",
+            "op": "fdm",
+            "cost": 0
+          },
+          {
+            "name": "FDM material",
+            "cost": 0.02,
+            "quantity": 0.5,
+            "op": "fdm_print",
+            "part": "pointer"
+          },
+          {
+            "name": "FDM machine time",
+            "cost": 1.6,
+            "quantity": 10,
+            "op": "fdm_print",
+            "part": "pointer"
+          },
+          {
+            "name": "FDM postprocessing",
+            "cost": 1,
+            "quantity": 2,
+            "op": "labor",
+            "part": "pointer"
+          },
+          {
+            "name": "rail",
+            "op": "profile",
+            "cost": 8
+          },
+          {
+            "name": "slide",
+            "op": "cnc",
+            "cost": 10
+          },
+          {
+            "name": "stop",
+            "op": "cut",
+            "cost": 4
+          },
+          {
+            "name": "Plate through holes on one face",
+            "cost": 3,
+            "quantity": 2,
+            "op": "drill_face"
+          },
+          {
+            "name": "Profile side drilling",
+            "cost": 6,
+            "quantity": 2,
+            "op": "profile_side_drill"
+          },
+          {
+            "name": "Plate machining setup",
+            "op": "setup",
+            "process": "drill_face",
+            "quantity": 1,
+            "cost": 18
+          },
+          {
+            "name": "Profile side setup",
+            "op": "setup",
+            "process": "profile_side_drill",
+            "quantity": 1,
+            "cost": 24
+          }
+        ],
+        "sideFeatures": 2,
+        "setupGroups": [
+          {
+            "key": "profile_side_drill|profile|+Y|rail",
+            "process": "profile_side_drill",
+            "stock": "profile",
+            "normal": "+Y",
+            "fixture": "rail",
+            "parts": [
+              "rail"
+            ],
+            "fee": 24
+          },
+          {
+            "key": "drill_face|flat_plate|+Z|slide",
+            "process": "drill_face",
+            "stock": "flat_plate",
+            "normal": "+Z",
+            "fixture": "slide",
+            "parts": [
+              "slide"
+            ],
+            "fee": 18
+          }
+        ]
+      },
+      {
+        "id": "pointer=printed|rail=side|slide=stock|stop=cut",
+        "selections": [
+          {
+            "part": "pointer",
+            "route": "printed",
+            "process": "fdm"
+          },
+          {
+            "part": "rail",
+            "route": "side",
+            "process": "profile"
+          },
+          {
+            "part": "slide",
+            "route": "stock",
+            "process": "purchased"
+          },
+          {
+            "part": "stop",
+            "route": "cut",
+            "process": "cut"
+          }
+        ],
+        "total_cost": 84.62,
+        "accepted": false,
+        "reasons": [
+          {
+            "code": "FEATURE_NOT_ALLOWED",
+            "message": "Profile side features exceed the permitted count",
+            "required": 2,
+            "allowed": 0
+          }
+        ],
+        "costs": [
+          {
+            "name": "pointer",
+            "op": "fdm",
+            "cost": 0
+          },
+          {
+            "name": "FDM material",
+            "cost": 0.02,
+            "quantity": 0.5,
+            "op": "fdm_print",
+            "part": "pointer"
+          },
+          {
+            "name": "FDM machine time",
+            "cost": 1.6,
+            "quantity": 10,
+            "op": "fdm_print",
+            "part": "pointer"
+          },
+          {
+            "name": "FDM postprocessing",
+            "cost": 1,
+            "quantity": 2,
+            "op": "labor",
+            "part": "pointer"
+          },
+          {
+            "name": "rail",
+            "op": "profile",
+            "cost": 8
+          },
+          {
+            "name": "slide",
+            "op": "purchased",
+            "cost": 40
+          },
+          {
+            "name": "stop",
+            "op": "cut",
+            "cost": 4
+          },
+          {
+            "name": "Profile side drilling",
+            "cost": 6,
+            "quantity": 2,
+            "op": "profile_side_drill"
+          },
+          {
+            "name": "Profile side setup",
+            "op": "setup",
+            "process": "profile_side_drill",
+            "quantity": 1,
+            "cost": 24
+          }
+        ],
+        "sideFeatures": 2,
+        "setupGroups": [
+          {
+            "key": "profile_side_drill|profile|+Y|rail",
+            "process": "profile_side_drill",
+            "stock": "profile",
+            "normal": "+Y",
+            "fixture": "rail",
+            "parts": [
+              "rail"
+            ],
+            "fee": 24
+          }
+        ]
+      },
+      {
+        "id": "pointer=saw|rail=side|slide=milled|stop=cut",
+        "selections": [
+          {
+            "part": "pointer",
+            "route": "saw",
+            "process": "cut"
+          },
+          {
+            "part": "rail",
+            "route": "side",
+            "process": "profile"
+          },
+          {
+            "part": "slide",
+            "route": "milled",
+            "process": "cnc"
+          },
+          {
+            "part": "stop",
+            "route": "cut",
+            "process": "cut"
+          }
+        ],
+        "total_cost": 85,
+        "accepted": false,
+        "reasons": [
+          {
+            "code": "FEATURE_NOT_ALLOWED",
+            "message": "Profile side features exceed the permitted count",
+            "required": 2,
+            "allowed": 0
+          }
+        ],
+        "costs": [
+          {
+            "name": "pointer",
+            "op": "cut",
+            "cost": 12
+          },
+          {
+            "name": "rail",
+            "op": "profile",
+            "cost": 8
+          },
+          {
+            "name": "slide",
+            "op": "cnc",
+            "cost": 10
+          },
+          {
+            "name": "stop",
+            "op": "cut",
+            "cost": 4
+          },
+          {
+            "name": "Plate through holes on one face",
+            "cost": 3,
+            "quantity": 2,
+            "op": "drill_face"
+          },
+          {
+            "name": "Profile side drilling",
+            "cost": 6,
+            "quantity": 2,
+            "op": "profile_side_drill"
+          },
+          {
+            "name": "Plate machining setup",
+            "op": "setup",
+            "process": "drill_face",
+            "quantity": 1,
+            "cost": 18
+          },
+          {
+            "name": "Profile side setup",
+            "op": "setup",
+            "process": "profile_side_drill",
+            "quantity": 1,
+            "cost": 24
+          }
+        ],
+        "sideFeatures": 2,
+        "setupGroups": [
+          {
+            "key": "profile_side_drill|profile|+Y|rail",
+            "process": "profile_side_drill",
+            "stock": "profile",
+            "normal": "+Y",
+            "fixture": "rail",
+            "parts": [
+              "rail"
+            ],
+            "fee": 24
+          },
+          {
+            "key": "drill_face|flat_plate|+Z|slide",
+            "process": "drill_face",
+            "stock": "flat_plate",
+            "normal": "+Z",
+            "fixture": "slide",
+            "parts": [
+              "slide"
+            ],
+            "fee": 18
+          }
+        ]
+      },
+      {
+        "id": "pointer=printed|rail=stock|slide=milled|stop=cut",
+        "selections": [
+          {
+            "part": "pointer",
+            "route": "printed",
+            "process": "fdm"
+          },
+          {
+            "part": "rail",
+            "route": "stock",
+            "process": "purchased"
+          },
+          {
+            "part": "slide",
+            "route": "milled",
+            "process": "cnc"
+          },
+          {
+            "part": "stop",
+            "route": "cut",
+            "process": "cut"
+          }
+        ],
+        "total_cost": 85.62,
+        "accepted": true,
+        "reasons": [],
+        "costs": [
+          {
+            "name": "pointer",
+            "op": "fdm",
+            "cost": 0
+          },
+          {
+            "name": "FDM material",
+            "cost": 0.02,
+            "quantity": 0.5,
+            "op": "fdm_print",
+            "part": "pointer"
+          },
+          {
+            "name": "FDM machine time",
+            "cost": 1.6,
+            "quantity": 10,
+            "op": "fdm_print",
+            "part": "pointer"
+          },
+          {
+            "name": "FDM postprocessing",
+            "cost": 1,
+            "quantity": 2,
+            "op": "labor",
+            "part": "pointer"
+          },
+          {
+            "name": "rail",
+            "op": "purchased",
+            "cost": 48
+          },
+          {
+            "name": "slide",
+            "op": "cnc",
+            "cost": 10
+          },
+          {
+            "name": "stop",
+            "op": "cut",
+            "cost": 4
+          },
+          {
+            "name": "Plate through holes on one face",
+            "cost": 3,
+            "quantity": 2,
+            "op": "drill_face"
+          },
+          {
+            "name": "Plate machining setup",
+            "op": "setup",
+            "process": "drill_face",
+            "quantity": 1,
+            "cost": 18
+          }
+        ],
+        "sideFeatures": 0,
+        "setupGroups": [
+          {
+            "key": "drill_face|flat_plate|+Z|slide",
+            "process": "drill_face",
+            "stock": "flat_plate",
+            "normal": "+Z",
+            "fixture": "slide",
+            "parts": [
+              "slide"
+            ],
+            "fee": 18
+          }
+        ]
+      },
+      {
+        "id": "pointer=saw|rail=side|slide=stock|stop=cut",
+        "selections": [
+          {
+            "part": "pointer",
+            "route": "saw",
+            "process": "cut"
+          },
+          {
+            "part": "rail",
+            "route": "side",
+            "process": "profile"
+          },
+          {
+            "part": "slide",
+            "route": "stock",
+            "process": "purchased"
+          },
+          {
+            "part": "stop",
+            "route": "cut",
+            "process": "cut"
+          }
+        ],
+        "total_cost": 94,
+        "accepted": false,
+        "reasons": [
+          {
+            "code": "FEATURE_NOT_ALLOWED",
+            "message": "Profile side features exceed the permitted count",
+            "required": 2,
+            "allowed": 0
+          }
+        ],
+        "costs": [
+          {
+            "name": "pointer",
+            "op": "cut",
+            "cost": 12
+          },
+          {
+            "name": "rail",
+            "op": "profile",
+            "cost": 8
+          },
+          {
+            "name": "slide",
+            "op": "purchased",
+            "cost": 40
+          },
+          {
+            "name": "stop",
+            "op": "cut",
+            "cost": 4
+          },
+          {
+            "name": "Profile side drilling",
+            "cost": 6,
+            "quantity": 2,
+            "op": "profile_side_drill"
+          },
+          {
+            "name": "Profile side setup",
+            "op": "setup",
+            "process": "profile_side_drill",
+            "quantity": 1,
+            "cost": 24
+          }
+        ],
+        "sideFeatures": 2,
+        "setupGroups": [
+          {
+            "key": "profile_side_drill|profile|+Y|rail",
+            "process": "profile_side_drill",
+            "stock": "profile",
+            "normal": "+Y",
+            "fixture": "rail",
+            "parts": [
+              "rail"
+            ],
+            "fee": 24
+          }
+        ]
+      },
+      {
+        "id": "pointer=printed|rail=stock|slide=stock|stop=cut",
+        "selections": [
+          {
+            "part": "pointer",
+            "route": "printed",
+            "process": "fdm"
+          },
+          {
+            "part": "rail",
+            "route": "stock",
+            "process": "purchased"
+          },
+          {
+            "part": "slide",
+            "route": "stock",
+            "process": "purchased"
+          },
+          {
+            "part": "stop",
+            "route": "cut",
+            "process": "cut"
+          }
+        ],
+        "total_cost": 94.62,
+        "accepted": true,
+        "reasons": [],
+        "costs": [
+          {
+            "name": "pointer",
+            "op": "fdm",
+            "cost": 0
+          },
+          {
+            "name": "FDM material",
+            "cost": 0.02,
+            "quantity": 0.5,
+            "op": "fdm_print",
+            "part": "pointer"
+          },
+          {
+            "name": "FDM machine time",
+            "cost": 1.6,
+            "quantity": 10,
+            "op": "fdm_print",
+            "part": "pointer"
+          },
+          {
+            "name": "FDM postprocessing",
+            "cost": 1,
+            "quantity": 2,
+            "op": "labor",
+            "part": "pointer"
+          },
+          {
+            "name": "rail",
+            "op": "purchased",
+            "cost": 48
+          },
+          {
+            "name": "slide",
+            "op": "purchased",
+            "cost": 40
+          },
+          {
+            "name": "stop",
+            "op": "cut",
+            "cost": 4
+          }
+        ],
+        "sideFeatures": 0,
+        "setupGroups": []
+      },
+      {
+        "id": "pointer=saw|rail=stock|slide=milled|stop=cut",
+        "selections": [
+          {
+            "part": "pointer",
+            "route": "saw",
+            "process": "cut"
+          },
+          {
+            "part": "rail",
+            "route": "stock",
+            "process": "purchased"
+          },
+          {
+            "part": "slide",
+            "route": "milled",
+            "process": "cnc"
+          },
+          {
+            "part": "stop",
+            "route": "cut",
+            "process": "cut"
+          }
+        ],
+        "total_cost": 95,
+        "accepted": true,
+        "reasons": [],
+        "costs": [
+          {
+            "name": "pointer",
+            "op": "cut",
+            "cost": 12
+          },
+          {
+            "name": "rail",
+            "op": "purchased",
+            "cost": 48
+          },
+          {
+            "name": "slide",
+            "op": "cnc",
+            "cost": 10
+          },
+          {
+            "name": "stop",
+            "op": "cut",
+            "cost": 4
+          },
+          {
+            "name": "Plate through holes on one face",
+            "cost": 3,
+            "quantity": 2,
+            "op": "drill_face"
+          },
+          {
+            "name": "Plate machining setup",
+            "op": "setup",
+            "process": "drill_face",
+            "quantity": 1,
+            "cost": 18
+          }
+        ],
+        "sideFeatures": 0,
+        "setupGroups": [
+          {
+            "key": "drill_face|flat_plate|+Z|slide",
+            "process": "drill_face",
+            "stock": "flat_plate",
+            "normal": "+Z",
+            "fixture": "slide",
+            "parts": [
+              "slide"
+            ],
+            "fee": 18
+          }
+        ]
+      },
+      {
+        "id": "pointer=saw|rail=stock|slide=stock|stop=cut",
+        "selections": [
+          {
+            "part": "pointer",
+            "route": "saw",
+            "process": "cut"
+          },
+          {
+            "part": "rail",
+            "route": "stock",
+            "process": "purchased"
+          },
+          {
+            "part": "slide",
+            "route": "stock",
+            "process": "purchased"
+          },
+          {
+            "part": "stop",
+            "route": "cut",
+            "process": "cut"
+          }
+        ],
+        "total_cost": 104,
+        "accepted": true,
+        "reasons": [],
+        "costs": [
+          {
+            "name": "pointer",
+            "op": "cut",
+            "cost": 12
+          },
+          {
+            "name": "rail",
+            "op": "purchased",
+            "cost": 48
+          },
+          {
+            "name": "slide",
+            "op": "purchased",
+            "cost": 40
+          },
+          {
+            "name": "stop",
+            "op": "cut",
+            "cost": 4
+          }
+        ],
+        "sideFeatures": 0,
+        "setupGroups": []
+      }
+    ],
+    "currency": "CNY",
+    "scope": "Finite declared geometry-equivalent alternatives. Base costs include stock, cuts and purchase; registered machining and FDM fees added separately."
+  },
+  "limitations": [
+    "Directed tree, driven pose; no inverse closed-loop solver.",
+    "No physical load, real process capability or production certification."
+  ]
+}

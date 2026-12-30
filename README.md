@@ -2,6 +2,19 @@
 
 AI-oriented mechanical design synthesis: compile compact functional requirements into cost-aware, checkable mechanical assemblies. Software prototype, **not a fabrication release**.
 
+## v0.5: function-graph lowering (positioning-stop family)
+
+Declare the functional face, linear travel, optional rotation, workspace, tolerance and manufacturing policy; the compiler generates candidate part/port assemblies, compares illustrative costs and worst-case error budgets, then calls the generic assembly and CAD verifiers. It currently implements a single reusable positioning-stop function family, not arbitrary mechanism synthesis.
+
+```sh
+node src/function-cli.mjs examples/stop-function.json out-stop
+node src/serve.mjs out-stop/cad
+# expected exit 4; no STEP is released
+node src/function-cli.mjs examples/stop-infeasible.json out-stop-fail
+```
+
+[中文功能图编译说明](FUNCTION-zh.md). Three passing independent inputs and one rejected input were replayed against the real browser and STEP exports, with 57 repository tests passing. All costs and component error bounds are illustrative, and sampled validation is not fabrication certification.
+
 ## v0.4: generic B-rep lowering and interactive review
 
 The assembly IR now accepts explicit primitive CAD assets (box, cylinder, through-hole plate and rectangular tube), verifies their analytic dimensions/volume/bounds, exports nominal STEP, and displays the actual meshes with arbitrary-axis driven motion. CAD-based sampled overlap and clearance are kept separate from conservative swept-envelope evidence. Contact, overlapping envelopes without confirmed solid overlap, budget exhaustion and kernel errors remain unresolved rather than passing. Four examples exercise success, between-waypoint interference, exact contact and true clearance within intersecting envelopes.
@@ -88,7 +101,7 @@ For the book fixture, clamp height is a hard constraint derived from book width,
 ## Compiler architecture
 
 1. **Intent IR**: type, functional geometry, ranges and limits; no entity-level CAD required.
-2. **Template lowering**: map logical function to discrete realizations. Only one example family currently exists; bounded enumeration is used while the general constraint solver is developed separately.
+2. **Template lowering**: map logical function to discrete realizations. The bookbinding example and positioning-stop function family use bounded enumeration; general constraint-driven synthesis is still under development.
 3. **Manufacturing policy**: side feature count, setup directions, permission for custom flat plates, cost budget. Reject invalid candidates before expensive solid generation.
 4. **Geometry**: licensed open-source Replicad/OCCT; simplified catalog geometry, typed profile and plate construction functions instead of arbitrary user-provided CAD code.
 5. **Verification**: exact nominal and sampled configuration overlap checks; conservative simple interval checks. Fails closed for unmodeled features or failed checks.

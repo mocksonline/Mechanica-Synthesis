@@ -1,0 +1,19 @@
+{
+  "schema":"mechanica.function/0.5",
+  "title":"切料台 · 可调角度定位挡块",
+  "units":"mm",
+  "functions":[
+    {"id":"bench","role":"base"},
+    {"id":"position","role":"positioner"},
+    {"id":"datum","role":"stopFace","width":70,"height":24},
+    {"id":"flag","role":"indicator"}
+  ],
+  "relations":[
+    {"from":"bench","to":"position","kind":"slide","axis":"X","range":[-110,110]},
+    {"from":"position","to":"datum","kind":"rotate","axis":"Z","range":[-25,25]},
+    {"from":"datum","to":"flag","kind":"fixed"}
+  ],
+  "workspace":[360,110,85],
+  "tolerance":{"faceError":0.45,"angleDeg":0.3,"clearance":0.3},
+  "policy":{"allow":["purchased","cut","cnc","fdm"],"maxSetupDirections":1,"budgetCNY":250}
+}

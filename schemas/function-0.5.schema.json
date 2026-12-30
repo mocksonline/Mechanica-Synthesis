@@ -1,0 +1,28 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"可调挡块功能关系图",
+  "type":"object","additionalProperties":false,
+  "required":["schema","title","units","functions","relations","workspace","tolerance","policy"],
+  "properties":{
+    "schema":{"const":"mechanica.function/0.5"},
+    "units":{"enum":["mm","cm","in"]},
+    "title":{"type":"string","pattern":"\\S"},
+    "functions":{"type":"array","minItems":3,"maxItems":4,"items":{"oneOf":[
+      {"type":"object","additionalProperties":false,"required":["id","role"],"properties":{"id":{"$ref":"#/$defs/id"},"role":{"enum":["base","positioner","indicator"]}}},
+      {"type":"object","additionalProperties":false,"required":["id","role","width","height"],"properties":{"id":{"$ref":"#/$defs/id"},"role":{"const":"stopFace"},"width":{"$ref":"#/$defs/size"},"height":{"$ref":"#/$defs/size"}}}
+    ]}},
+    "relations":{"type":"array","minItems":2,"maxItems":3,"items":{"oneOf":[
+      {"type":"object","additionalProperties":false,"required":["from","to","kind"],"properties":{"from":{"$ref":"#/$defs/id"},"to":{"$ref":"#/$defs/id"},"kind":{"const":"fixed"}}},
+      {"type":"object","additionalProperties":false,"required":["from","to","kind","axis","range"],
+       "properties":{"from":{"$ref":"#/$defs/id"},"to":{"$ref":"#/$defs/id"},"kind":{"enum":["rotate","slide"]},"axis":{"enum":["X","Z"]},"range":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"number"}}},
+       "if":{"properties":{"kind":{"const":"rotate"}}},"then":{"properties":{"axis":{"const":"Z"}}},"else":{"properties":{"axis":{"const":"X"}}}}
+    ]}},
+    "workspace":{"type":"array","items":{"$ref":"#/$defs/size"},"minItems":3,"maxItems":3},
+    "tolerance":{"type":"object","additionalProperties":false,"required":["faceError","angleDeg","clearance"],
+      "properties":{"faceError":{"type":"number","minimum":0},"angleDeg":{"type":"number","minimum":0,"maximum":10},"clearance":{"type":"number","minimum":0}}},
+    "policy":{"type":"object","additionalProperties":false,"required":["allow","budgetCNY","maxSetupDirections"],
+      "properties":{"allow":{"type":"array","minItems":1,"uniqueItems":true,"items":{"enum":["purchased","cut","cnc","fdm"]}},
+      "budgetCNY":{"type":"number","minimum":0,"maximum":1000000},"maxSetupDirections":{"type":"integer","minimum":0,"maximum":6}}}
+  },
+  "$defs":{"id":{"type":"string","pattern":"^[A-Za-z][A-Za-z0-9_-]*$"},"size":{"type":"number","exclusiveMinimum":0}}
+}

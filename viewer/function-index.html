@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mechanica · 功能编译</title>
+<style>body{font:15px system-ui,sans-serif;background:#f4f6f7;color:#23323a;margin:0}main{max-width:760px;margin:48px auto;padding:0 20px}a{color:#006e68}h1{font-size:28px}article{background:white;border:1px solid #dfe5e7;padding:18px;border-radius:12px;margin:12px 0;display:grid;grid-template-columns:1fr auto;gap:8px}article h2{font-size:18px;margin:0}p{line-height:1.55}.muted{color:#667780}small{color:#63717a}.bad{color:#a7372f} @media(max-width:500px){article{grid-template-columns:1fr}}</style>
+<main><a href="../">← 总览</a><h1>功能意图编译 · v0.5</h1><p class="muted">只定义功能、行程、空间、公差与制造限制，编译生成并筛选可调定位挡块。下列价格及公差均为示例假设。</p>
+<article><div><h2>普通可调挡块</h2><p>单轨、单面钻孔 · ¥139.05</p><a href="function/synthesis.json">编译记录</a></div><a href="function/cad/">查看装配 ↗</a></article>
+<article><div><h2>高精度挡块</h2><p>双轨、单面钻孔 · ¥224.99</p><a href="precision/synthesis.json">编译记录</a></div><a href="precision/cad/">查看装配 ↗</a></article>
+<article><div><h2>固定角度・禁止 CNC</h2><p>单轨、外购托板 · ¥127.52</p><a href="fixed/synthesis.json">编译记录</a></div><a href="fixed/cad/">查看装配 ↗</a></article>
+<article><div><h2 class="bad">预算与行程冲突</h2><p>拒绝生成 STEP</p><a href="infeasible/synthesis.json">完整拒绝原因</a></div><span class="bad">不可行</span></article>
+<small>示例未完成真实连接、载荷或量产公差验证。仅供方案评审。</small></main></html>

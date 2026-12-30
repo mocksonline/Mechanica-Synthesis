@@ -1,0 +1,56 @@
+{
+  "schema": "mechanica.function/0.5",
+  "title": "无转角定长挡块",
+  "units": "mm",
+  "functions": [
+    {
+      "id": "bench",
+      "role": "base"
+    },
+    {
+      "id": "position",
+      "role": "positioner"
+    },
+    {
+      "id": "datum",
+      "role": "stopFace",
+      "width": 70,
+      "height": 24
+    }
+  ],
+  "relations": [
+    {
+      "from": "bench",
+      "to": "position",
+      "kind": "slide",
+      "axis": "X",
+      "range": [
+        -110,
+        110
+      ]
+    },
+    {
+      "from": "position",
+      "to": "datum",
+      "kind": "fixed"
+    }
+  ],
+  "workspace": [
+    360,
+    110,
+    85
+  ],
+  "tolerance": {
+    "faceError": 0.45,
+    "angleDeg": 0.3,
+    "clearance": 0.3
+  },
+  "policy": {
+    "allow": [
+      "purchased",
+      "cut"
+    ],
+    "maxSetupDirections": 0,
+    "budgetCNY": 250
+  }
+}

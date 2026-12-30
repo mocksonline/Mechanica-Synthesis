@@ -1,0 +1,27 @@
+{
+  "name": "mechanica-synthesis",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Function-first mechanical assembly synthesis and manufacturing-cost aware compilation",
+  "bin": {
+    "mechanica": "src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "demo": "node src/cli.mjs compile examples/book_press/intent.json --out out",
+    "viewer": "node src/build-viewer.mjs",
+    "serve": "node src/serve.mjs out"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "replicad": "1.2.2",
+    "replicad-opencascadejs": "1.2.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

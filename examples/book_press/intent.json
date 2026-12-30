@@ -1,0 +1,21 @@
+{
+  "schema":"mechanica.intent/0.1",
+  "title":"A5 三用途装帧工装 · functional demo",
+  "task":"bookbinding_fixture",
+  "workpiece":{"length":210,"width":148,"clampThickness":{"min":20,"nominal":30,"max":40}},
+  "functions":{
+    "clamp":{"gap":[0,60],"workingGap":[20,60],"holdingForceN":350,"maxJawDeflectionMM":0.15},
+    "trim":{"travel":220,"toolEnvelopeAlongTravel":80,"runwayEachEnd":12,"minToolClearanceMM":1},
+    "backing":{"insertThickness":8,"shoulderExposure":3},
+    "press":{"faceLength":220,"faceWidth":158}
+  },
+  "policy":{
+    "allowedProfiles":["4080","40120","8080"],
+    "maxProfileSideFeatures":0,
+    "maxCncSetupDirectionsPerPart":1,
+    "allowCustomFlatPlate":true,
+    "maxEstimatedCostCNY":350,
+    "preferFewerMachinedFeatures":true
+  },
+  "assumptions":["Engineering demonstration only; stock price and section properties are illustrative, not supplier data.","Nominal kinematics and coarse beam stiffness only; verify loads, fastening, material, guarding, real tolerances and fabrication before use."]
+}

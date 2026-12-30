@@ -1,0 +1,1300 @@
+{
+  "status": "prototype_pass",
+  "selected": {
+    "id": "4080-ear_plate",
+    "profile": "4080",
+    "architecture": "ear_plate",
+    "L": 340,
+    "W": 40,
+    "H": 80,
+    "plate": 8,
+    "rodX": 185,
+    "rodLength": 190,
+    "gMin": 20,
+    "gMax": 60,
+    "nom": 30,
+    "deflection_mm": 0.03059,
+    "total_cost": 289.9,
+    "costs": [
+      {
+        "name": "Two stock profiles",
+        "cost": 48.96,
+        "quantity": 2,
+        "op": "stock"
+      },
+      {
+        "name": "Saw cuts",
+        "cost": 6,
+        "quantity": 2,
+        "op": "cut_profile"
+      },
+      {
+        "name": "Guide strips",
+        "cost": 17.68,
+        "quantity": 2,
+        "op": "stock"
+      },
+      {
+        "name": "Threaded rods",
+        "cost": 4.56,
+        "quantity": 2,
+        "op": "stock"
+      },
+      {
+        "name": "Nuts and washers",
+        "cost": 7.2,
+        "quantity": 4,
+        "op": "stock"
+      },
+      {
+        "name": "Support pair",
+        "cost": 15,
+        "quantity": 2,
+        "op": "stock"
+      },
+      {
+        "name": "Plough hardware",
+        "cost": 24,
+        "quantity": 1,
+        "op": "stock"
+      },
+      {
+        "name": "Plough carrier stock",
+        "cost": 12,
+        "quantity": 3,
+        "op": "stock"
+      },
+      {
+        "name": "Plough drill operations",
+        "cost": 13.5,
+        "quantity": 9,
+        "op": "drill_face"
+      },
+      {
+        "name": "Plough fixture setup",
+        "cost": 15,
+        "quantity": 1,
+        "op": "setup"
+      },
+      {
+        "name": "Backing inserts",
+        "cost": 18,
+        "quantity": 2,
+        "op": "stock"
+      },
+      {
+        "name": "Press plates",
+        "cost": 30,
+        "quantity": 2,
+        "op": "stock"
+      },
+      {
+        "name": "Manual assembly",
+        "cost": 12,
+        "quantity": 24,
+        "op": "labor"
+      },
+      {
+        "name": "Four simple ear plates",
+        "cost": 18,
+        "quantity": 4,
+        "op": "stock"
+      },
+      {
+        "name": "Plate through holes on one face",
+        "cost": 18,
+        "quantity": 12,
+        "op": "drill_face"
+      },
+      {
+        "name": "Plate batch one-face setup",
+        "cost": 18,
+        "quantity": 1,
+        "op": "setup"
+      },
+      {
+        "name": "T-slot fastener sets",
+        "cost": 12,
+        "quantity": 8,
+        "op": "stock"
+      }
+    ],
+    "accepted": true,
+    "reasons": [],
+    "sideFeatures": 0
+  },
+  "candidates": [
+    {
+      "id": "4080-side_drilled",
+      "profile": "4080",
+      "architecture": "side_drilled",
+      "L": 340,
+      "W": 40,
+      "H": 80,
+      "plate": 8,
+      "rodX": 148,
+      "rodLength": 170,
+      "gMin": 20,
+      "gMax": 60,
+      "nom": 30,
+      "deflection_mm": 0.01566,
+      "total_cost": 259.42,
+      "costs": [
+        {
+          "name": "Two stock profiles",
+          "cost": 48.96,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Saw cuts",
+          "cost": 6,
+          "quantity": 2,
+          "op": "cut_profile"
+        },
+        {
+          "name": "Guide strips",
+          "cost": 17.68,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Threaded rods",
+          "cost": 4.08,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Nuts and washers",
+          "cost": 7.2,
+          "quantity": 4,
+          "op": "stock"
+        },
+        {
+          "name": "Support pair",
+          "cost": 15,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Plough hardware",
+          "cost": 24,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Plough carrier stock",
+          "cost": 12,
+          "quantity": 3,
+          "op": "stock"
+        },
+        {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "drill_face"
+        },
+        {
+          "name": "Plough fixture setup",
+          "cost": 15,
+          "quantity": 1,
+          "op": "setup"
+        },
+        {
+          "name": "Backing inserts",
+          "cost": 18,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Press plates",
+          "cost": 30,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Manual assembly",
+          "cost": 12,
+          "quantity": 24,
+          "op": "labor"
+        },
+        {
+          "name": "Profile side drilling",
+          "cost": 12,
+          "quantity": 4,
+          "op": "profile_side_drill"
+        },
+        {
+          "name": "Profile side setup (shared orientation)",
+          "cost": 24,
+          "quantity": 1,
+          "op": "setup"
+        }
+      ],
+      "accepted": false,
+      "reasons": [
+        {
+          "code": "FEATURE_NOT_ALLOWED",
+          "message": "Four transverse drilled profile holes exceed policy",
+          "required": 4,
+          "allowed": 0
+        }
+      ],
+      "sideFeatures": 4
+    },
+    {
+      "id": "40120-side_drilled",
+      "profile": "40120",
+      "architecture": "side_drilled",
+      "L": 340,
+      "W": 40,
+      "H": 120,
+      "plate": 8,
+      "rodX": 148,
+      "rodLength": 170,
+      "gMin": 20,
+      "gMax": 60,
+      "nom": 30,
+      "deflection_mm": 0.00945,
+      "total_cost": 281.86,
+      "costs": [
+        {
+          "name": "Two stock profiles",
+          "cost": 71.4,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Saw cuts",
+          "cost": 6,
+          "quantity": 2,
+          "op": "cut_profile"
+        },
+        {
+          "name": "Guide strips",
+          "cost": 17.68,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Threaded rods",
+          "cost": 4.08,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Nuts and washers",
+          "cost": 7.2,
+          "quantity": 4,
+          "op": "stock"
+        },
+        {
+          "name": "Support pair",
+          "cost": 15,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Plough hardware",
+          "cost": 24,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Plough carrier stock",
+          "cost": 12,
+          "quantity": 3,
+          "op": "stock"
+        },
+        {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "drill_face"
+        },
+        {
+          "name": "Plough fixture setup",
+          "cost": 15,
+          "quantity": 1,
+          "op": "setup"
+        },
+        {
+          "name": "Backing inserts",
+          "cost": 18,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Press plates",
+          "cost": 30,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Manual assembly",
+          "cost": 12,
+          "quantity": 24,
+          "op": "labor"
+        },
+        {
+          "name": "Profile side drilling",
+          "cost": 12,
+          "quantity": 4,
+          "op": "profile_side_drill"
+        },
+        {
+          "name": "Profile side setup (shared orientation)",
+          "cost": 24,
+          "quantity": 1,
+          "op": "setup"
+        }
+      ],
+      "accepted": false,
+      "reasons": [
+        {
+          "code": "FEATURE_NOT_ALLOWED",
+          "message": "Four transverse drilled profile holes exceed policy",
+          "required": 4,
+          "allowed": 0
+        }
+      ],
+      "sideFeatures": 4
+    },
+    {
+      "id": "4080-ear_plate",
+      "profile": "4080",
+      "architecture": "ear_plate",
+      "L": 340,
+      "W": 40,
+      "H": 80,
+      "plate": 8,
+      "rodX": 185,
+      "rodLength": 190,
+      "gMin": 20,
+      "gMax": 60,
+      "nom": 30,
+      "deflection_mm": 0.03059,
+      "total_cost": 289.9,
+      "costs": [
+        {
+          "name": "Two stock profiles",
+          "cost": 48.96,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Saw cuts",
+          "cost": 6,
+          "quantity": 2,
+          "op": "cut_profile"
+        },
+        {
+          "name": "Guide strips",
+          "cost": 17.68,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Threaded rods",
+          "cost": 4.56,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Nuts and washers",
+          "cost": 7.2,
+          "quantity": 4,
+          "op": "stock"
+        },
+        {
+          "name": "Support pair",
+          "cost": 15,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Plough hardware",
+          "cost": 24,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Plough carrier stock",
+          "cost": 12,
+          "quantity": 3,
+          "op": "stock"
+        },
+        {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "drill_face"
+        },
+        {
+          "name": "Plough fixture setup",
+          "cost": 15,
+          "quantity": 1,
+          "op": "setup"
+        },
+        {
+          "name": "Backing inserts",
+          "cost": 18,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Press plates",
+          "cost": 30,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Manual assembly",
+          "cost": 12,
+          "quantity": 24,
+          "op": "labor"
+        },
+        {
+          "name": "Four simple ear plates",
+          "cost": 18,
+          "quantity": 4,
+          "op": "stock"
+        },
+        {
+          "name": "Plate through holes on one face",
+          "cost": 18,
+          "quantity": 12,
+          "op": "drill_face"
+        },
+        {
+          "name": "Plate batch one-face setup",
+          "cost": 18,
+          "quantity": 1,
+          "op": "setup"
+        },
+        {
+          "name": "T-slot fastener sets",
+          "cost": 12,
+          "quantity": 8,
+          "op": "stock"
+        }
+      ],
+      "accepted": true,
+      "reasons": [],
+      "sideFeatures": 0
+    },
+    {
+      "id": "8080-side_drilled",
+      "profile": "8080",
+      "architecture": "side_drilled",
+      "L": 340,
+      "W": 80,
+      "H": 80,
+      "plate": 8,
+      "rodX": 148,
+      "rodLength": 250,
+      "gMin": 20,
+      "gMax": 60,
+      "nom": 30,
+      "deflection_mm": 0.00219,
+      "total_cost": 297.38,
+      "costs": [
+        {
+          "name": "Two stock profiles",
+          "cost": 85,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Saw cuts",
+          "cost": 6,
+          "quantity": 2,
+          "op": "cut_profile"
+        },
+        {
+          "name": "Guide strips",
+          "cost": 17.68,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Threaded rods",
+          "cost": 6,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Nuts and washers",
+          "cost": 7.2,
+          "quantity": 4,
+          "op": "stock"
+        },
+        {
+          "name": "Support pair",
+          "cost": 15,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Plough hardware",
+          "cost": 24,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Plough carrier stock",
+          "cost": 12,
+          "quantity": 3,
+          "op": "stock"
+        },
+        {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "drill_face"
+        },
+        {
+          "name": "Plough fixture setup",
+          "cost": 15,
+          "quantity": 1,
+          "op": "setup"
+        },
+        {
+          "name": "Backing inserts",
+          "cost": 18,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Press plates",
+          "cost": 30,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Manual assembly",
+          "cost": 12,
+          "quantity": 24,
+          "op": "labor"
+        },
+        {
+          "name": "Profile side drilling",
+          "cost": 12,
+          "quantity": 4,
+          "op": "profile_side_drill"
+        },
+        {
+          "name": "Profile side setup (shared orientation)",
+          "cost": 24,
+          "quantity": 1,
+          "op": "setup"
+        }
+      ],
+      "accepted": false,
+      "reasons": [
+        {
+          "code": "FEATURE_NOT_ALLOWED",
+          "message": "Four transverse drilled profile holes exceed policy",
+          "required": 4,
+          "allowed": 0
+        }
+      ],
+      "sideFeatures": 4
+    },
+    {
+      "id": "40120-ear_plate",
+      "profile": "40120",
+      "architecture": "ear_plate",
+      "L": 340,
+      "W": 40,
+      "H": 120,
+      "plate": 8,
+      "rodX": 185,
+      "rodLength": 190,
+      "gMin": 20,
+      "gMax": 60,
+      "nom": 30,
+      "deflection_mm": 0.01846,
+      "total_cost": 312.34,
+      "costs": [
+        {
+          "name": "Two stock profiles",
+          "cost": 71.4,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Saw cuts",
+          "cost": 6,
+          "quantity": 2,
+          "op": "cut_profile"
+        },
+        {
+          "name": "Guide strips",
+          "cost": 17.68,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Threaded rods",
+          "cost": 4.56,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Nuts and washers",
+          "cost": 7.2,
+          "quantity": 4,
+          "op": "stock"
+        },
+        {
+          "name": "Support pair",
+          "cost": 15,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Plough hardware",
+          "cost": 24,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Plough carrier stock",
+          "cost": 12,
+          "quantity": 3,
+          "op": "stock"
+        },
+        {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "drill_face"
+        },
+        {
+          "name": "Plough fixture setup",
+          "cost": 15,
+          "quantity": 1,
+          "op": "setup"
+        },
+        {
+          "name": "Backing inserts",
+          "cost": 18,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Press plates",
+          "cost": 30,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Manual assembly",
+          "cost": 12,
+          "quantity": 24,
+          "op": "labor"
+        },
+        {
+          "name": "Four simple ear plates",
+          "cost": 18,
+          "quantity": 4,
+          "op": "stock"
+        },
+        {
+          "name": "Plate through holes on one face",
+          "cost": 18,
+          "quantity": 12,
+          "op": "drill_face"
+        },
+        {
+          "name": "Plate batch one-face setup",
+          "cost": 18,
+          "quantity": 1,
+          "op": "setup"
+        },
+        {
+          "name": "T-slot fastener sets",
+          "cost": 12,
+          "quantity": 8,
+          "op": "stock"
+        }
+      ],
+      "accepted": true,
+      "reasons": [],
+      "sideFeatures": 0
+    },
+    {
+      "id": "8080-ear_plate",
+      "profile": "8080",
+      "architecture": "ear_plate",
+      "L": 340,
+      "W": 80,
+      "H": 80,
+      "plate": 8,
+      "rodX": 185,
+      "rodLength": 270,
+      "gMin": 20,
+      "gMax": 60,
+      "nom": 30,
+      "deflection_mm": 0.00428,
+      "total_cost": 327.86,
+      "costs": [
+        {
+          "name": "Two stock profiles",
+          "cost": 85,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Saw cuts",
+          "cost": 6,
+          "quantity": 2,
+          "op": "cut_profile"
+        },
+        {
+          "name": "Guide strips",
+          "cost": 17.68,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Threaded rods",
+          "cost": 6.48,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Nuts and washers",
+          "cost": 7.2,
+          "quantity": 4,
+          "op": "stock"
+        },
+        {
+          "name": "Support pair",
+          "cost": 15,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Plough hardware",
+          "cost": 24,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Plough carrier stock",
+          "cost": 12,
+          "quantity": 3,
+          "op": "stock"
+        },
+        {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "drill_face"
+        },
+        {
+          "name": "Plough fixture setup",
+          "cost": 15,
+          "quantity": 1,
+          "op": "setup"
+        },
+        {
+          "name": "Backing inserts",
+          "cost": 18,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Press plates",
+          "cost": 30,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Manual assembly",
+          "cost": 12,
+          "quantity": 24,
+          "op": "labor"
+        },
+        {
+          "name": "Four simple ear plates",
+          "cost": 18,
+          "quantity": 4,
+          "op": "stock"
+        },
+        {
+          "name": "Plate through holes on one face",
+          "cost": 18,
+          "quantity": 12,
+          "op": "drill_face"
+        },
+        {
+          "name": "Plate batch one-face setup",
+          "cost": 18,
+          "quantity": 1,
+          "op": "setup"
+        },
+        {
+          "name": "T-slot fastener sets",
+          "cost": 12,
+          "quantity": 8,
+          "op": "stock"
+        }
+      ],
+      "accepted": true,
+      "reasons": [],
+      "sideFeatures": 0
+    }
+  ],
+  "costs": [
+    {
+      "name": "Two stock profiles",
+      "cost": 48.96,
+      "quantity": 2,
+      "op": "stock"
+    },
+    {
+      "name": "Saw cuts",
+      "cost": 6,
+      "quantity": 2,
+      "op": "cut_profile"
+    },
+    {
+      "name": "Guide strips",
+      "cost": 17.68,
+      "quantity": 2,
+      "op": "stock"
+    },
+    {
+      "name": "Threaded rods",
+      "cost": 4.56,
+      "quantity": 2,
+      "op": "stock"
+    },
+    {
+      "name": "Nuts and washers",
+      "cost": 7.2,
+      "quantity": 4,
+      "op": "stock"
+    },
+    {
+      "name": "Support pair",
+      "cost": 15,
+      "quantity": 2,
+      "op": "stock"
+    },
+    {
+      "name": "Plough hardware",
+      "cost": 24,
+      "quantity": 1,
+      "op": "stock"
+    },
+    {
+      "name": "Plough carrier stock",
+      "cost": 12,
+      "quantity": 3,
+      "op": "stock"
+    },
+    {
+      "name": "Plough drill operations",
+      "cost": 13.5,
+      "quantity": 9,
+      "op": "drill_face"
+    },
+    {
+      "name": "Plough fixture setup",
+      "cost": 15,
+      "quantity": 1,
+      "op": "setup"
+    },
+    {
+      "name": "Backing inserts",
+      "cost": 18,
+      "quantity": 2,
+      "op": "stock"
+    },
+    {
+      "name": "Press plates",
+      "cost": 30,
+      "quantity": 2,
+      "op": "stock"
+    },
+    {
+      "name": "Manual assembly",
+      "cost": 12,
+      "quantity": 24,
+      "op": "labor"
+    },
+    {
+      "name": "Four simple ear plates",
+      "cost": 18,
+      "quantity": 4,
+      "op": "stock"
+    },
+    {
+      "name": "Plate through holes on one face",
+      "cost": 18,
+      "quantity": 12,
+      "op": "drill_face"
+    },
+    {
+      "name": "Plate batch one-face setup",
+      "cost": 18,
+      "quantity": 1,
+      "op": "setup"
+    },
+    {
+      "name": "T-slot fastener sets",
+      "cost": 12,
+      "quantity": 8,
+      "op": "stock"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Feature and setup policy",
+      "status": "pass",
+      "detail": "Candidate selected from finite catalog under declared policy."
+    },
+    {
+      "name": "Trim travel interval",
+      "status": "pass",
+      "detail": {
+        "available_each_end_mm": 20,
+        "required_each_end_mm": 12
+      }
+    },
+    {
+      "name": "Rod / workpiece interval",
+      "status": "pass",
+      "detail": {
+        "clearance_mm": 74
+      }
+    },
+    {
+      "name": "Support / hanging book interval",
+      "status": "pass",
+      "detail": {
+        "clearance_mm": 20
+      }
+    },
+    {
+      "name": "Clamp span",
+      "status": "pass",
+      "detail": {
+        "max_gap": 60
+      }
+    },
+    {
+      "name": "Approximate jaw deflection",
+      "status": "estimate",
+      "detail": {
+        "mm": 0.03059,
+        "limit_mm": 0.15,
+        "method": "simply supported beam, illustrative catalog inertia, excludes joint compliance"
+      }
+    },
+    {
+      "name": "Nominal B-rep: trim",
+      "status": "pass",
+      "detail": {
+        "status": "pass",
+        "count": {
+          "broadphase": 231,
+          "booleanTests": 17
+        },
+        "hits": [],
+        "invalid": []
+      }
+    },
+    {
+      "name": "Nominal B-rep: backing",
+      "status": "pass",
+      "detail": {
+        "status": "pass",
+        "count": {
+          "broadphase": 153,
+          "booleanTests": 8
+        },
+        "hits": [],
+        "invalid": []
+      }
+    },
+    {
+      "name": "Nominal B-rep: press",
+      "status": "pass",
+      "detail": {
+        "status": "pass",
+        "count": {
+          "broadphase": 153,
+          "booleanTests": 8
+        },
+        "hits": [],
+        "invalid": []
+      }
+    },
+    {
+      "name": "Sampled B-rep: trim",
+      "status": "pass",
+      "detail": {
+        "pose": {
+          "mode": "trim",
+          "gap": 30,
+          "travel": -110,
+          "feed": 4
+        },
+        "status": "pass",
+        "count": {
+          "broadphase": 231,
+          "booleanTests": 17
+        },
+        "hits": [],
+        "invalid": []
+      }
+    },
+    {
+      "name": "Sampled B-rep: trim",
+      "status": "pass",
+      "detail": {
+        "pose": {
+          "mode": "trim",
+          "gap": 30,
+          "travel": 110,
+          "feed": 26
+        },
+        "status": "pass",
+        "count": {
+          "broadphase": 231,
+          "booleanTests": 17
+        },
+        "hits": [],
+        "invalid": []
+      }
+    },
+    {
+      "name": "Sampled B-rep: trim",
+      "status": "pass",
+      "detail": {
+        "pose": {
+          "mode": "trim",
+          "gap": 60,
+          "travel": -110,
+          "feed": 26
+        },
+        "status": "pass",
+        "count": {
+          "broadphase": 231,
+          "booleanTests": 17
+        },
+        "hits": [],
+        "invalid": []
+      }
+    },
+    {
+      "name": "Sampled B-rep: backing",
+      "status": "pass",
+      "detail": {
+        "pose": {
+          "mode": "backing",
+          "gap": 60,
+          "travel": 0,
+          "feed": 0
+        },
+        "status": "pass",
+        "count": {
+          "broadphase": 153,
+          "booleanTests": 8
+        },
+        "hits": [],
+        "invalid": []
+      }
+    },
+    {
+      "name": "Sampled B-rep: press",
+      "status": "pass",
+      "detail": {
+        "pose": {
+          "mode": "press",
+          "gap": 60,
+          "travel": 0,
+          "feed": 0
+        },
+        "status": "pass",
+        "count": {
+          "broadphase": 153,
+          "booleanTests": 8
+        },
+        "hits": [],
+        "invalid": []
+      }
+    }
+  ],
+  "limitations": [
+    "Engineering demonstration only; stock price and section properties are illustrative, not supplier data.",
+    "Nominal kinematics and coarse beam stiffness only; verify loads, fastening, material, guarding, real tolerances and fabrication before use.",
+    "Estimated costs deliberately illustrative; no real supplier quote.",
+    "Catalog T-slot sections and mechanical properties are approximate placeholders.",
+    "No material/contact FEA, screw preload or toleranced assembly-path certification in v0.1.",
+    "Exact B-rep overlap checks are performed only at the listed poses; interval checks cover simple declared envelopes, NOT arbitrary continuous 6D collision or tolerance robustness.",
+    "Book, cutting-tool envelope and thread detail are references or simplified; excluded visual-only bodies are listed in scene and never exported as manufacturing geometry.",
+    "No actual blade, fastener detailed BOM, fixture safety, stock vendor dimensions, tolerance, wrench access or load certification. DO NOT fabricate without engineering review."
+  ],
+  "currency": "CNY",
+  "cost_basis": "illustrative engineering estimates; NOT supplier quotations",
+  "geometry_basis": "nominal illustrative profile sections; replace with verified supplier drawings/STEP before fabrication",
+  "geometry_checks": [
+    {
+      "mode": "trim",
+      "pose": {
+        "gap": 30,
+        "travel": 0,
+        "feed": 15
+      },
+      "status": "pass",
+      "count": {
+        "broadphase": 231,
+        "booleanTests": 17
+      },
+      "hits": [],
+      "invalid": []
+    },
+    {
+      "mode": "backing",
+      "pose": {
+        "gap": 46,
+        "travel": 0,
+        "feed": 23
+      },
+      "status": "pass",
+      "count": {
+        "broadphase": 153,
+        "booleanTests": 8
+      },
+      "hits": [],
+      "invalid": []
+    },
+    {
+      "mode": "press",
+      "pose": {
+        "gap": 46,
+        "travel": 0,
+        "feed": 23
+      },
+      "status": "pass",
+      "count": {
+        "broadphase": 153,
+        "booleanTests": 8
+      },
+      "hits": [],
+      "invalid": []
+    },
+    {
+      "mode": "trim",
+      "pose": {
+        "mode": "trim",
+        "gap": 30,
+        "travel": -110,
+        "feed": 4
+      },
+      "status": "pass",
+      "count": {
+        "broadphase": 231,
+        "booleanTests": 17
+      },
+      "hits": [],
+      "invalid": []
+    },
+    {
+      "mode": "trim",
+      "pose": {
+        "mode": "trim",
+        "gap": 30,
+        "travel": 110,
+        "feed": 26
+      },
+      "status": "pass",
+      "count": {
+        "broadphase": 231,
+        "booleanTests": 17
+      },
+      "hits": [],
+      "invalid": []
+    },
+    {
+      "mode": "trim",
+      "pose": {
+        "mode": "trim",
+        "gap": 60,
+        "travel": -110,
+        "feed": 26
+      },
+      "status": "pass",
+      "count": {
+        "broadphase": 231,
+        "booleanTests": 17
+      },
+      "hits": [],
+      "invalid": []
+    },
+    {
+      "mode": "backing",
+      "pose": {
+        "mode": "backing",
+        "gap": 60,
+        "travel": 0,
+        "feed": 0
+      },
+      "status": "pass",
+      "count": {
+        "broadphase": 153,
+        "booleanTests": 8
+      },
+      "hits": [],
+      "invalid": []
+    },
+    {
+      "mode": "press",
+      "pose": {
+        "mode": "press",
+        "gap": 60,
+        "travel": 0,
+        "feed": 0
+      },
+      "status": "pass",
+      "count": {
+        "broadphase": 153,
+        "booleanTests": 8
+      },
+      "hits": [],
+      "invalid": []
+    }
+  ],
+  "artifacts": [
+    {
+      "mode": "trim",
+      "step": "assembly.step",
+      "scene": "scene.json",
+      "candidate": "4080-ear_plate",
+      "parts": 24,
+      "triangles": 8268
+    },
+    {
+      "mode": "backing",
+      "step": "backing/assembly.step",
+      "scene": "backing/scene.json",
+      "candidate": "4080-ear_plate",
+      "parts": 19,
+      "triangles": 5772
+    },
+    {
+      "mode": "press",
+      "step": "press/assembly.step",
+      "scene": "press/scene.json",
+      "candidate": "4080-ear_plate",
+      "parts": 19,
+      "triangles": 5772
+    }
+  ]
+}

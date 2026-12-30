@@ -1,0 +1,505 @@
+{
+  "schema": "mechanica.assembly/0.3",
+  "title": "双驱动检测滑台",
+  "parameters": {
+    "length": 350,
+    "reach": [
+      "-",
+      [
+        "*",
+        "$length",
+        0.5
+      ],
+      45
+    ],
+    "gap": 2,
+    "blockZ": [
+      "+",
+      10,
+      "$gap"
+    ]
+  },
+  "freeTolerance": {
+    "mm": 0.1,
+    "deg": 0.05
+  },
+  "drivers": [
+    {
+      "id": "stroke",
+      "range": [
+        [
+          "-",
+          0,
+          "$reach"
+        ],
+        "$reach"
+      ],
+      "value": 0,
+      "unit": "mm",
+      "label": "滑台行程"
+    },
+    {
+      "id": "turn",
+      "range": [
+        0,
+        180
+      ],
+      "value": 90,
+      "unit": "deg",
+      "label": "指针转角"
+    }
+  ],
+  "policy": {
+    "maxProfileSideFeatures": 0,
+    "maxCncSetupDirectionsPerPart": 1,
+    "allowFdm": true,
+    "maxEstimatedCostCNY": 160
+  },
+  "templates": [
+    {
+      "id": "base",
+      "geometry": "solidBox",
+      "ports": [
+        {
+          "id": "top",
+          "kind": "datum",
+          "role": "functional_face",
+          "origin": [
+            0,
+            0,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linear",
+      "extends": "base",
+      "size": [
+        "$length",
+        20,
+        10
+      ],
+      "ports": [
+        {
+          "id": "guide",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "x": [
+            0,
+            1,
+            0
+          ],
+          "origin": [
+            0,
+            0,
+            "$blockZ"
+          ],
+          "kind": "track"
+        }
+      ],
+      "options": [
+        {
+          "id": "stock",
+          "process": "purchased",
+          "cost": 48
+        },
+        {
+          "id": "side",
+          "process": "profile",
+          "cost": 8,
+          "stockClass": "profile",
+          "features": [
+            {
+              "op": "profile_side_drill",
+              "normal": "+Y",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "block",
+      "extends": "base",
+      "size": [
+        20,
+        18,
+        10
+      ],
+      "ports": [
+        {
+          "id": "guide",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "x": [
+            0,
+            1,
+            0
+          ],
+          "kind": "track"
+        },
+        {
+          "id": "bottom",
+          "kind": "datum",
+          "role": "functional_face",
+          "origin": [
+            0,
+            0,
+            -5
+          ]
+        },
+        {
+          "id": "pivot",
+          "kind": "pin",
+          "origin": [
+            0,
+            0,
+            9
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "milled",
+          "process": "cnc",
+          "cost": 10,
+          "stockClass": "flat_plate",
+          "features": [
+            {
+              "op": "drill_face",
+              "normal": "+Z",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "id": "stock",
+          "process": "purchased",
+          "cost": 40
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "rail",
+      "template": "linear",
+      "ground": {},
+      "name": "矩形铝管基座",
+      "geometry": "envelope",
+      "asset": {
+        "kind": "tube",
+        "wall": 2,
+        "bind": {
+          "top": "top",
+          "start": "left",
+          "end": "right"
+        }
+      },
+      "color": "#738ca2",
+      "ports": [
+        {
+          "id": "left",
+          "kind": "end",
+          "origin": [
+            -175,
+            0,
+            0
+          ],
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "x": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "right",
+          "kind": "end",
+          "origin": [
+            175,
+            0,
+            0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "x": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "probeGuide",
+          "kind": "track",
+          "origin": [
+            0,
+            -28,
+            12
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "x": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slide",
+      "template": "block",
+      "name": "双孔滑板",
+      "geometry": "envelope",
+      "asset": {
+        "kind": "plate",
+        "holes": [
+          {
+            "u": -5,
+            "v": 0,
+            "diameter": 5
+          },
+          {
+            "u": 5,
+            "v": 0,
+            "diameter": 5
+          }
+        ],
+        "bind": {
+          "hole0": "mount",
+          "top": "top"
+        }
+      },
+      "ports": [
+        {
+          "id": "mount",
+          "kind": "bore",
+          "origin": [
+            -5,
+            0,
+            5
+          ]
+        }
+      ],
+      "color": "#24968e"
+    },
+    {
+      "id": "pointer",
+      "size": [
+        44,
+        4,
+        4
+      ],
+      "center": [
+        20,
+        0,
+        0
+      ],
+      "geometry": "solidBox",
+      "loadRole": "non_load_bearing",
+      "ports": [
+        {
+          "id": "pivot",
+          "kind": "pin"
+        },
+        {
+          "id": "tip",
+          "kind": "datum",
+          "origin": [
+            42,
+            0,
+            0
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "saw",
+          "process": "cut",
+          "cost": 12
+        },
+        {
+          "id": "printed",
+          "process": "fdm",
+          "cost": 0,
+          "print": {
+            "material": "PCTG-LW",
+            "orientation": "+Z",
+            "layerHeight": 0.2,
+            "minWallMM": 1.8,
+            "estimatedSolidVolumeMM3": 704,
+            "estimatedMaterialFraction": 0.65,
+            "machineMinutes": 10,
+            "handlingMinutes": 2
+          }
+        }
+      ],
+      "name": "回转指针",
+      "asset": {
+        "kind": "box"
+      },
+      "color": "#e4a449"
+    },
+    {
+      "id": "stop",
+      "ground": {
+        "origin": [
+          0,
+          65,
+          21
+        ]
+      },
+      "size": [
+        8,
+        8,
+        14
+      ],
+      "geometry": "envelope",
+      "options": [
+        {
+          "id": "cut",
+          "process": "cut",
+          "cost": 4
+        }
+      ],
+      "name": "限位柱",
+      "asset": {
+        "kind": "cylinder"
+      },
+      "color": "#c6705d"
+    },
+    {
+      "id": "probe",
+      "name": "同步测头",
+      "geometry": "envelope",
+      "asset": {
+        "kind": "cylinder",
+        "bind": {
+          "axis": "center"
+        }
+      },
+      "size": [
+        8,
+        8,
+        12
+      ],
+      "color": "#336d8d",
+      "ports": [
+        {
+          "id": "center",
+          "kind": "axis"
+        },
+        {
+          "id": "track",
+          "kind": "track",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "x": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "sensor",
+          "process": "purchased",
+          "cost": 9
+        }
+      ]
+    }
+  ],
+  "joints": [
+    {
+      "id": "track",
+      "kind": "prismatic",
+      "from": "rail:guide",
+      "to": "slide:guide",
+      "driver": "stroke"
+    },
+    {
+      "id": "hinge",
+      "kind": "revolute",
+      "from": "slide:pivot",
+      "to": "pointer:pivot",
+      "driver": "turn"
+    },
+    {
+      "id": "sync",
+      "kind": "prismatic",
+      "from": "rail:probeGuide",
+      "to": "probe:track",
+      "driver": "stroke",
+      "ratio": -0.5
+    }
+  ],
+  "checks": [
+    {
+      "id": "slide_clearance",
+      "kind": "plane",
+      "from": "rail:top",
+      "to": "slide:bottom",
+      "target": "$gap"
+    },
+    {
+      "id": "track_axis",
+      "kind": "coaxial",
+      "from": "rail:guide",
+      "to": "slide:guide"
+    },
+    {
+      "id": "flat",
+      "kind": "parallel",
+      "from": "rail:top",
+      "to": "slide:top"
+    },
+    {
+      "id": "radius",
+      "kind": "distance",
+      "from": "slide:pivot",
+      "to": "pointer:tip",
+      "target": 42,
+      "tolerance": 0.01
+    }
+  ],
+  "path": [
+    {
+      "stroke": -130,
+      "turn": 0
+    },
+    {
+      "stroke": 0,
+      "turn": 90
+    },
+    {
+      "stroke": 130,
+      "turn": 180
+    }
+  ],
+  "sweep": {
+    "maxSamples": 513,
+    "maxDepth": 12
+  }
+}

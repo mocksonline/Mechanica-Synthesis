@@ -2,9 +2,20 @@
 
 AI-oriented mechanical design synthesis: compile compact functional requirements into cost-aware, checkable mechanical assemblies. Software prototype, **not a fabrication release**.
 
+## v0.4: generic B-rep lowering and interactive review
+
+The assembly IR now accepts explicit primitive CAD assets (box, cylinder, through-hole plate and rectangular tube), verifies their analytic dimensions/volume/bounds, exports nominal STEP, and displays the actual meshes with arbitrary-axis driven motion. CAD-based sampled overlap and clearance are kept separate from conservative swept-envelope evidence. Contact, overlapping envelopes without confirmed solid overlap, budget exhaustion and kernel errors remain unresolved rather than passing. Four examples exercise success, between-waypoint interference, exact contact and true clearance within intersecting envelopes.
+
+```sh
+node src/cad-cli.mjs examples/cad-stage.json out-cad
+node src/serve.mjs out-cad
+```
+
+[中文实体编译与验收说明](CAD-zh.md). The working v0.2.1 bookbinding fixture is still a separate lowering family. All 51 repository tests and browser motion/STEP-download checks passed. General automatic topology/fixture synthesis and continuous B-rep proof remain future work.
+
 ## v0.3: general assembly intent IR (experimental)
 
-The new independent `mechanica.assembly/0.3` entry point compiles inherited part/port definitions, unit-explicit parameters, fixed/prismatic/revolute joints and shared affine drivers into a deterministic placement plan. It detects underconstraint, redundant constraints and conflicts; a bounded manufacturing-route enumeration accounts for process and setup costs. Conservative adaptive OBB interval checks detect between-waypoint collisions in solid-box examples; unresolved contact or enclosure overlap cannot pass. It currently supports rooted directed assembly trees, not a closed-loop inverse solver or arbitrary B-rep continuous collision proof. Actual general CAD export and interactive motion display remain in development. The working bookbinding CAD demonstration remains separate.
+The new independent `mechanica.assembly/0.3` entry point compiles inherited part/port definitions, unit-explicit parameters, fixed/prismatic/revolute joints and shared affine drivers into a deterministic placement plan. It detects underconstraint, redundant constraints and conflicts; a bounded manufacturing-route enumeration accounts for process and setup costs. Conservative adaptive OBB interval checks detect between-waypoint collisions in solid-box examples; unresolved contact or enclosure overlap cannot pass. It currently supports rooted directed assembly trees, not a closed-loop inverse solver or arbitrary B-rep continuous collision proof. The v0.4 CAD adapter adds actual geometry and display for declared primitive assets. The working bookbinding CAD demonstration remains separate.
 
 ```sh
 node src/assembly-cli.mjs examples/index-stage.json plan.json

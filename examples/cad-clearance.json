@@ -1,0 +1,10 @@
+{
+  "schema":"mechanica.assembly/0.3","title":"圆轴穿方管 · 包络复核",
+  "parts":[
+    {"id":"tube","name":"空心方管","ground":{},"size":[80,20,20],"geometry":"envelope","asset":{"kind":"tube","wall":2},"color":"#6296a9","ports":[{"id":"axis","kind":"shaft","axis":[1,0,0],"x":[0,1,0]}],"options":[{"id":"stock","process":"profile","stockClass":"profile","cost":9}]},
+    {"id":"shaft","name":"圆轴","size":[10,10,110],"geometry":"envelope","asset":{"kind":"cylinder","bind":{"axis":"line"}},"color":"#e6a547","ports":[{"id":"line","kind":"shaft"}],"options":[{"id":"buy","process":"purchased","cost":6}]}
+  ],
+  "joints":[{"id":"translate","kind":"prismatic","from":"tube:axis","to":"shaft:line","driver":"x"}],
+  "drivers":[{"id":"x","label":"轴向移动","unit":"mm","value":0,"range":[-10,10]}],
+  "path":[{"x":-10},{"x":10}],"sweep":{"maxSamples":17,"maxDepth":5}
+}

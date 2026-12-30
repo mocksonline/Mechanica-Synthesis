@@ -1,0 +1,547 @@
+{
+  "schema": "mechanica.types/0.1",
+  "types": [
+    {
+      "id": "component",
+      "abstract": true,
+      "label": "组件",
+      "traits": [
+        "component"
+      ]
+    },
+    {
+      "id": "stock",
+      "parent": "component",
+      "abstract": true,
+      "label": "原材料/半成品",
+      "traits": [
+        "cuttable"
+      ]
+    },
+    {
+      "id": "stock.profile",
+      "parent": "stock",
+      "abstract": true,
+      "label": "型材",
+      "traits": [
+        "constant_section"
+      ],
+      "required": {
+        "width": {
+          "kind": "number",
+          "unit": "mm"
+        },
+        "height": {
+          "kind": "number",
+          "unit": "mm"
+        }
+      }
+    },
+    {
+      "id": "stock.profile.tslot",
+      "parent": "stock.profile",
+      "label": "T槽铝型材",
+      "traits": [
+        "slot_mount",
+        "end_access"
+      ],
+      "required": {
+        "slot_width": {
+          "kind": "number",
+          "unit": "mm"
+        },
+        "kg_per_m": {
+          "kind": "number",
+          "unit": "kg/m"
+        },
+        "I_lateral_mm4": {
+          "kind": "number",
+          "unit": "mm4"
+        },
+        "price_per_m": {
+          "kind": "number",
+          "unit": "CNY/m"
+        }
+      },
+      "ports": [
+        {
+          "id": "side_slot",
+          "kind": "slot_channel",
+          "params": {
+            "width": "$slot_width"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stock.profile.tube",
+      "parent": "stock.profile",
+      "label": "方管/圆管",
+      "required": {
+        "wall": {
+          "kind": "number",
+          "unit": "mm"
+        }
+      }
+    },
+    {
+      "id": "stock.profile.angle",
+      "parent": "stock.profile",
+      "label": "角型材",
+      "required": {
+        "wall": {
+          "kind": "number",
+          "unit": "mm"
+        }
+      }
+    },
+    {
+      "id": "stock.sheet",
+      "parent": "stock",
+      "label": "板材",
+      "traits": [
+        "flat_stock"
+      ],
+      "required": {
+        "thickness": {
+          "kind": "number",
+          "unit": "mm"
+        }
+      }
+    },
+    {
+      "id": "stock.rod",
+      "parent": "stock",
+      "abstract": true,
+      "label": "棒/轴料",
+      "traits": [
+        "axis"
+      ],
+      "required": {
+        "diameter": {
+          "kind": "number",
+          "unit": "mm"
+        }
+      }
+    },
+    {
+      "id": "stock.rod.smooth",
+      "parent": "stock.rod",
+      "label": "光轴",
+      "ports": [
+        {
+          "id": "shaft",
+          "kind": "shaft",
+          "params": {
+            "diameter": "$diameter"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stock.rod.threaded",
+      "parent": "stock.rod",
+      "label": "全牙螺杆",
+      "required": {
+        "pitch": {
+          "kind": "number",
+          "unit": "mm"
+        }
+      },
+      "ports": [
+        {
+          "id": "thread",
+          "kind": "thread_male",
+          "params": {
+            "diameter": "$diameter",
+            "pitch": "$pitch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "purchased",
+      "parent": "component",
+      "abstract": true,
+      "label": "标准件/外购件",
+      "traits": [
+        "catalog_item"
+      ]
+    },
+    {
+      "id": "purchased.fastener",
+      "parent": "purchased",
+      "abstract": true,
+      "label": "紧固件",
+      "traits": [
+        "fastens"
+      ]
+    },
+    {
+      "id": "purchased.fastener.bolt",
+      "parent": "purchased.fastener",
+      "label": "螺栓/螺丝",
+      "required": {
+        "diameter": {
+          "kind": "number",
+          "unit": "mm"
+        },
+        "pitch": {
+          "kind": "number",
+          "unit": "mm"
+        },
+        "length": {
+          "kind": "number",
+          "unit": "mm"
+        }
+      },
+      "ports": [
+        {
+          "id": "thread",
+          "kind": "thread_male",
+          "params": {
+            "diameter": "$diameter",
+            "pitch": "$pitch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "purchased.fastener.nut",
+      "parent": "purchased.fastener",
+      "label": "螺母",
+      "required": {
+        "diameter": {
+          "kind": "number",
+          "unit": "mm"
+        },
+        "pitch": {
+          "kind": "number",
+          "unit": "mm"
+        }
+      },
+      "ports": [
+        {
+          "id": "thread",
+          "kind": "thread_female",
+          "params": {
+            "diameter": "$diameter",
+            "pitch": "$pitch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "purchased.fastener.nut.tslot",
+      "parent": "purchased.fastener.nut",
+      "label": "T型槽螺母",
+      "required": {
+        "slot_width": {
+          "kind": "number",
+          "unit": "mm"
+        }
+      },
+      "ports": [
+        {
+          "id": "slot",
+          "kind": "slot_nut",
+          "params": {
+            "width": "$slot_width"
+          }
+        }
+      ]
+    },
+    {
+      "id": "purchased.fastener.washer",
+      "parent": "purchased.fastener",
+      "label": "垫圈",
+      "required": {
+        "inner_diameter": {
+          "kind": "number",
+          "unit": "mm"
+        },
+        "outer_diameter": {
+          "kind": "number",
+          "unit": "mm"
+        },
+        "thickness": {
+          "kind": "number",
+          "unit": "mm"
+        }
+      }
+    },
+    {
+      "id": "purchased.fastener.rivet",
+      "parent": "purchased.fastener",
+      "label": "铆钉",
+      "required": {
+        "diameter": {
+          "kind": "number",
+          "unit": "mm"
+        },
+        "length": {
+          "kind": "number",
+          "unit": "mm"
+        }
+      }
+    },
+    {
+      "id": "purchased.connector",
+      "parent": "purchased",
+      "abstract": true,
+      "label": "连接件",
+      "traits": [
+        "connects"
+      ]
+    },
+    {
+      "id": "purchased.connector.angle",
+      "parent": "purchased.connector",
+      "label": "角码",
+      "required": {
+        "series": {
+          "kind": "string"
+        }
+      }
+    },
+    {
+      "id": "purchased.connector.plate",
+      "parent": "purchased.connector",
+      "label": "连接板/端板"
+    },
+    {
+      "id": "purchased.connector.coupling",
+      "parent": "purchased.connector",
+      "label": "联轴器"
+    },
+    {
+      "id": "purchased.motion",
+      "parent": "purchased",
+      "abstract": true,
+      "label": "传动及运动件",
+      "traits": [
+        "kinematic"
+      ]
+    },
+    {
+      "id": "purchased.motion.linear",
+      "parent": "purchased.motion",
+      "abstract": true,
+      "label": "直线运动件"
+    },
+    {
+      "id": "purchased.motion.linear.rail",
+      "parent": "purchased.motion.linear",
+      "label": "直线导轨",
+      "required": {
+        "series": {
+          "kind": "string"
+        },
+        "length": {
+          "kind": "number",
+          "unit": "mm"
+        }
+      },
+      "ports": [
+        {
+          "id": "guide",
+          "kind": "linear_rail",
+          "params": {
+            "series": "$series"
+          }
+        }
+      ]
+    },
+    {
+      "id": "purchased.motion.linear.block",
+      "parent": "purchased.motion.linear",
+      "label": "导轨滑块",
+      "required": {
+        "series": {
+          "kind": "string"
+        }
+      },
+      "ports": [
+        {
+          "id": "guide",
+          "kind": "linear_block",
+          "params": {
+            "series": "$series"
+          }
+        }
+      ]
+    },
+    {
+      "id": "purchased.motion.linear.bushing",
+      "parent": "purchased.motion.linear",
+      "label": "直线轴承",
+      "required": {
+        "diameter": {
+          "kind": "number",
+          "unit": "mm"
+        }
+      },
+      "ports": [
+        {
+          "id": "bore",
+          "kind": "shaft_bore",
+          "params": {
+            "diameter": "$diameter"
+          }
+        }
+      ]
+    },
+    {
+      "id": "purchased.motion.rotation",
+      "parent": "purchased.motion",
+      "abstract": true,
+      "label": "旋转运动件"
+    },
+    {
+      "id": "purchased.motion.rotation.bearing",
+      "parent": "purchased.motion.rotation",
+      "label": "滚动轴承",
+      "required": {
+        "diameter": {
+          "kind": "number",
+          "unit": "mm"
+        }
+      },
+      "ports": [
+        {
+          "id": "bore",
+          "kind": "shaft_bore",
+          "params": {
+            "diameter": "$diameter"
+          }
+        }
+      ]
+    },
+    {
+      "id": "purchased.motion.screw",
+      "parent": "purchased.motion",
+      "label": "丝杆传动",
+      "required": {
+        "diameter": {
+          "kind": "number",
+          "unit": "mm"
+        },
+        "lead": {
+          "kind": "number",
+          "unit": "mm"
+        }
+      }
+    },
+    {
+      "id": "purchased.motion.gear",
+      "parent": "purchased.motion",
+      "label": "齿轮传动"
+    },
+    {
+      "id": "purchased.actuator",
+      "parent": "purchased",
+      "abstract": true,
+      "label": "驱动件",
+      "traits": [
+        "actuation"
+      ]
+    },
+    {
+      "id": "purchased.actuator.motor",
+      "parent": "purchased.actuator",
+      "label": "电机"
+    },
+    {
+      "id": "purchased.actuator.cylinder",
+      "parent": "purchased.actuator",
+      "label": "缸/气缸"
+    },
+    {
+      "id": "custom",
+      "parent": "component",
+      "abstract": true,
+      "label": "非标准制造件",
+      "traits": [
+        "requires_manufacturing"
+      ]
+    },
+    {
+      "id": "custom.cnc",
+      "parent": "custom",
+      "abstract": true,
+      "label": "CNC制造件"
+    },
+    {
+      "id": "custom.cnc.flat_plate",
+      "parent": "custom.cnc",
+      "label": "平板加工件",
+      "traits": [
+        "flat_stock"
+      ],
+      "required": {
+        "thickness": {
+          "kind": "number",
+          "unit": "mm"
+        }
+      }
+    },
+    {
+      "id": "custom.cnc.prismatic",
+      "parent": "custom.cnc",
+      "label": "方块铣削件"
+    },
+    {
+      "id": "custom.printed",
+      "parent": "custom",
+      "label": "3D打印件"
+    },
+    {
+      "id": "custom.printed.fdm",
+      "parent": "custom.printed",
+      "label": "FDM打印件",
+      "required": {
+        "material": {
+          "kind": "string"
+        },
+        "layerHeight": {
+          "kind": "number",
+          "unit": "mm"
+        }
+      },
+      "traits": [
+        "layer_direction_sensitive"
+      ]
+    }
+  ],
+  "port_pairs": [
+    {
+      "a": "thread_male",
+      "b": "thread_female",
+      "match": [
+        "diameter",
+        "pitch"
+      ]
+    },
+    {
+      "a": "slot_channel",
+      "b": "slot_nut",
+      "match": [
+        "width"
+      ]
+    },
+    {
+      "a": "shaft",
+      "b": "shaft_bore",
+      "match": [
+        "diameter"
+      ]
+    },
+    {
+      "a": "linear_rail",
+      "b": "linear_block",
+      "match": [
+        "series"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "extra": [{"mode":"trim","pose":{"gap":42,"travel":55,"feed":12}}],
+  "tolerances": {
+    "clamp":{"shaftPlus":0.02,"holeMinus":0.05,"axisOffset":0.04,"holePosition":0.03,"minClearance":0.02},
+    "guide":{"shaftPlus":0.02,"holeMinus":0.05,"axisOffset":0.04,"holePosition":0.03,"minClearance":0.02},
+    "screw":{"shaftPlus":0.02,"holeMinus":0.05,"axisOffset":0.04,"holePosition":0.03,"minClearance":0.02},
+    "rail":{"fixedHeightError":0.02,"movingHeightError":0.02,"datumMismatch":0.01,"maxStep":0.1},
+    "draws":5000,"seed":88
+  }
+}

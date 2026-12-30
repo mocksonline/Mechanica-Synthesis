@@ -26,13 +26,15 @@
     },
     "trim": {
       "travel": 220,
-      "toolEnvelopeAlongTravel": 80,
+      "toolEnvelopeAlongTravel": 100,
       "runwayEachEnd": 12,
       "minToolClearanceMM": 1
     },
     "backing": {
       "insertThickness": 8,
-      "shoulderExposure": 3
+      "shoulderExposure": 3,
+      "insertRise": 12,
+      "spineSag": 3
     },
     "press": {
       "faceLength": 220,
@@ -48,8 +50,13 @@
     "maxProfileSideFeatures": 4,
     "maxCncSetupDirectionsPerPart": 1,
     "allowCustomFlatPlate": true,
-    "maxEstimatedCostCNY": 350,
-    "preferFewerMachinedFeatures": true
+    "maxEstimatedCostCNY": 390,
+    "preferFewerMachinedFeatures": true,
+    "allowFdm": true,
+    "allowPrintedLoadBearing": false,
+    "allowedPrintMaterials": [
+      "PCTG-LW"
+    ]
   },
   "assumptions": [
     "Engineering demonstration only; stock price and section properties are illustrative, not supplier data.",

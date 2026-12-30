@@ -1,0 +1,16 @@
+{
+  "schema":"mechanica.components/0.1",
+  "basis":"Illustrative nominal type examples, not verified SKU specifications or manufacturing approval. No third-party CAD downloaded.",
+  "components":[
+    {"id":"demo-M12-rod","type":"stock.rod.threaded","diameter":12,"pitch":1.75,"source":"illustrative"},
+    {"id":"demo-M12-nut","type":"purchased.fastener.nut","diameter":12,"pitch":1.75,"source":"illustrative"},
+    {"id":"demo-M8-slot8-nut","type":"purchased.fastener.nut.tslot","diameter":8,"pitch":1.25,"slot_width":8,"source":"illustrative"},
+    {"id":"demo-M8-slot6-nut","type":"purchased.fastener.nut.tslot","diameter":8,"pitch":1.25,"slot_width":6,"source":"illustrative"},
+    {"id":"demo-M8x20-bolt","type":"purchased.fastener.bolt","diameter":8,"pitch":1.25,"length":20,"source":"illustrative"},
+    {"id":"demo-d8-shaft","type":"stock.rod.smooth","diameter":8,"source":"illustrative"},
+    {"id":"demo-d8-linear-bushing","type":"purchased.motion.linear.bushing","diameter":8,"source":"illustrative"},
+    {"id":"demo-MGN12-rail","type":"purchased.motion.linear.rail","series":"MGN12","length":350,"source":"illustrative"},
+    {"id":"demo-MGN12-block","type":"purchased.motion.linear.block","series":"MGN12","source":"illustrative"},
+    {"id":"demo-flat-plate-8","type":"custom.cnc.flat_plate","thickness":8,"source":"illustrative"}
+  ]
+}

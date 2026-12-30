@@ -1,0 +1,14 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {analyzeManufacturing,fixtureManufacturingProgram,auditFeatureCoverage} from "../src/manufacturing.mjs";
+import {loadJSON} from "../src/planner.mjs";
+const prices=loadJSON("catalog/stock.json").prices;
+const policy={maxProfileSideFeatures:0,maxCncSetupDirectionsPerPart:1,allowedMachiningFeatures:["drill_face","carrier_drill"]};
+const op=(normal,count=1,setupGroup="same_jig")=>({op:"drill_face",normal,count,setupGroup});
+const prog=(featuresA,featuresB)=>({schema:"mechanica.manufacturing/0.1",parts:[{id:"a",stockClass:"flat_plate",features:featuresA},{id:"b",stockClass:"flat_plate",features:featuresB}]});
+test("same fixture, process, stock and orientation share one setup",()=>{const r=analyzeManufacturing(prog([op("+Y",2)],[op("+Y",3)]),policy,prices);assert(r.accepted);assert.equal(r.setupGroups.length,1);assert.equal(r.costs.reduce((a,b)=>a+b.cost,0),5*prices.plate_hole+prices.plate_setup_batch);});
+test("opposite machining faces count as different directions",()=>{const r=analyzeManufacturing(prog([op("+Y"),op("-Y")],[]),policy,prices);assert(!r.accepted);assert.equal(r.setupGroups.length,2);assert(r.diagnostics.some(x=>x.code==="SETUP_DIRECTION_LIMIT"));});
+test("incompatible setup orientation across separate parts cannot share charge",()=>{const r=analyzeManufacturing(prog([op("+X")],[op("+Y")]),policy,prices);assert(r.accepted);assert.equal(r.setupGroups.length,2);});
+test("missing costs or unknown features fail closed",()=>{const r=analyzeManufacturing(prog([{op:"mill_any_shape",normal:"+Z",count:1}],[]),policy,prices);assert(!r.accepted);assert.equal(r.diagnostics[0].code,"UNSUPPORTED_FEATURE");const s=analyzeManufacturing(prog([op("+Y")],[]),policy,{});assert(!s.accepted);});
+test("side hole count and whitelist reject side manufacture",()=>{const r=analyzeManufacturing(fixtureManufacturingProgram("side_drilled"),policy,prices);assert(!r.accepted);assert.equal(r.sideFeatures,4);assert(r.diagnostics.some(x=>x.code==="FEATURE_NOT_ALLOWED"));});
+test("fixture count limit forces rejection",()=>{const r=analyzeManufacturing(fixtureManufacturingProgram("ear_plate"),{...policy,maxMachiningSetupBatches:1},prices);assert(!r.accepted);assert(r.diagnostics.some(x=>x.code==="SETUP_BATCH_LIMIT"));});
+test("audit catches missing generated feature",()=>{const r=analyzeManufacturing(prog([op("+Y",2)],[]),policy,prices);const a=auditFeatureCoverage(r,[{id:"a",features:[{op:"drill_face",normal:"Y",count:1}]}]);assert.equal(a.status,"fail");assert.equal(a.mismatches.length,1);});

@@ -1,0 +1,333 @@
+{
+  "schema": "mechanica.simulation/0.2",
+  "candidate": "4080-ear_plate-fdm",
+  "units": "mm",
+  "status": "pass",
+  "conditions": {
+    "method": "Replicad/OpenCascade nominal B-rep via geometry.verify",
+    "axes": [
+      "gap",
+      "travel",
+      "feed"
+    ],
+    "limit": 32,
+    "domains": {
+      "trim": {
+        "pose": {
+          "gap": 30,
+          "travel": 0,
+          "feed": 15
+        },
+        "ranges": {
+          "gap": [
+            30,
+            60
+          ],
+          "travel": [
+            -110,
+            110
+          ],
+          "feed": [
+            4,
+            26
+          ]
+        }
+      },
+      "backing": {
+        "pose": {
+          "gap": 46,
+          "travel": 0,
+          "feed": 23
+        },
+        "ranges": {
+          "gap": [
+            46,
+            60
+          ],
+          "travel": [
+            0,
+            0
+          ],
+          "feed": [
+            0,
+            0
+          ]
+        }
+      },
+      "press": {
+        "pose": {
+          "gap": 46,
+          "travel": 0,
+          "feed": 23
+        },
+        "ranges": {
+          "gap": [
+            46,
+            60
+          ],
+          "travel": [
+            0,
+            0
+          ],
+          "feed": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "aabbCandidateDepth_mm": 0.0002,
+    "booleanOverlapAbove_mm3": 0.002,
+    "invalidBelow_mm3": 0.000001,
+    "scope": "Discrete poses only. AABB filters pairs; only measured intersection volume confirms overlap. Boolean errors fail separately. Excludes visual references, tolerances, load and continuous motion."
+  },
+  "samples": [
+    {
+      "mode": "trim",
+      "pose": {
+        "gap": 30,
+        "travel": 0,
+        "feed": 15
+      },
+      "status": "pass",
+      "count": {
+        "broadphase": 300,
+        "booleanTests": 20
+      },
+      "hits": [],
+      "errors": [],
+      "invalid": [],
+      "excluded": [
+        "workpiece"
+      ]
+    },
+    {
+      "mode": "trim",
+      "pose": {
+        "gap": 60,
+        "travel": 0,
+        "feed": 15
+      },
+      "status": "pass",
+      "count": {
+        "broadphase": 300,
+        "booleanTests": 20
+      },
+      "hits": [],
+      "errors": [],
+      "invalid": [],
+      "excluded": [
+        "workpiece"
+      ]
+    },
+    {
+      "mode": "trim",
+      "pose": {
+        "gap": 30,
+        "travel": -110,
+        "feed": 15
+      },
+      "status": "pass",
+      "count": {
+        "broadphase": 300,
+        "booleanTests": 20
+      },
+      "hits": [],
+      "errors": [],
+      "invalid": [],
+      "excluded": [
+        "workpiece"
+      ]
+    },
+    {
+      "mode": "trim",
+      "pose": {
+        "gap": 30,
+        "travel": 110,
+        "feed": 15
+      },
+      "status": "pass",
+      "count": {
+        "broadphase": 300,
+        "booleanTests": 20
+      },
+      "hits": [],
+      "errors": [],
+      "invalid": [],
+      "excluded": [
+        "workpiece"
+      ]
+    },
+    {
+      "mode": "trim",
+      "pose": {
+        "gap": 30,
+        "travel": 0,
+        "feed": 4
+      },
+      "status": "pass",
+      "count": {
+        "broadphase": 300,
+        "booleanTests": 20
+      },
+      "hits": [],
+      "errors": [],
+      "invalid": [],
+      "excluded": [
+        "workpiece"
+      ]
+    },
+    {
+      "mode": "trim",
+      "pose": {
+        "gap": 30,
+        "travel": 0,
+        "feed": 26
+      },
+      "status": "pass",
+      "count": {
+        "broadphase": 300,
+        "booleanTests": 20
+      },
+      "hits": [],
+      "errors": [],
+      "invalid": [],
+      "excluded": [
+        "workpiece"
+      ]
+    },
+    {
+      "mode": "trim",
+      "pose": {
+        "gap": 60,
+        "travel": -110,
+        "feed": 4
+      },
+      "status": "pass",
+      "count": {
+        "broadphase": 300,
+        "booleanTests": 20
+      },
+      "hits": [],
+      "errors": [],
+      "invalid": [],
+      "excluded": [
+        "workpiece"
+      ]
+    },
+    {
+      "mode": "trim",
+      "pose": {
+        "gap": 60,
+        "travel": 110,
+        "feed": 26
+      },
+      "status": "pass",
+      "count": {
+        "broadphase": 300,
+        "booleanTests": 20
+      },
+      "hits": [],
+      "errors": [],
+      "invalid": [],
+      "excluded": [
+        "workpiece"
+      ]
+    },
+    {
+      "mode": "backing",
+      "pose": {
+        "gap": 46,
+        "travel": 0,
+        "feed": 23
+      },
+      "status": "pass",
+      "count": {
+        "broadphase": 153,
+        "booleanTests": 8
+      },
+      "hits": [],
+      "errors": [],
+      "invalid": [],
+      "excluded": [
+        "workpiece"
+      ]
+    },
+    {
+      "mode": "backing",
+      "pose": {
+        "gap": 60,
+        "travel": 0,
+        "feed": 23
+      },
+      "status": "pass",
+      "count": {
+        "broadphase": 153,
+        "booleanTests": 8
+      },
+      "hits": [],
+      "errors": [],
+      "invalid": [],
+      "excluded": [
+        "workpiece"
+      ]
+    },
+    {
+      "mode": "press",
+      "pose": {
+        "gap": 46,
+        "travel": 0,
+        "feed": 23
+      },
+      "status": "pass",
+      "count": {
+        "broadphase": 153,
+        "booleanTests": 8
+      },
+      "hits": [],
+      "errors": [],
+      "invalid": [],
+      "excluded": [
+        "workpiece"
+      ]
+    },
+    {
+      "mode": "press",
+      "pose": {
+        "gap": 60,
+        "travel": 0,
+        "feed": 23
+      },
+      "status": "pass",
+      "count": {
+        "broadphase": 153,
+        "booleanTests": 8
+      },
+      "hits": [],
+      "errors": [],
+      "invalid": [],
+      "excluded": [
+        "workpiece"
+      ]
+    },
+    {
+      "mode": "trim",
+      "pose": {
+        "gap": 42,
+        "travel": 55,
+        "feed": 12
+      },
+      "status": "pass",
+      "count": {
+        "broadphase": 300,
+        "booleanTests": 20
+      },
+      "hits": [],
+      "errors": [],
+      "invalid": [],
+      "excluded": [
+        "workpiece"
+      ]
+    }
+  ]
+}

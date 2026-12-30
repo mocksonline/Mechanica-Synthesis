@@ -1,0 +1,107 @@
+{
+  "schema": "mechanica.tolerances/0.2",
+  "candidate": "4080-ear_plate-fdm",
+  "units": "mm",
+  "status": "pass",
+  "fits": [
+    {
+      "id": "clamp",
+      "parts": [
+        "rod.left",
+        "rod.right",
+        "ear.fixed.left",
+        "ear.fixed.right",
+        "ear.moving.left",
+        "ear.moving.right"
+      ],
+      "shaft": 12,
+      "hole": 13.2,
+      "input": {
+        "shaftPlus": 0.02,
+        "holeMinus": 0.05,
+        "axisOffset": 0.04,
+        "holePosition": 0.03,
+        "minClearance": 0.02
+      },
+      "radialClearance": 0.565,
+      "offset": 0.1,
+      "residual": 0.465,
+      "margin": 0.445,
+      "status": "pass"
+    },
+    {
+      "id": "guide",
+      "parts": [
+        "plough.guide.-1",
+        "plough.guide.1",
+        "plough.shoe.fixed",
+        "plough.shoe.moving",
+        "plough.carriage"
+      ],
+      "shaft": 8,
+      "hole": 8.5,
+      "input": {
+        "shaftPlus": 0.02,
+        "holeMinus": 0.05,
+        "axisOffset": 0.04,
+        "holePosition": 0.03,
+        "minClearance": 0.02
+      },
+      "radialClearance": 0.215,
+      "offset": 0.15,
+      "residual": 0.065,
+      "margin": 0.045,
+      "status": "pass"
+    },
+    {
+      "id": "screw",
+      "parts": [
+        "plough.screw",
+        "plough.shoe.fixed",
+        "plough.shoe.moving",
+        "plough.carriage"
+      ],
+      "shaft": 7,
+      "hole": 7.6,
+      "input": {
+        "shaftPlus": 0.02,
+        "holeMinus": 0.05,
+        "axisOffset": 0.04,
+        "holePosition": 0.03,
+        "minClearance": 0.02
+      },
+      "radialClearance": 0.265,
+      "offset": 0.15,
+      "residual": 0.115,
+      "margin": 0.095,
+      "status": "pass"
+    }
+  ],
+  "plane": {
+    "parts": [
+      "rail.0",
+      "rail.1"
+    ],
+    "input": {
+      "fixedHeightError": 0.02,
+      "movingHeightError": 0.02,
+      "datumMismatch": 0.01,
+      "maxStep": 0.1
+    },
+    "nominalHeight": 85,
+    "worstStep": 0.05,
+    "margin": 0.05,
+    "status": "pass"
+  },
+  "basis": "Illustrative worst-case bounds. Shaft/hole errors are diametral. Radial loss = axis offset + two hole position errors + rail step (guide and screw only). Rail step = datum mismatch + both height errors.",
+  "exclusions": [
+    "No tolerance-modified B-rep, angular errors, runout, thread/nut fits, thermal or elastic deformation, preload, load capacity or process certification.",
+    "Nominal 12/13.2 clamp, 8/8.5 guide and 7/7.6 feed diameters are simplified geometry. Error budgets are assumptions, not measurements."
+  ],
+  "monteCarlo": {
+    "draws": 5000,
+    "seed": 88,
+    "failures": 0,
+    "model": "Independent uniform one-sided diameter losses and signed scalar errors, common rail mismatch per draw. Illustrative only, never overrides worst case."
+  }
+}

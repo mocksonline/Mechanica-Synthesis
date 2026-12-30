@@ -1,0 +1,16 @@
+{
+  "schema":"mechanica.external-catalogs/0.1",
+  "policy":"metadata-only by default; NEVER clone or bulk-download remote component libraries. Explicit per-asset selection and license review are required before materialization.",
+  "sources":[
+    {
+      "id":"freecad-library",
+      "repository":"https://github.com/FreeCAD/FreeCAD-library",
+      "asset_license":"CC-BY-3.0",
+      "license_source":"https://github.com/FreeCAD/FreeCAD-library#license",
+      "categories":["Mechanical Parts","Pipes and tubes","Electro-pneumatic","Hydraulics","Electrical Parts","Electronics Parts","Sensors","Robots"],
+      "materialization":"disabled",
+      "attribution_required":true,
+      "notes":"Community library; each asset author must be attributed. Folder category is not a verified engineering specification. Keep source commit, path, authors and license when explicitly importing an individual asset. No assets downloaded."
+    }
+  ]
+}

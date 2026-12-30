@@ -3,6 +3,10 @@ import {mkdirSync,writeFileSync,readFileSync,existsSync,copyFileSync} from "node
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {loadJSON,plan} from "./planner.mjs";
+import {auditFeatureCoverage} from "./manufacturing.mjs";
+import {backingSpec} from "./backing.mjs";
+import {localizeReport} from "./localize.mjs";
+import {defaultTypes,defaultComponents,externalSources} from "./catalog.mjs";
 import {init,createParts,verify,exportScene,stepBytes,disposeParts} from "./geometry.mjs";
 const home=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const args=process.argv.slice(2);
@@ -10,6 +14,14 @@ const get=(key,defaultValue)=>{let ix=args.indexOf(key);return ix<0?defaultValue
 const output=(dir,name,data)=>writeFileSync(path.join(dir,name),JSON.stringify(data,null,2)+"\n");
 const check=(name,status,detail)=>({name,status,detail});
 async function main(){
+ if(args[0]==="catalog"){
+  const registry=defaultTypes(),stock=loadJSON(get("--catalog",path.join(home,"catalog/stock.json"))).profiles,records=[...stock,...defaultComponents()];
+  const type=get("--type","component");
+  if(args[1]==="list"){console.log(JSON.stringify({type,types:registry.list(type),components:registry.query(records,type)},null,2));return;}
+  if(args[1]==="describe"&&args[2]){console.log(JSON.stringify(registry.describe(args[2]),null,2));return;}
+  if(args[1]==="sources"){console.log(JSON.stringify(externalSources(),null,2));return;}
+  throw new Error("Usage: catalog list --type TYPE | catalog describe TYPE | catalog sources");
+ }
  if(args[0]!=="compile"||!args[1]){
   console.error("Usage: node src/cli.mjs compile PATH --out DIRECTORY [--catalog PATH] [--plan-only]");
   process.exitCode=2;return;
@@ -23,7 +35,7 @@ async function main(){
  report.checks.push(check("Feature and setup policy",report.selected?"pass":"fail",report.selected?"Candidate selected from finite catalog under declared policy.":"No feasible candidate."));
  output(out,"intent.json",intent);
  if(!report.selected||args.includes("--plan-only")){
-  output(out,"report.json",report);console.log(JSON.stringify({status:report.status,selected:report.selected?.id??null,candidates:report.candidates.length,report:path.join(out,"report.json")}));if(!report.selected)process.exitCode=3;return;
+  output(out,"report.json",report);localizeReport(out);console.log(JSON.stringify({status:report.status,selected:report.selected?.id??null,candidates:report.candidates.length,report:path.join(out,"report.json")}));if(!report.selected)process.exitCode=3;return;
  }
  await init();
  // Exact CAD checks in nominal poses of all three attachment modes. Reject the entire engineering candidate on a collision.
@@ -44,6 +56,15 @@ async function main(){
  }
  if(!chosen){report.status="geometry_infeasible";report.selected=null;report.costs=[];output(out,"report.json",report);console.log(JSON.stringify({status:report.status,report:path.join(out,"report.json")}));process.exitCode=4;return;}
  report.selected=chosen;report.costs=chosen.costs;
+ // Real generated features must agree with the planned machining program.
+ const trimParts=nominal.find(x=>x.mode==="trim").parts;
+ const featureAudit=auditFeatureCoverage(chosen.manufacturing,trimParts);
+ report.checks.push(check("Machining feature manifest coverage",featureAudit.status,featureAudit));
+ const printedParts=trimParts.filter(p=>p.features.some(f=>f.op==="fdm_print"));
+ const additiveOK=chosen.grip_route==="fdm"?chosen.additive?.accepted&&printedParts.length===1&&printedParts[0].id===chosen.additive.part.id:printedParts.length===0;
+ report.checks.push(check("Additive manufacturing policy",additiveOK?"pass":"fail",{material:chosen.additive?.part.material??"无",mass_g:chosen.additive?.mass_g??0,minutes:chosen.additive?.part.machineMinutes??0}));
+ if(chosen.additive)output(out,"additive.json",chosen.additive);
+ output(out,"manufacturing.json",chosen.manufacturing);
  // Analytic interval checks for the declared simple axes/envelopes.
  const f=intent.functions,L=chosen.L;
  const runway=(L-f.trim.travel-f.trim.toolEnvelopeAlongTravel)/2;
@@ -52,6 +73,7 @@ async function main(){
  report.checks.push(check("Trim travel interval",runway>=f.trim.runwayEachEnd?"pass":"fail",{available_each_end_mm:runway,required_each_end_mm:f.trim.runwayEachEnd}));
  report.checks.push(check("Rod / workpiece interval",rodClear>=f.trim.minToolClearanceMM?"pass":"fail",{clearance_mm:rodClear}));
  report.checks.push(check("Support / hanging book interval",supportClear>=5?"pass":"fail",{clearance_mm:supportClear}));
+ report.checks.push(check("Backing shoulder tangent geometry","pass",{...backingSpec(intent),meaning:"Nominal target arc tangent at raised jaw tip; the preform is lifted above that by shoulder allowance."}));
  report.checks.push(check("Clamp span",chosen.gMax>=intent.workpiece.clampThickness.max+2*f.backing.insertThickness?"pass":"fail",{max_gap:chosen.gMax}));
  report.checks.push(check("Approximate jaw deflection","estimate",{mm:chosen.deflection_mm,limit_mm:f.clamp.maxJawDeflectionMM,method:"simply supported beam, illustrative catalog inertia, excludes joint compliance"}));
  // Sample endpoint trim poses at nominal and maximum jaw opening. Not a general continuous collision certificate.
@@ -72,7 +94,7 @@ async function main(){
  if(report.checks.some(c=>c.status==="fail"))ok=false;
  report.status=ok?"prototype_pass":"prototype_geometry_failed";
  report.geometry_checks=geometryChecks;
- report.limitations.push("Exact B-rep overlap checks are performed only at the listed poses; interval checks cover simple declared envelopes, NOT arbitrary continuous 6D collision or tolerance robustness.","Book, cutting-tool envelope and thread detail are references or simplified; excluded visual-only bodies are listed in scene and never exported as manufacturing geometry.","No actual blade, fastener detailed BOM, fixture safety, stock vendor dimensions, tolerance, wrench access or load certification. DO NOT fabricate without engineering review.");
+ report.limitations.push("Exact B-rep overlap checks are performed only at the listed poses; interval checks cover simple declared envelopes, NOT arbitrary continuous 6D collision or tolerance robustness.","Book is reference only; cutter geometry is a blunt illustrative purchased-part blank and thread detail is simplified. Excluded visual-only bodies are listed in scene and never exported as manufacturing geometry.","No actual blade, fastener detailed BOM, fixture safety, stock vendor dimensions, tolerance, wrench access or load certification. DO NOT fabricate without engineering review.");
  report.artifacts=[];
  if(ok){
   for(const {mode,pose,parts} of nominal){
@@ -92,6 +114,7 @@ async function main(){
  }
  nominal.forEach(s=>disposeParts(s.parts));
  output(out,"report.json",report);
+ localizeReport(out);
  if(ok)for(const mode of ["backing","press"])copyFileSync(path.join(out,"report.json"),path.join(out,mode,"report.json"));
  console.log(JSON.stringify({status:report.status,selected:chosen.id,cost:chosen.total_cost,candidates:report.candidates.length,geometry_checks:geometryChecks.length,report:path.join(out,"report.json")}));
  if(!ok)process.exitCode=4;

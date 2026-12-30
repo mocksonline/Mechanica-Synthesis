@@ -1,6 +1,8 @@
 import initOC from "replicad-opencascadejs";
 import {createRequire} from "node:module";
-import {setOC,makeBox,makeCylinder,makePolygon,basicFaceExtrusion,Vector,measureVolume,exportSTEP} from "replicad";
+import {backingSpec} from "./backing.mjs";
+import {GRIP_DIMENSIONS} from "./additive.mjs";
+import {setOC,makeBox,makeCylinder,makePolygon,makeLine,makeThreePointArc,assembleWire,makeFace,basicFaceExtrusion,Vector,measureVolume,exportSTEP} from "replicad";
 const require=createRequire(import.meta.url);
 let ready;
 export async function init(){return ready??=(async()=>setOC(await initOC({locateFile:()=>require.resolve("replicad-opencascadejs/wasm"),print:()=>{},printErr:(...a)=>console.error(...a)})))();}
@@ -43,11 +45,19 @@ function shoe(x,y0,y1,H,length){
  for(const [dx,r] of [[-25,4.25],[0,3.8],[25,4.25]])s=clearHole(s,x+dx,y0-1,H+20,r,y1-y0+2);
  return s;
 }
-function wedge(x0,L,y0,zTop,thick,mirror=false){
- // Thin wedge inserted between jaw and book; bevel away from paper.
- const a=mirror?y0+thick:y0, b=mirror?y0:y0+thick;
- const poly=makePolygon([[x0,a,zTop-60],[x0,b,zTop-60],[x0,b,zTop],[x0,a+(b-a)*0.45,zTop]]);
+function wedge(x0,L,y0,zTip,thick,slope,mirror=false){
+ // Actual inner support edge is above the guide. The slope follows the
+ // tangent of the nominal circular spine, falling outwards from the tip.
+ const outer=mirror?y0+thick:y0, inner=mirror?y0:y0+thick;
+ const poly=makePolygon([[x0,outer,zTip-70],[x0,inner,zTip-70],[x0,inner,zTip],[x0,outer,zTip-thick*slope]]);
  let solid=basicFaceExtrusion(poly,new Vector([L,0,0]));safe(poly);return solid;
+}
+function roundBook(length,y0,y1,zEdge,width,sag){
+ const x=-length/2, zBottom=zEdge-width;
+ const p0=[x,y0,zBottom],p1=[x,y1,zBottom],p2=[x,y1,zEdge],p3=[x,y0,zEdge],mid=[x,(y0+y1)/2,zEdge+sag];
+ const edges=[makeLine(p0,p1),makeLine(p1,p2),makeThreePointArc(p2,mid,p3),makeLine(p3,p0)];
+ const wire=assembleWire(edges), face=makeFace(wire), solid=basicFaceExtrusion(face,new Vector([length,0,0]));
+ safe(face);safe(wire);for(const e of edges)safe(e);return solid;
 }
 export function createParts(plan,intent,{gap=plan.nom,travel=0,feed=gap/2,mode="trim"}={}){
  const {L,W,H,plate,rodX,rodLength,gMax}=plan,side=plan.architecture==="side_drilled",a=[],book=intent.workpiece,f=intent.functions;
@@ -72,21 +82,33 @@ export function createParts(plan,intent,{gap=plan.nom,travel=0,feed=gap/2,mode="
   add("support."+n,"支承横梁 "+n,"profile",COLORS.foot,box(sx-20,-W-15,-20,sx+20,-W-15+span,0),{},[{op:"cut_profile",length:span}]);
  }
  if(mode==="trim"){
-  const l=f.trim.toolEnvelopeAlongTravel;
+  const l=Math.min(80,f.trim.toolEnvelopeAlongTravel-20);
   const x=travel,s0=-W,s1=gap;
   add("plough.shoe.fixed","书刨固定导向座","cnc",COLORS.plough,shoe(x,s0,0,H,l),TRAVEL,[{op:"drill_face",normal:"Y",count:3}]);
   add("plough.shoe.moving","书刨活动导向座","cnc",COLORS.plough,shoe(x,s1,s1+W,H,l),BOTH,[{op:"drill_face",normal:"Y",count:3}]);
   for(const sign of [-1,1])add("plough.guide."+sign,"Ø8 书刨光轴","standard",COLORS.rod,cylY(x+sign*25,-W-5,H+20,4,2*W+gMax+10),TRAVEL);
-  add("plough.screw","横向进给丝杆（无螺纹细节）","standard",COLORS.rod,cylY(x,-W-8,H+20,3.5,2*W+gMax+16),TRAVEL);
+  // Metal screw extends into the separate handwheel core; the outer grip
+  // is replaceable stock or a printed auxiliary ring, never the main load path.
+  const knobY=gMax+W+5,knob=GRIP_DIMENSIONS;
+  add("plough.screw","横向进给丝杆（简化螺纹）","standard",COLORS.rod,cylY(x,-W-8,H+20,3.5,2*W+gMax+25),TRAVEL);
+  add("plough.knob.core","进给手轮金属芯（接口示意）","standard",COLORS.rod,ringY(x,knobY,H+20,knob.coreRadius,3.75,knob.length),TRAVEL);
+  const isPrint=plan.grip_route==="fdm";
+  add("plough.knob.grip",isPrint?"进给手轮打印握持环":"进给手轮外购握持环",isPrint?"printed":"standard",isPrint?"#d1965a":COLORS.nut,ringY(x,knobY,H+20,knob.outerRadius,knob.innerRadius,knob.length),TRAVEL,isPrint?[{op:"fdm_print",material:plan.additive?.part.material,orientation:"+Y",layerHeight:0.2}]:[]);
   add("plough.carriage","进给滑块","cnc",COLORS.plate,shoe(x,feed-4,feed+4,H,68),FEED,[{op:"drill_face",normal:"Y",count:3}]);
-  // Blunt reference solid indicates the cutting plane. NOT a fabrication blade.
-  add("blade.envelope","刀具位置示意（不供制造）","reference",COLORS.blade,box(x-18,feed-3,H+4,x+18,feed+3,H+5),FEED,[],true);
+  // Blunt generic purchased cutter blank, not a dimensioned cutting-edge or sharpening design.
+  const bf=makePolygon([[x-25,feed-3.4,H+3],[x+38,feed-3.4,H+3],[x+50,feed-1,H+3],[x+50,feed+1,H+3],[x+38,feed+3.4,H+3],[x-25,feed+3.4,H+3]]);
+  const blade=basicFaceExtrusion(bf,new Vector([0,0,2]));safe(bf);
+  add("plough.blade","书刨刀片（外购刀具选型示意）","standard","#d9e3ed",blade,FEED,[]);
   add("workpiece","A5书芯（切削对象，示意）","reference",COLORS.book,box(-book.length/2,0,H+5-book.width,book.length/2,gap,H+5),{},[],true);
  }else if(mode==="backing"){
-  const t=f.backing.insertThickness,raised=f.backing.shoulderExposure,workGap=gap-2*t;
-  add("backing.fixed","起脊斜肩夹板 A","cnc",COLORS.insert,wedge(-book.length/2-8,book.length+16,0,H+5,t,false),{},[{op:"wedge_stock"}]);
-  add("backing.moving","起脊斜肩夹板 B","cnc",COLORS.insert,wedge(-book.length/2-8,book.length+16,gap-t,H+5,t,true),MOVE,[{op:"wedge_stock"}]);
-  add("workpiece","书芯起脊保留高度","reference",COLORS.book,box(-book.length/2,t,H+5+raised-book.width,book.length/2,t+workGap,H+5+raised),{},[],true);
+  const t=f.backing.insertThickness, spec=backingSpec(intent),workGap=gap-2*t;
+  const tip=H+5+spec.inner_rise_mm;
+  add("backing.fixed","高出滑面的切线斜肩夹板 A","cnc",COLORS.insert,wedge(-book.length/2-8,book.length+16,0,tip,t,spec.slope,false),{},[{op:"wedge_stock"}]);
+  add("backing.moving","高出滑面的切线斜肩夹板 B","cnc",COLORS.insert,wedge(-book.length/2-8,book.length+16,gap-t,tip,t,spec.slope,true),MOVE,[{op:"wedge_stock"}]);
+  // Raised unbacked book: side edges protrude by the shoulder allowance.
+  // Lowering the circular target by that allowance places its tangent at the insert inner tip.
+  const sag=(workGap/2)*Math.tan(spec.tangent_angle_deg*Math.PI/360);
+  add("workpiece","扒圆后露出的书脊（参考）","reference",COLORS.book,roundBook(book.length,t,t+workGap,tip+spec.preform_exposure_mm,book.width,sag),{},[],true);
  }else if(mode==="press"){
   const t=8,h=f.press.faceWidth,length=f.press.faceLength;
   add("press.fixed","大面积压板 A","cnc",COLORS.insert,box(-length/2,0,H-h,length/2,t,H+5),{},[{op:"saw_plate"}]);
@@ -113,7 +135,7 @@ export function verify(parts){
  return {status:hits.length||invalid.length?"fail":"pass",count,hits,invalid};
 }
 export function exportScene(parts,plan,intent,pose,mode){
- const scene={title:intent.title+" / "+mode,units:"mm",mode,pose,ranges:{gap:[pose.gap,plan.gMax],travel:mode==="trim"?[-intent.functions.trim.travel/2,intent.functions.trim.travel/2]:[0,0],feed:mode==="trim"?[4,pose.gap-4]:[0,0]},parts:[]};
+ const scene={title:intent.title+" / "+({trim:"裁切",backing:"起脊",press:"压平"}[mode]??mode),units:"mm",mode,pose,ranges:{gap:[pose.gap,plan.gMax],travel:mode==="trim"?[-intent.functions.trim.travel/2,intent.functions.trim.travel/2]:[0,0],feed:mode==="trim"?[4,pose.gap-4]:[0,0]},parts:[]};
  for(const p of parts){
   const m=p.shape.mesh({tolerance:.1,angularTolerance:.25});
   scene.parts.push({id:p.id,name:p.name,category:p.category,color:p.color,vertices:Array.from(m.vertices),normals:Array.from(m.normals),triangles:Array.from(m.triangles),motion:p.motion,visualOnly:p.visualOnly,features:p.features});

@@ -1,24 +1,65 @@
 {
   "status": "prototype_pass",
   "selected": {
-    "id": "4080-ear_plate",
+    "id": "4080-ear_plate-fdm",
     "profile": "4080",
     "architecture": "ear_plate",
-    "L": 340,
+    "grip_route": "fdm",
+    "additive": {
+      "accepted": true,
+      "diagnostics": [],
+      "costs": [
+        {
+          "name": "FDM material",
+          "cost": 0.22,
+          "quantity": 5.54,
+          "op": "fdm_print"
+        },
+        {
+          "name": "FDM machine time",
+          "cost": 2.56,
+          "quantity": 16,
+          "op": "fdm_print"
+        },
+        {
+          "name": "FDM postprocessing",
+          "cost": 1.5,
+          "quantity": 3,
+          "op": "labor"
+        }
+      ],
+      "part": {
+        "id": "plough.knob.grip",
+        "type": "custom.printed.fdm",
+        "process": "fdm_print",
+        "material": "PCTG-LW",
+        "loadRole": "auxiliary_grip",
+        "orientation": "+Y",
+        "layerHeight": 0.2,
+        "estimatedSolidVolumeMM3": 7750.560403818306,
+        "estimatedMaterialFraction": 0.65,
+        "machineMinutes": 16,
+        "handlingMinutes": 3,
+        "minWallMM": 3
+      },
+      "mass_g": 5.54,
+      "basis": "Illustrative mass and time model, not sliced material/print time; no torque or layer-strength guarantee."
+    },
+    "L": 360,
     "W": 40,
     "H": 80,
     "plate": 8,
-    "rodX": 185,
+    "rodX": 195,
     "rodLength": 190,
     "gMin": 20,
     "gMax": 60,
     "nom": 30,
-    "deflection_mm": 0.03059,
-    "total_cost": 289.9,
+    "deflection_mm": 0.03582,
+    "total_cost": 324.1,
     "costs": [
       {
         "name": "Two stock profiles",
-        "cost": 48.96,
+        "cost": 51.84,
         "quantity": 2,
         "op": "stock"
       },
@@ -30,7 +71,7 @@
       },
       {
         "name": "Guide strips",
-        "cost": 17.68,
+        "cost": 18.72,
         "quantity": 2,
         "op": "stock"
       },
@@ -59,22 +100,22 @@
         "op": "stock"
       },
       {
+        "name": "Book plough blade",
+        "cost": 23,
+        "quantity": 1,
+        "op": "stock"
+      },
+      {
+        "name": "Feed handwheel metal core",
+        "cost": 3,
+        "quantity": 1,
+        "op": "stock"
+      },
+      {
         "name": "Plough carrier stock",
         "cost": 12,
         "quantity": 3,
         "op": "stock"
-      },
-      {
-        "name": "Plough drill operations",
-        "cost": 13.5,
-        "quantity": 9,
-        "op": "drill_face"
-      },
-      {
-        "name": "Plough fixture setup",
-        "cost": 15,
-        "quantity": 1,
-        "op": "setup"
       },
       {
         "name": "Backing inserts",
@@ -101,48 +142,227 @@
         "op": "stock"
       },
       {
+        "name": "T-slot fastener sets",
+        "cost": 12,
+        "quantity": 8,
+        "op": "stock"
+      },
+      {
+        "name": "Plough drill operations",
+        "cost": 13.5,
+        "quantity": 9,
+        "op": "carrier_drill"
+      },
+      {
         "name": "Plate through holes on one face",
         "cost": 18,
         "quantity": 12,
         "op": "drill_face"
       },
       {
-        "name": "Plate batch one-face setup",
-        "cost": 18,
+        "name": "Plough fixture setup",
+        "op": "setup",
+        "process": "carrier_drill",
         "quantity": 1,
-        "op": "setup"
+        "cost": 15
       },
       {
-        "name": "T-slot fastener sets",
-        "cost": 12,
-        "quantity": 8,
-        "op": "stock"
+        "name": "Plate machining setup",
+        "op": "setup",
+        "process": "drill_face",
+        "quantity": 1,
+        "cost": 18
+      },
+      {
+        "name": "FDM material",
+        "cost": 0.22,
+        "quantity": 5.54,
+        "op": "fdm_print"
+      },
+      {
+        "name": "FDM machine time",
+        "cost": 2.56,
+        "quantity": 16,
+        "op": "fdm_print"
+      },
+      {
+        "name": "FDM postprocessing",
+        "cost": 1.5,
+        "quantity": 3,
+        "op": "labor"
       }
     ],
     "accepted": true,
     "reasons": [],
-    "sideFeatures": 0
+    "sideFeatures": 0,
+    "manufacturing": {
+      "accepted": true,
+      "diagnostics": [],
+      "costs": [
+        {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "carrier_drill"
+        },
+        {
+          "name": "Plate through holes on one face",
+          "cost": 18,
+          "quantity": 12,
+          "op": "drill_face"
+        },
+        {
+          "name": "Plough fixture setup",
+          "op": "setup",
+          "process": "carrier_drill",
+          "quantity": 1,
+          "cost": 15
+        },
+        {
+          "name": "Plate machining setup",
+          "op": "setup",
+          "process": "drill_face",
+          "quantity": 1,
+          "cost": 18
+        }
+      ],
+      "sideFeatures": 0,
+      "setupGroups": [
+        {
+          "key": "carrier_drill|carrier|+Y|matching_carrier_drill_jig",
+          "process": "carrier_drill",
+          "stock": "carrier",
+          "normal": "+Y",
+          "fixture": "matching_carrier_drill_jig",
+          "parts": [
+            "plough.shoe.fixed",
+            "plough.shoe.moving",
+            "plough.carriage"
+          ],
+          "fee": 15
+        },
+        {
+          "key": "drill_face|flat_plate|+Y|matching_ear_plate_jig",
+          "process": "drill_face",
+          "stock": "flat_plate",
+          "normal": "+Y",
+          "fixture": "matching_ear_plate_jig",
+          "parts": [
+            "ear.fixed.left",
+            "ear.moving.left",
+            "ear.fixed.right",
+            "ear.moving.right"
+          ],
+          "fee": 18
+        }
+      ],
+      "expectedFeatures": [
+        {
+          "part": "ear.fixed.left",
+          "op": "drill_face",
+          "normal": "+Y",
+          "count": 3
+        },
+        {
+          "part": "ear.fixed.right",
+          "op": "drill_face",
+          "normal": "+Y",
+          "count": 3
+        },
+        {
+          "part": "ear.moving.left",
+          "op": "drill_face",
+          "normal": "+Y",
+          "count": 3
+        },
+        {
+          "part": "ear.moving.right",
+          "op": "drill_face",
+          "normal": "+Y",
+          "count": 3
+        },
+        {
+          "part": "plough.carriage",
+          "op": "carrier_drill",
+          "normal": "+Y",
+          "count": 3
+        },
+        {
+          "part": "plough.shoe.fixed",
+          "op": "carrier_drill",
+          "normal": "+Y",
+          "count": 3
+        },
+        {
+          "part": "plough.shoe.moving",
+          "op": "carrier_drill",
+          "normal": "+Y",
+          "count": 3
+        }
+      ]
+    }
   },
   "candidates": [
     {
-      "id": "4080-side_drilled",
+      "id": "4080-side_drilled-fdm",
       "profile": "4080",
       "architecture": "side_drilled",
-      "L": 340,
+      "grip_route": "fdm",
+      "additive": {
+        "accepted": true,
+        "diagnostics": [],
+        "costs": [
+          {
+            "name": "FDM material",
+            "cost": 0.22,
+            "quantity": 5.54,
+            "op": "fdm_print"
+          },
+          {
+            "name": "FDM machine time",
+            "cost": 2.56,
+            "quantity": 16,
+            "op": "fdm_print"
+          },
+          {
+            "name": "FDM postprocessing",
+            "cost": 1.5,
+            "quantity": 3,
+            "op": "labor"
+          }
+        ],
+        "part": {
+          "id": "plough.knob.grip",
+          "type": "custom.printed.fdm",
+          "process": "fdm_print",
+          "material": "PCTG-LW",
+          "loadRole": "auxiliary_grip",
+          "orientation": "+Y",
+          "layerHeight": 0.2,
+          "estimatedSolidVolumeMM3": 7750.560403818306,
+          "estimatedMaterialFraction": 0.65,
+          "machineMinutes": 16,
+          "handlingMinutes": 3,
+          "minWallMM": 3
+        },
+        "mass_g": 5.54,
+        "basis": "Illustrative mass and time model, not sliced material/print time; no torque or layer-strength guarantee."
+      },
+      "L": 360,
       "W": 40,
       "H": 80,
       "plate": 8,
-      "rodX": 148,
+      "rodX": 158,
       "rodLength": 170,
       "gMin": 20,
       "gMax": 60,
       "nom": 30,
-      "deflection_mm": 0.01566,
-      "total_cost": 259.42,
+      "deflection_mm": 0.01905,
+      "total_cost": 293.62,
       "costs": [
         {
           "name": "Two stock profiles",
-          "cost": 48.96,
+          "cost": 51.84,
           "quantity": 2,
           "op": "stock"
         },
@@ -154,7 +374,7 @@
         },
         {
           "name": "Guide strips",
-          "cost": 17.68,
+          "cost": 18.72,
           "quantity": 2,
           "op": "stock"
         },
@@ -183,22 +403,22 @@
           "op": "stock"
         },
         {
+          "name": "Book plough blade",
+          "cost": 23,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Feed handwheel metal core",
+          "cost": 3,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
           "name": "Plough carrier stock",
           "cost": 12,
           "quantity": 3,
           "op": "stock"
-        },
-        {
-          "name": "Plough drill operations",
-          "cost": 13.5,
-          "quantity": 9,
-          "op": "drill_face"
-        },
-        {
-          "name": "Plough fixture setup",
-          "cost": 15,
-          "quantity": 1,
-          "op": "setup"
         },
         {
           "name": "Backing inserts",
@@ -219,48 +439,459 @@
           "op": "labor"
         },
         {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "carrier_drill"
+        },
+        {
           "name": "Profile side drilling",
           "cost": 12,
           "quantity": 4,
           "op": "profile_side_drill"
         },
         {
-          "name": "Profile side setup (shared orientation)",
-          "cost": 24,
+          "name": "Plough fixture setup",
+          "op": "setup",
+          "process": "carrier_drill",
           "quantity": 1,
-          "op": "setup"
+          "cost": 15
+        },
+        {
+          "name": "Profile side setup",
+          "op": "setup",
+          "process": "profile_side_drill",
+          "quantity": 1,
+          "cost": 24
+        },
+        {
+          "name": "FDM material",
+          "cost": 0.22,
+          "quantity": 5.54,
+          "op": "fdm_print"
+        },
+        {
+          "name": "FDM machine time",
+          "cost": 2.56,
+          "quantity": 16,
+          "op": "fdm_print"
+        },
+        {
+          "name": "FDM postprocessing",
+          "cost": 1.5,
+          "quantity": 3,
+          "op": "labor"
         }
       ],
       "accepted": false,
       "reasons": [
         {
           "code": "FEATURE_NOT_ALLOWED",
-          "message": "Four transverse drilled profile holes exceed policy",
+          "message": "Profile side features exceed the permitted count",
           "required": 4,
           "allowed": 0
         }
       ],
-      "sideFeatures": 4
+      "sideFeatures": 4,
+      "manufacturing": {
+        "accepted": false,
+        "diagnostics": [
+          {
+            "code": "FEATURE_NOT_ALLOWED",
+            "message": "Profile side features exceed the permitted count",
+            "required": 4,
+            "allowed": 0
+          }
+        ],
+        "costs": [
+          {
+            "name": "Plough drill operations",
+            "cost": 13.5,
+            "quantity": 9,
+            "op": "carrier_drill"
+          },
+          {
+            "name": "Profile side drilling",
+            "cost": 12,
+            "quantity": 4,
+            "op": "profile_side_drill"
+          },
+          {
+            "name": "Plough fixture setup",
+            "op": "setup",
+            "process": "carrier_drill",
+            "quantity": 1,
+            "cost": 15
+          },
+          {
+            "name": "Profile side setup",
+            "op": "setup",
+            "process": "profile_side_drill",
+            "quantity": 1,
+            "cost": 24
+          }
+        ],
+        "sideFeatures": 4,
+        "setupGroups": [
+          {
+            "key": "carrier_drill|carrier|+Y|matching_carrier_drill_jig",
+            "process": "carrier_drill",
+            "stock": "carrier",
+            "normal": "+Y",
+            "fixture": "matching_carrier_drill_jig",
+            "parts": [
+              "plough.shoe.fixed",
+              "plough.shoe.moving",
+              "plough.carriage"
+            ],
+            "fee": 15
+          },
+          {
+            "key": "profile_side_drill|profile|+Y|matching_profile_drill_jig",
+            "process": "profile_side_drill",
+            "stock": "profile",
+            "normal": "+Y",
+            "fixture": "matching_profile_drill_jig",
+            "parts": [
+              "jaw.fixed",
+              "jaw.moving"
+            ],
+            "fee": 24
+          }
+        ],
+        "expectedFeatures": [
+          {
+            "part": "jaw.fixed",
+            "op": "profile_side_drill",
+            "normal": "+Y",
+            "count": 2
+          },
+          {
+            "part": "jaw.moving",
+            "op": "profile_side_drill",
+            "normal": "+Y",
+            "count": 2
+          },
+          {
+            "part": "plough.carriage",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.fixed",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.moving",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          }
+        ]
+      }
     },
     {
-      "id": "40120-side_drilled",
+      "id": "4080-side_drilled-stock",
+      "profile": "4080",
+      "architecture": "side_drilled",
+      "grip_route": "stock",
+      "additive": null,
+      "L": 360,
+      "W": 40,
+      "H": 80,
+      "plate": 8,
+      "rodX": 158,
+      "rodLength": 170,
+      "gMin": 20,
+      "gMax": 60,
+      "nom": 30,
+      "deflection_mm": 0.01905,
+      "total_cost": 298.34,
+      "costs": [
+        {
+          "name": "Two stock profiles",
+          "cost": 51.84,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Saw cuts",
+          "cost": 6,
+          "quantity": 2,
+          "op": "cut_profile"
+        },
+        {
+          "name": "Guide strips",
+          "cost": 18.72,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Threaded rods",
+          "cost": 4.08,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Nuts and washers",
+          "cost": 7.2,
+          "quantity": 4,
+          "op": "stock"
+        },
+        {
+          "name": "Support pair",
+          "cost": 15,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Plough hardware",
+          "cost": 24,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Book plough blade",
+          "cost": 23,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Feed handwheel metal core",
+          "cost": 3,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Plough carrier stock",
+          "cost": 12,
+          "quantity": 3,
+          "op": "stock"
+        },
+        {
+          "name": "Backing inserts",
+          "cost": 18,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Press plates",
+          "cost": 30,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Manual assembly",
+          "cost": 12,
+          "quantity": 24,
+          "op": "labor"
+        },
+        {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "carrier_drill"
+        },
+        {
+          "name": "Profile side drilling",
+          "cost": 12,
+          "quantity": 4,
+          "op": "profile_side_drill"
+        },
+        {
+          "name": "Plough fixture setup",
+          "op": "setup",
+          "process": "carrier_drill",
+          "quantity": 1,
+          "cost": 15
+        },
+        {
+          "name": "Profile side setup",
+          "op": "setup",
+          "process": "profile_side_drill",
+          "quantity": 1,
+          "cost": 24
+        },
+        {
+          "name": "Stock handwheel grip",
+          "cost": 9,
+          "quantity": 1,
+          "op": "stock"
+        }
+      ],
+      "accepted": false,
+      "reasons": [
+        {
+          "code": "FEATURE_NOT_ALLOWED",
+          "message": "Profile side features exceed the permitted count",
+          "required": 4,
+          "allowed": 0
+        }
+      ],
+      "sideFeatures": 4,
+      "manufacturing": {
+        "accepted": false,
+        "diagnostics": [
+          {
+            "code": "FEATURE_NOT_ALLOWED",
+            "message": "Profile side features exceed the permitted count",
+            "required": 4,
+            "allowed": 0
+          }
+        ],
+        "costs": [
+          {
+            "name": "Plough drill operations",
+            "cost": 13.5,
+            "quantity": 9,
+            "op": "carrier_drill"
+          },
+          {
+            "name": "Profile side drilling",
+            "cost": 12,
+            "quantity": 4,
+            "op": "profile_side_drill"
+          },
+          {
+            "name": "Plough fixture setup",
+            "op": "setup",
+            "process": "carrier_drill",
+            "quantity": 1,
+            "cost": 15
+          },
+          {
+            "name": "Profile side setup",
+            "op": "setup",
+            "process": "profile_side_drill",
+            "quantity": 1,
+            "cost": 24
+          }
+        ],
+        "sideFeatures": 4,
+        "setupGroups": [
+          {
+            "key": "carrier_drill|carrier|+Y|matching_carrier_drill_jig",
+            "process": "carrier_drill",
+            "stock": "carrier",
+            "normal": "+Y",
+            "fixture": "matching_carrier_drill_jig",
+            "parts": [
+              "plough.shoe.fixed",
+              "plough.shoe.moving",
+              "plough.carriage"
+            ],
+            "fee": 15
+          },
+          {
+            "key": "profile_side_drill|profile|+Y|matching_profile_drill_jig",
+            "process": "profile_side_drill",
+            "stock": "profile",
+            "normal": "+Y",
+            "fixture": "matching_profile_drill_jig",
+            "parts": [
+              "jaw.fixed",
+              "jaw.moving"
+            ],
+            "fee": 24
+          }
+        ],
+        "expectedFeatures": [
+          {
+            "part": "jaw.fixed",
+            "op": "profile_side_drill",
+            "normal": "+Y",
+            "count": 2
+          },
+          {
+            "part": "jaw.moving",
+            "op": "profile_side_drill",
+            "normal": "+Y",
+            "count": 2
+          },
+          {
+            "part": "plough.carriage",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.fixed",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.moving",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "40120-side_drilled-fdm",
       "profile": "40120",
       "architecture": "side_drilled",
-      "L": 340,
+      "grip_route": "fdm",
+      "additive": {
+        "accepted": true,
+        "diagnostics": [],
+        "costs": [
+          {
+            "name": "FDM material",
+            "cost": 0.22,
+            "quantity": 5.54,
+            "op": "fdm_print"
+          },
+          {
+            "name": "FDM machine time",
+            "cost": 2.56,
+            "quantity": 16,
+            "op": "fdm_print"
+          },
+          {
+            "name": "FDM postprocessing",
+            "cost": 1.5,
+            "quantity": 3,
+            "op": "labor"
+          }
+        ],
+        "part": {
+          "id": "plough.knob.grip",
+          "type": "custom.printed.fdm",
+          "process": "fdm_print",
+          "material": "PCTG-LW",
+          "loadRole": "auxiliary_grip",
+          "orientation": "+Y",
+          "layerHeight": 0.2,
+          "estimatedSolidVolumeMM3": 7750.560403818306,
+          "estimatedMaterialFraction": 0.65,
+          "machineMinutes": 16,
+          "handlingMinutes": 3,
+          "minWallMM": 3
+        },
+        "mass_g": 5.54,
+        "basis": "Illustrative mass and time model, not sliced material/print time; no torque or layer-strength guarantee."
+      },
+      "L": 360,
       "W": 40,
       "H": 120,
       "plate": 8,
-      "rodX": 148,
+      "rodX": 158,
       "rodLength": 170,
       "gMin": 20,
       "gMax": 60,
       "nom": 30,
-      "deflection_mm": 0.00945,
-      "total_cost": 281.86,
+      "deflection_mm": 0.0115,
+      "total_cost": 317.38,
       "costs": [
         {
           "name": "Two stock profiles",
-          "cost": 71.4,
+          "cost": 75.6,
           "quantity": 2,
           "op": "stock"
         },
@@ -272,7 +903,7 @@
         },
         {
           "name": "Guide strips",
-          "cost": 17.68,
+          "cost": 18.72,
           "quantity": 2,
           "op": "stock"
         },
@@ -301,22 +932,22 @@
           "op": "stock"
         },
         {
+          "name": "Book plough blade",
+          "cost": 23,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Feed handwheel metal core",
+          "cost": 3,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
           "name": "Plough carrier stock",
           "cost": 12,
           "quantity": 3,
           "op": "stock"
-        },
-        {
-          "name": "Plough drill operations",
-          "cost": 13.5,
-          "quantity": 9,
-          "op": "drill_face"
-        },
-        {
-          "name": "Plough fixture setup",
-          "cost": 15,
-          "quantity": 1,
-          "op": "setup"
         },
         {
           "name": "Backing inserts",
@@ -337,48 +968,459 @@
           "op": "labor"
         },
         {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "carrier_drill"
+        },
+        {
           "name": "Profile side drilling",
           "cost": 12,
           "quantity": 4,
           "op": "profile_side_drill"
         },
         {
-          "name": "Profile side setup (shared orientation)",
-          "cost": 24,
+          "name": "Plough fixture setup",
+          "op": "setup",
+          "process": "carrier_drill",
           "quantity": 1,
-          "op": "setup"
+          "cost": 15
+        },
+        {
+          "name": "Profile side setup",
+          "op": "setup",
+          "process": "profile_side_drill",
+          "quantity": 1,
+          "cost": 24
+        },
+        {
+          "name": "FDM material",
+          "cost": 0.22,
+          "quantity": 5.54,
+          "op": "fdm_print"
+        },
+        {
+          "name": "FDM machine time",
+          "cost": 2.56,
+          "quantity": 16,
+          "op": "fdm_print"
+        },
+        {
+          "name": "FDM postprocessing",
+          "cost": 1.5,
+          "quantity": 3,
+          "op": "labor"
         }
       ],
       "accepted": false,
       "reasons": [
         {
           "code": "FEATURE_NOT_ALLOWED",
-          "message": "Four transverse drilled profile holes exceed policy",
+          "message": "Profile side features exceed the permitted count",
           "required": 4,
           "allowed": 0
         }
       ],
-      "sideFeatures": 4
+      "sideFeatures": 4,
+      "manufacturing": {
+        "accepted": false,
+        "diagnostics": [
+          {
+            "code": "FEATURE_NOT_ALLOWED",
+            "message": "Profile side features exceed the permitted count",
+            "required": 4,
+            "allowed": 0
+          }
+        ],
+        "costs": [
+          {
+            "name": "Plough drill operations",
+            "cost": 13.5,
+            "quantity": 9,
+            "op": "carrier_drill"
+          },
+          {
+            "name": "Profile side drilling",
+            "cost": 12,
+            "quantity": 4,
+            "op": "profile_side_drill"
+          },
+          {
+            "name": "Plough fixture setup",
+            "op": "setup",
+            "process": "carrier_drill",
+            "quantity": 1,
+            "cost": 15
+          },
+          {
+            "name": "Profile side setup",
+            "op": "setup",
+            "process": "profile_side_drill",
+            "quantity": 1,
+            "cost": 24
+          }
+        ],
+        "sideFeatures": 4,
+        "setupGroups": [
+          {
+            "key": "carrier_drill|carrier|+Y|matching_carrier_drill_jig",
+            "process": "carrier_drill",
+            "stock": "carrier",
+            "normal": "+Y",
+            "fixture": "matching_carrier_drill_jig",
+            "parts": [
+              "plough.shoe.fixed",
+              "plough.shoe.moving",
+              "plough.carriage"
+            ],
+            "fee": 15
+          },
+          {
+            "key": "profile_side_drill|profile|+Y|matching_profile_drill_jig",
+            "process": "profile_side_drill",
+            "stock": "profile",
+            "normal": "+Y",
+            "fixture": "matching_profile_drill_jig",
+            "parts": [
+              "jaw.fixed",
+              "jaw.moving"
+            ],
+            "fee": 24
+          }
+        ],
+        "expectedFeatures": [
+          {
+            "part": "jaw.fixed",
+            "op": "profile_side_drill",
+            "normal": "+Y",
+            "count": 2
+          },
+          {
+            "part": "jaw.moving",
+            "op": "profile_side_drill",
+            "normal": "+Y",
+            "count": 2
+          },
+          {
+            "part": "plough.carriage",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.fixed",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.moving",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          }
+        ]
+      }
     },
     {
-      "id": "4080-ear_plate",
+      "id": "40120-side_drilled-stock",
+      "profile": "40120",
+      "architecture": "side_drilled",
+      "grip_route": "stock",
+      "additive": null,
+      "L": 360,
+      "W": 40,
+      "H": 120,
+      "plate": 8,
+      "rodX": 158,
+      "rodLength": 170,
+      "gMin": 20,
+      "gMax": 60,
+      "nom": 30,
+      "deflection_mm": 0.0115,
+      "total_cost": 322.1,
+      "costs": [
+        {
+          "name": "Two stock profiles",
+          "cost": 75.6,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Saw cuts",
+          "cost": 6,
+          "quantity": 2,
+          "op": "cut_profile"
+        },
+        {
+          "name": "Guide strips",
+          "cost": 18.72,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Threaded rods",
+          "cost": 4.08,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Nuts and washers",
+          "cost": 7.2,
+          "quantity": 4,
+          "op": "stock"
+        },
+        {
+          "name": "Support pair",
+          "cost": 15,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Plough hardware",
+          "cost": 24,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Book plough blade",
+          "cost": 23,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Feed handwheel metal core",
+          "cost": 3,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Plough carrier stock",
+          "cost": 12,
+          "quantity": 3,
+          "op": "stock"
+        },
+        {
+          "name": "Backing inserts",
+          "cost": 18,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Press plates",
+          "cost": 30,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Manual assembly",
+          "cost": 12,
+          "quantity": 24,
+          "op": "labor"
+        },
+        {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "carrier_drill"
+        },
+        {
+          "name": "Profile side drilling",
+          "cost": 12,
+          "quantity": 4,
+          "op": "profile_side_drill"
+        },
+        {
+          "name": "Plough fixture setup",
+          "op": "setup",
+          "process": "carrier_drill",
+          "quantity": 1,
+          "cost": 15
+        },
+        {
+          "name": "Profile side setup",
+          "op": "setup",
+          "process": "profile_side_drill",
+          "quantity": 1,
+          "cost": 24
+        },
+        {
+          "name": "Stock handwheel grip",
+          "cost": 9,
+          "quantity": 1,
+          "op": "stock"
+        }
+      ],
+      "accepted": false,
+      "reasons": [
+        {
+          "code": "FEATURE_NOT_ALLOWED",
+          "message": "Profile side features exceed the permitted count",
+          "required": 4,
+          "allowed": 0
+        }
+      ],
+      "sideFeatures": 4,
+      "manufacturing": {
+        "accepted": false,
+        "diagnostics": [
+          {
+            "code": "FEATURE_NOT_ALLOWED",
+            "message": "Profile side features exceed the permitted count",
+            "required": 4,
+            "allowed": 0
+          }
+        ],
+        "costs": [
+          {
+            "name": "Plough drill operations",
+            "cost": 13.5,
+            "quantity": 9,
+            "op": "carrier_drill"
+          },
+          {
+            "name": "Profile side drilling",
+            "cost": 12,
+            "quantity": 4,
+            "op": "profile_side_drill"
+          },
+          {
+            "name": "Plough fixture setup",
+            "op": "setup",
+            "process": "carrier_drill",
+            "quantity": 1,
+            "cost": 15
+          },
+          {
+            "name": "Profile side setup",
+            "op": "setup",
+            "process": "profile_side_drill",
+            "quantity": 1,
+            "cost": 24
+          }
+        ],
+        "sideFeatures": 4,
+        "setupGroups": [
+          {
+            "key": "carrier_drill|carrier|+Y|matching_carrier_drill_jig",
+            "process": "carrier_drill",
+            "stock": "carrier",
+            "normal": "+Y",
+            "fixture": "matching_carrier_drill_jig",
+            "parts": [
+              "plough.shoe.fixed",
+              "plough.shoe.moving",
+              "plough.carriage"
+            ],
+            "fee": 15
+          },
+          {
+            "key": "profile_side_drill|profile|+Y|matching_profile_drill_jig",
+            "process": "profile_side_drill",
+            "stock": "profile",
+            "normal": "+Y",
+            "fixture": "matching_profile_drill_jig",
+            "parts": [
+              "jaw.fixed",
+              "jaw.moving"
+            ],
+            "fee": 24
+          }
+        ],
+        "expectedFeatures": [
+          {
+            "part": "jaw.fixed",
+            "op": "profile_side_drill",
+            "normal": "+Y",
+            "count": 2
+          },
+          {
+            "part": "jaw.moving",
+            "op": "profile_side_drill",
+            "normal": "+Y",
+            "count": 2
+          },
+          {
+            "part": "plough.carriage",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.fixed",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.moving",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "4080-ear_plate-fdm",
       "profile": "4080",
       "architecture": "ear_plate",
-      "L": 340,
+      "grip_route": "fdm",
+      "additive": {
+        "accepted": true,
+        "diagnostics": [],
+        "costs": [
+          {
+            "name": "FDM material",
+            "cost": 0.22,
+            "quantity": 5.54,
+            "op": "fdm_print"
+          },
+          {
+            "name": "FDM machine time",
+            "cost": 2.56,
+            "quantity": 16,
+            "op": "fdm_print"
+          },
+          {
+            "name": "FDM postprocessing",
+            "cost": 1.5,
+            "quantity": 3,
+            "op": "labor"
+          }
+        ],
+        "part": {
+          "id": "plough.knob.grip",
+          "type": "custom.printed.fdm",
+          "process": "fdm_print",
+          "material": "PCTG-LW",
+          "loadRole": "auxiliary_grip",
+          "orientation": "+Y",
+          "layerHeight": 0.2,
+          "estimatedSolidVolumeMM3": 7750.560403818306,
+          "estimatedMaterialFraction": 0.65,
+          "machineMinutes": 16,
+          "handlingMinutes": 3,
+          "minWallMM": 3
+        },
+        "mass_g": 5.54,
+        "basis": "Illustrative mass and time model, not sliced material/print time; no torque or layer-strength guarantee."
+      },
+      "L": 360,
       "W": 40,
       "H": 80,
       "plate": 8,
-      "rodX": 185,
+      "rodX": 195,
       "rodLength": 190,
       "gMin": 20,
       "gMax": 60,
       "nom": 30,
-      "deflection_mm": 0.03059,
-      "total_cost": 289.9,
+      "deflection_mm": 0.03582,
+      "total_cost": 324.1,
       "costs": [
         {
           "name": "Two stock profiles",
-          "cost": 48.96,
+          "cost": 51.84,
           "quantity": 2,
           "op": "stock"
         },
@@ -390,7 +1432,7 @@
         },
         {
           "name": "Guide strips",
-          "cost": 17.68,
+          "cost": 18.72,
           "quantity": 2,
           "op": "stock"
         },
@@ -419,22 +1461,22 @@
           "op": "stock"
         },
         {
+          "name": "Book plough blade",
+          "cost": 23,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Feed handwheel metal core",
+          "cost": 3,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
           "name": "Plough carrier stock",
           "cost": 12,
           "quantity": 3,
           "op": "stock"
-        },
-        {
-          "name": "Plough drill operations",
-          "cost": 13.5,
-          "quantity": 9,
-          "op": "drill_face"
-        },
-        {
-          "name": "Plough fixture setup",
-          "cost": 15,
-          "quantity": 1,
-          "op": "setup"
         },
         {
           "name": "Backing inserts",
@@ -461,47 +1503,477 @@
           "op": "stock"
         },
         {
+          "name": "T-slot fastener sets",
+          "cost": 12,
+          "quantity": 8,
+          "op": "stock"
+        },
+        {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "carrier_drill"
+        },
+        {
           "name": "Plate through holes on one face",
           "cost": 18,
           "quantity": 12,
           "op": "drill_face"
         },
         {
-          "name": "Plate batch one-face setup",
-          "cost": 18,
+          "name": "Plough fixture setup",
+          "op": "setup",
+          "process": "carrier_drill",
           "quantity": 1,
-          "op": "setup"
+          "cost": 15
+        },
+        {
+          "name": "Plate machining setup",
+          "op": "setup",
+          "process": "drill_face",
+          "quantity": 1,
+          "cost": 18
+        },
+        {
+          "name": "FDM material",
+          "cost": 0.22,
+          "quantity": 5.54,
+          "op": "fdm_print"
+        },
+        {
+          "name": "FDM machine time",
+          "cost": 2.56,
+          "quantity": 16,
+          "op": "fdm_print"
+        },
+        {
+          "name": "FDM postprocessing",
+          "cost": 1.5,
+          "quantity": 3,
+          "op": "labor"
+        }
+      ],
+      "accepted": true,
+      "reasons": [],
+      "sideFeatures": 0,
+      "manufacturing": {
+        "accepted": true,
+        "diagnostics": [],
+        "costs": [
+          {
+            "name": "Plough drill operations",
+            "cost": 13.5,
+            "quantity": 9,
+            "op": "carrier_drill"
+          },
+          {
+            "name": "Plate through holes on one face",
+            "cost": 18,
+            "quantity": 12,
+            "op": "drill_face"
+          },
+          {
+            "name": "Plough fixture setup",
+            "op": "setup",
+            "process": "carrier_drill",
+            "quantity": 1,
+            "cost": 15
+          },
+          {
+            "name": "Plate machining setup",
+            "op": "setup",
+            "process": "drill_face",
+            "quantity": 1,
+            "cost": 18
+          }
+        ],
+        "sideFeatures": 0,
+        "setupGroups": [
+          {
+            "key": "carrier_drill|carrier|+Y|matching_carrier_drill_jig",
+            "process": "carrier_drill",
+            "stock": "carrier",
+            "normal": "+Y",
+            "fixture": "matching_carrier_drill_jig",
+            "parts": [
+              "plough.shoe.fixed",
+              "plough.shoe.moving",
+              "plough.carriage"
+            ],
+            "fee": 15
+          },
+          {
+            "key": "drill_face|flat_plate|+Y|matching_ear_plate_jig",
+            "process": "drill_face",
+            "stock": "flat_plate",
+            "normal": "+Y",
+            "fixture": "matching_ear_plate_jig",
+            "parts": [
+              "ear.fixed.left",
+              "ear.moving.left",
+              "ear.fixed.right",
+              "ear.moving.right"
+            ],
+            "fee": 18
+          }
+        ],
+        "expectedFeatures": [
+          {
+            "part": "ear.fixed.left",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.fixed.right",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.moving.left",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.moving.right",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.carriage",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.fixed",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.moving",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "4080-ear_plate-stock",
+      "profile": "4080",
+      "architecture": "ear_plate",
+      "grip_route": "stock",
+      "additive": null,
+      "L": 360,
+      "W": 40,
+      "H": 80,
+      "plate": 8,
+      "rodX": 195,
+      "rodLength": 190,
+      "gMin": 20,
+      "gMax": 60,
+      "nom": 30,
+      "deflection_mm": 0.03582,
+      "total_cost": 328.82,
+      "costs": [
+        {
+          "name": "Two stock profiles",
+          "cost": 51.84,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Saw cuts",
+          "cost": 6,
+          "quantity": 2,
+          "op": "cut_profile"
+        },
+        {
+          "name": "Guide strips",
+          "cost": 18.72,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Threaded rods",
+          "cost": 4.56,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Nuts and washers",
+          "cost": 7.2,
+          "quantity": 4,
+          "op": "stock"
+        },
+        {
+          "name": "Support pair",
+          "cost": 15,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Plough hardware",
+          "cost": 24,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Book plough blade",
+          "cost": 23,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Feed handwheel metal core",
+          "cost": 3,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Plough carrier stock",
+          "cost": 12,
+          "quantity": 3,
+          "op": "stock"
+        },
+        {
+          "name": "Backing inserts",
+          "cost": 18,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Press plates",
+          "cost": 30,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Manual assembly",
+          "cost": 12,
+          "quantity": 24,
+          "op": "labor"
+        },
+        {
+          "name": "Four simple ear plates",
+          "cost": 18,
+          "quantity": 4,
+          "op": "stock"
         },
         {
           "name": "T-slot fastener sets",
           "cost": 12,
           "quantity": 8,
           "op": "stock"
+        },
+        {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "carrier_drill"
+        },
+        {
+          "name": "Plate through holes on one face",
+          "cost": 18,
+          "quantity": 12,
+          "op": "drill_face"
+        },
+        {
+          "name": "Plough fixture setup",
+          "op": "setup",
+          "process": "carrier_drill",
+          "quantity": 1,
+          "cost": 15
+        },
+        {
+          "name": "Plate machining setup",
+          "op": "setup",
+          "process": "drill_face",
+          "quantity": 1,
+          "cost": 18
+        },
+        {
+          "name": "Stock handwheel grip",
+          "cost": 9,
+          "quantity": 1,
+          "op": "stock"
         }
       ],
       "accepted": true,
       "reasons": [],
-      "sideFeatures": 0
+      "sideFeatures": 0,
+      "manufacturing": {
+        "accepted": true,
+        "diagnostics": [],
+        "costs": [
+          {
+            "name": "Plough drill operations",
+            "cost": 13.5,
+            "quantity": 9,
+            "op": "carrier_drill"
+          },
+          {
+            "name": "Plate through holes on one face",
+            "cost": 18,
+            "quantity": 12,
+            "op": "drill_face"
+          },
+          {
+            "name": "Plough fixture setup",
+            "op": "setup",
+            "process": "carrier_drill",
+            "quantity": 1,
+            "cost": 15
+          },
+          {
+            "name": "Plate machining setup",
+            "op": "setup",
+            "process": "drill_face",
+            "quantity": 1,
+            "cost": 18
+          }
+        ],
+        "sideFeatures": 0,
+        "setupGroups": [
+          {
+            "key": "carrier_drill|carrier|+Y|matching_carrier_drill_jig",
+            "process": "carrier_drill",
+            "stock": "carrier",
+            "normal": "+Y",
+            "fixture": "matching_carrier_drill_jig",
+            "parts": [
+              "plough.shoe.fixed",
+              "plough.shoe.moving",
+              "plough.carriage"
+            ],
+            "fee": 15
+          },
+          {
+            "key": "drill_face|flat_plate|+Y|matching_ear_plate_jig",
+            "process": "drill_face",
+            "stock": "flat_plate",
+            "normal": "+Y",
+            "fixture": "matching_ear_plate_jig",
+            "parts": [
+              "ear.fixed.left",
+              "ear.moving.left",
+              "ear.fixed.right",
+              "ear.moving.right"
+            ],
+            "fee": 18
+          }
+        ],
+        "expectedFeatures": [
+          {
+            "part": "ear.fixed.left",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.fixed.right",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.moving.left",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.moving.right",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.carriage",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.fixed",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.moving",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          }
+        ]
+      }
     },
     {
-      "id": "8080-side_drilled",
+      "id": "8080-side_drilled-fdm",
       "profile": "8080",
       "architecture": "side_drilled",
-      "L": 340,
+      "grip_route": "fdm",
+      "additive": {
+        "accepted": true,
+        "diagnostics": [],
+        "costs": [
+          {
+            "name": "FDM material",
+            "cost": 0.22,
+            "quantity": 5.54,
+            "op": "fdm_print"
+          },
+          {
+            "name": "FDM machine time",
+            "cost": 2.56,
+            "quantity": 16,
+            "op": "fdm_print"
+          },
+          {
+            "name": "FDM postprocessing",
+            "cost": 1.5,
+            "quantity": 3,
+            "op": "labor"
+          }
+        ],
+        "part": {
+          "id": "plough.knob.grip",
+          "type": "custom.printed.fdm",
+          "process": "fdm_print",
+          "material": "PCTG-LW",
+          "loadRole": "auxiliary_grip",
+          "orientation": "+Y",
+          "layerHeight": 0.2,
+          "estimatedSolidVolumeMM3": 7750.560403818306,
+          "estimatedMaterialFraction": 0.65,
+          "machineMinutes": 16,
+          "handlingMinutes": 3,
+          "minWallMM": 3
+        },
+        "mass_g": 5.54,
+        "basis": "Illustrative mass and time model, not sliced material/print time; no torque or layer-strength guarantee."
+      },
+      "L": 360,
       "W": 80,
       "H": 80,
       "plate": 8,
-      "rodX": 148,
+      "rodX": 158,
       "rodLength": 250,
       "gMin": 20,
       "gMax": 60,
       "nom": 30,
-      "deflection_mm": 0.00219,
-      "total_cost": 297.38,
+      "deflection_mm": 0.00267,
+      "total_cost": 333.7,
       "costs": [
         {
           "name": "Two stock profiles",
-          "cost": 85,
+          "cost": 90,
           "quantity": 2,
           "op": "stock"
         },
@@ -513,7 +1985,7 @@
         },
         {
           "name": "Guide strips",
-          "cost": 17.68,
+          "cost": 18.72,
           "quantity": 2,
           "op": "stock"
         },
@@ -542,22 +2014,22 @@
           "op": "stock"
         },
         {
+          "name": "Book plough blade",
+          "cost": 23,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Feed handwheel metal core",
+          "cost": 3,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
           "name": "Plough carrier stock",
           "cost": 12,
           "quantity": 3,
           "op": "stock"
-        },
-        {
-          "name": "Plough drill operations",
-          "cost": 13.5,
-          "quantity": 9,
-          "op": "drill_face"
-        },
-        {
-          "name": "Plough fixture setup",
-          "cost": 15,
-          "quantity": 1,
-          "op": "setup"
         },
         {
           "name": "Backing inserts",
@@ -578,48 +2050,181 @@
           "op": "labor"
         },
         {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "carrier_drill"
+        },
+        {
           "name": "Profile side drilling",
           "cost": 12,
           "quantity": 4,
           "op": "profile_side_drill"
         },
         {
-          "name": "Profile side setup (shared orientation)",
-          "cost": 24,
+          "name": "Plough fixture setup",
+          "op": "setup",
+          "process": "carrier_drill",
           "quantity": 1,
-          "op": "setup"
+          "cost": 15
+        },
+        {
+          "name": "Profile side setup",
+          "op": "setup",
+          "process": "profile_side_drill",
+          "quantity": 1,
+          "cost": 24
+        },
+        {
+          "name": "FDM material",
+          "cost": 0.22,
+          "quantity": 5.54,
+          "op": "fdm_print"
+        },
+        {
+          "name": "FDM machine time",
+          "cost": 2.56,
+          "quantity": 16,
+          "op": "fdm_print"
+        },
+        {
+          "name": "FDM postprocessing",
+          "cost": 1.5,
+          "quantity": 3,
+          "op": "labor"
         }
       ],
       "accepted": false,
       "reasons": [
         {
           "code": "FEATURE_NOT_ALLOWED",
-          "message": "Four transverse drilled profile holes exceed policy",
+          "message": "Profile side features exceed the permitted count",
           "required": 4,
           "allowed": 0
         }
       ],
-      "sideFeatures": 4
+      "sideFeatures": 4,
+      "manufacturing": {
+        "accepted": false,
+        "diagnostics": [
+          {
+            "code": "FEATURE_NOT_ALLOWED",
+            "message": "Profile side features exceed the permitted count",
+            "required": 4,
+            "allowed": 0
+          }
+        ],
+        "costs": [
+          {
+            "name": "Plough drill operations",
+            "cost": 13.5,
+            "quantity": 9,
+            "op": "carrier_drill"
+          },
+          {
+            "name": "Profile side drilling",
+            "cost": 12,
+            "quantity": 4,
+            "op": "profile_side_drill"
+          },
+          {
+            "name": "Plough fixture setup",
+            "op": "setup",
+            "process": "carrier_drill",
+            "quantity": 1,
+            "cost": 15
+          },
+          {
+            "name": "Profile side setup",
+            "op": "setup",
+            "process": "profile_side_drill",
+            "quantity": 1,
+            "cost": 24
+          }
+        ],
+        "sideFeatures": 4,
+        "setupGroups": [
+          {
+            "key": "carrier_drill|carrier|+Y|matching_carrier_drill_jig",
+            "process": "carrier_drill",
+            "stock": "carrier",
+            "normal": "+Y",
+            "fixture": "matching_carrier_drill_jig",
+            "parts": [
+              "plough.shoe.fixed",
+              "plough.shoe.moving",
+              "plough.carriage"
+            ],
+            "fee": 15
+          },
+          {
+            "key": "profile_side_drill|profile|+Y|matching_profile_drill_jig",
+            "process": "profile_side_drill",
+            "stock": "profile",
+            "normal": "+Y",
+            "fixture": "matching_profile_drill_jig",
+            "parts": [
+              "jaw.fixed",
+              "jaw.moving"
+            ],
+            "fee": 24
+          }
+        ],
+        "expectedFeatures": [
+          {
+            "part": "jaw.fixed",
+            "op": "profile_side_drill",
+            "normal": "+Y",
+            "count": 2
+          },
+          {
+            "part": "jaw.moving",
+            "op": "profile_side_drill",
+            "normal": "+Y",
+            "count": 2
+          },
+          {
+            "part": "plough.carriage",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.fixed",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.moving",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          }
+        ]
+      }
     },
     {
-      "id": "40120-ear_plate",
-      "profile": "40120",
-      "architecture": "ear_plate",
-      "L": 340,
-      "W": 40,
-      "H": 120,
+      "id": "8080-side_drilled-stock",
+      "profile": "8080",
+      "architecture": "side_drilled",
+      "grip_route": "stock",
+      "additive": null,
+      "L": 360,
+      "W": 80,
+      "H": 80,
       "plate": 8,
-      "rodX": 185,
-      "rodLength": 190,
+      "rodX": 158,
+      "rodLength": 250,
       "gMin": 20,
       "gMax": 60,
       "nom": 30,
-      "deflection_mm": 0.01846,
-      "total_cost": 312.34,
+      "deflection_mm": 0.00267,
+      "total_cost": 338.42,
       "costs": [
         {
           "name": "Two stock profiles",
-          "cost": 71.4,
+          "cost": 90,
           "quantity": 2,
           "op": "stock"
         },
@@ -631,7 +2236,285 @@
         },
         {
           "name": "Guide strips",
-          "cost": 17.68,
+          "cost": 18.72,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Threaded rods",
+          "cost": 6,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Nuts and washers",
+          "cost": 7.2,
+          "quantity": 4,
+          "op": "stock"
+        },
+        {
+          "name": "Support pair",
+          "cost": 15,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Plough hardware",
+          "cost": 24,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Book plough blade",
+          "cost": 23,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Feed handwheel metal core",
+          "cost": 3,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Plough carrier stock",
+          "cost": 12,
+          "quantity": 3,
+          "op": "stock"
+        },
+        {
+          "name": "Backing inserts",
+          "cost": 18,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Press plates",
+          "cost": 30,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Manual assembly",
+          "cost": 12,
+          "quantity": 24,
+          "op": "labor"
+        },
+        {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "carrier_drill"
+        },
+        {
+          "name": "Profile side drilling",
+          "cost": 12,
+          "quantity": 4,
+          "op": "profile_side_drill"
+        },
+        {
+          "name": "Plough fixture setup",
+          "op": "setup",
+          "process": "carrier_drill",
+          "quantity": 1,
+          "cost": 15
+        },
+        {
+          "name": "Profile side setup",
+          "op": "setup",
+          "process": "profile_side_drill",
+          "quantity": 1,
+          "cost": 24
+        },
+        {
+          "name": "Stock handwheel grip",
+          "cost": 9,
+          "quantity": 1,
+          "op": "stock"
+        }
+      ],
+      "accepted": false,
+      "reasons": [
+        {
+          "code": "FEATURE_NOT_ALLOWED",
+          "message": "Profile side features exceed the permitted count",
+          "required": 4,
+          "allowed": 0
+        }
+      ],
+      "sideFeatures": 4,
+      "manufacturing": {
+        "accepted": false,
+        "diagnostics": [
+          {
+            "code": "FEATURE_NOT_ALLOWED",
+            "message": "Profile side features exceed the permitted count",
+            "required": 4,
+            "allowed": 0
+          }
+        ],
+        "costs": [
+          {
+            "name": "Plough drill operations",
+            "cost": 13.5,
+            "quantity": 9,
+            "op": "carrier_drill"
+          },
+          {
+            "name": "Profile side drilling",
+            "cost": 12,
+            "quantity": 4,
+            "op": "profile_side_drill"
+          },
+          {
+            "name": "Plough fixture setup",
+            "op": "setup",
+            "process": "carrier_drill",
+            "quantity": 1,
+            "cost": 15
+          },
+          {
+            "name": "Profile side setup",
+            "op": "setup",
+            "process": "profile_side_drill",
+            "quantity": 1,
+            "cost": 24
+          }
+        ],
+        "sideFeatures": 4,
+        "setupGroups": [
+          {
+            "key": "carrier_drill|carrier|+Y|matching_carrier_drill_jig",
+            "process": "carrier_drill",
+            "stock": "carrier",
+            "normal": "+Y",
+            "fixture": "matching_carrier_drill_jig",
+            "parts": [
+              "plough.shoe.fixed",
+              "plough.shoe.moving",
+              "plough.carriage"
+            ],
+            "fee": 15
+          },
+          {
+            "key": "profile_side_drill|profile|+Y|matching_profile_drill_jig",
+            "process": "profile_side_drill",
+            "stock": "profile",
+            "normal": "+Y",
+            "fixture": "matching_profile_drill_jig",
+            "parts": [
+              "jaw.fixed",
+              "jaw.moving"
+            ],
+            "fee": 24
+          }
+        ],
+        "expectedFeatures": [
+          {
+            "part": "jaw.fixed",
+            "op": "profile_side_drill",
+            "normal": "+Y",
+            "count": 2
+          },
+          {
+            "part": "jaw.moving",
+            "op": "profile_side_drill",
+            "normal": "+Y",
+            "count": 2
+          },
+          {
+            "part": "plough.carriage",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.fixed",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.moving",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "40120-ear_plate-fdm",
+      "profile": "40120",
+      "architecture": "ear_plate",
+      "grip_route": "fdm",
+      "additive": {
+        "accepted": true,
+        "diagnostics": [],
+        "costs": [
+          {
+            "name": "FDM material",
+            "cost": 0.22,
+            "quantity": 5.54,
+            "op": "fdm_print"
+          },
+          {
+            "name": "FDM machine time",
+            "cost": 2.56,
+            "quantity": 16,
+            "op": "fdm_print"
+          },
+          {
+            "name": "FDM postprocessing",
+            "cost": 1.5,
+            "quantity": 3,
+            "op": "labor"
+          }
+        ],
+        "part": {
+          "id": "plough.knob.grip",
+          "type": "custom.printed.fdm",
+          "process": "fdm_print",
+          "material": "PCTG-LW",
+          "loadRole": "auxiliary_grip",
+          "orientation": "+Y",
+          "layerHeight": 0.2,
+          "estimatedSolidVolumeMM3": 7750.560403818306,
+          "estimatedMaterialFraction": 0.65,
+          "machineMinutes": 16,
+          "handlingMinutes": 3,
+          "minWallMM": 3
+        },
+        "mass_g": 5.54,
+        "basis": "Illustrative mass and time model, not sliced material/print time; no torque or layer-strength guarantee."
+      },
+      "L": 360,
+      "W": 40,
+      "H": 120,
+      "plate": 8,
+      "rodX": 195,
+      "rodLength": 190,
+      "gMin": 20,
+      "gMax": 60,
+      "nom": 30,
+      "deflection_mm": 0.02162,
+      "total_cost": 347.86,
+      "costs": [
+        {
+          "name": "Two stock profiles",
+          "cost": 75.6,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Saw cuts",
+          "cost": 6,
+          "quantity": 2,
+          "op": "cut_profile"
+        },
+        {
+          "name": "Guide strips",
+          "cost": 18.72,
           "quantity": 2,
           "op": "stock"
         },
@@ -660,22 +2543,22 @@
           "op": "stock"
         },
         {
+          "name": "Book plough blade",
+          "cost": 23,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Feed handwheel metal core",
+          "cost": 3,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
           "name": "Plough carrier stock",
           "cost": 12,
           "quantity": 3,
           "op": "stock"
-        },
-        {
-          "name": "Plough drill operations",
-          "cost": 13.5,
-          "quantity": 9,
-          "op": "drill_face"
-        },
-        {
-          "name": "Plough fixture setup",
-          "cost": 15,
-          "quantity": 1,
-          "op": "setup"
         },
         {
           "name": "Backing inserts",
@@ -702,47 +2585,187 @@
           "op": "stock"
         },
         {
+          "name": "T-slot fastener sets",
+          "cost": 12,
+          "quantity": 8,
+          "op": "stock"
+        },
+        {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "carrier_drill"
+        },
+        {
           "name": "Plate through holes on one face",
           "cost": 18,
           "quantity": 12,
           "op": "drill_face"
         },
         {
-          "name": "Plate batch one-face setup",
-          "cost": 18,
+          "name": "Plough fixture setup",
+          "op": "setup",
+          "process": "carrier_drill",
           "quantity": 1,
-          "op": "setup"
+          "cost": 15
         },
         {
-          "name": "T-slot fastener sets",
-          "cost": 12,
-          "quantity": 8,
-          "op": "stock"
+          "name": "Plate machining setup",
+          "op": "setup",
+          "process": "drill_face",
+          "quantity": 1,
+          "cost": 18
+        },
+        {
+          "name": "FDM material",
+          "cost": 0.22,
+          "quantity": 5.54,
+          "op": "fdm_print"
+        },
+        {
+          "name": "FDM machine time",
+          "cost": 2.56,
+          "quantity": 16,
+          "op": "fdm_print"
+        },
+        {
+          "name": "FDM postprocessing",
+          "cost": 1.5,
+          "quantity": 3,
+          "op": "labor"
         }
       ],
       "accepted": true,
       "reasons": [],
-      "sideFeatures": 0
+      "sideFeatures": 0,
+      "manufacturing": {
+        "accepted": true,
+        "diagnostics": [],
+        "costs": [
+          {
+            "name": "Plough drill operations",
+            "cost": 13.5,
+            "quantity": 9,
+            "op": "carrier_drill"
+          },
+          {
+            "name": "Plate through holes on one face",
+            "cost": 18,
+            "quantity": 12,
+            "op": "drill_face"
+          },
+          {
+            "name": "Plough fixture setup",
+            "op": "setup",
+            "process": "carrier_drill",
+            "quantity": 1,
+            "cost": 15
+          },
+          {
+            "name": "Plate machining setup",
+            "op": "setup",
+            "process": "drill_face",
+            "quantity": 1,
+            "cost": 18
+          }
+        ],
+        "sideFeatures": 0,
+        "setupGroups": [
+          {
+            "key": "carrier_drill|carrier|+Y|matching_carrier_drill_jig",
+            "process": "carrier_drill",
+            "stock": "carrier",
+            "normal": "+Y",
+            "fixture": "matching_carrier_drill_jig",
+            "parts": [
+              "plough.shoe.fixed",
+              "plough.shoe.moving",
+              "plough.carriage"
+            ],
+            "fee": 15
+          },
+          {
+            "key": "drill_face|flat_plate|+Y|matching_ear_plate_jig",
+            "process": "drill_face",
+            "stock": "flat_plate",
+            "normal": "+Y",
+            "fixture": "matching_ear_plate_jig",
+            "parts": [
+              "ear.fixed.left",
+              "ear.moving.left",
+              "ear.fixed.right",
+              "ear.moving.right"
+            ],
+            "fee": 18
+          }
+        ],
+        "expectedFeatures": [
+          {
+            "part": "ear.fixed.left",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.fixed.right",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.moving.left",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.moving.right",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.carriage",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.fixed",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.moving",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          }
+        ]
+      }
     },
     {
-      "id": "8080-ear_plate",
-      "profile": "8080",
+      "id": "40120-ear_plate-stock",
+      "profile": "40120",
       "architecture": "ear_plate",
-      "L": 340,
-      "W": 80,
-      "H": 80,
+      "grip_route": "stock",
+      "additive": null,
+      "L": 360,
+      "W": 40,
+      "H": 120,
       "plate": 8,
-      "rodX": 185,
-      "rodLength": 270,
+      "rodX": 195,
+      "rodLength": 190,
       "gMin": 20,
       "gMax": 60,
       "nom": 30,
-      "deflection_mm": 0.00428,
-      "total_cost": 327.86,
+      "deflection_mm": 0.02162,
+      "total_cost": 352.58,
       "costs": [
         {
           "name": "Two stock profiles",
-          "cost": 85,
+          "cost": 75.6,
           "quantity": 2,
           "op": "stock"
         },
@@ -754,7 +2777,297 @@
         },
         {
           "name": "Guide strips",
-          "cost": 17.68,
+          "cost": 18.72,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Threaded rods",
+          "cost": 4.56,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Nuts and washers",
+          "cost": 7.2,
+          "quantity": 4,
+          "op": "stock"
+        },
+        {
+          "name": "Support pair",
+          "cost": 15,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Plough hardware",
+          "cost": 24,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Book plough blade",
+          "cost": 23,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Feed handwheel metal core",
+          "cost": 3,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Plough carrier stock",
+          "cost": 12,
+          "quantity": 3,
+          "op": "stock"
+        },
+        {
+          "name": "Backing inserts",
+          "cost": 18,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Press plates",
+          "cost": 30,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Manual assembly",
+          "cost": 12,
+          "quantity": 24,
+          "op": "labor"
+        },
+        {
+          "name": "Four simple ear plates",
+          "cost": 18,
+          "quantity": 4,
+          "op": "stock"
+        },
+        {
+          "name": "T-slot fastener sets",
+          "cost": 12,
+          "quantity": 8,
+          "op": "stock"
+        },
+        {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "carrier_drill"
+        },
+        {
+          "name": "Plate through holes on one face",
+          "cost": 18,
+          "quantity": 12,
+          "op": "drill_face"
+        },
+        {
+          "name": "Plough fixture setup",
+          "op": "setup",
+          "process": "carrier_drill",
+          "quantity": 1,
+          "cost": 15
+        },
+        {
+          "name": "Plate machining setup",
+          "op": "setup",
+          "process": "drill_face",
+          "quantity": 1,
+          "cost": 18
+        },
+        {
+          "name": "Stock handwheel grip",
+          "cost": 9,
+          "quantity": 1,
+          "op": "stock"
+        }
+      ],
+      "accepted": true,
+      "reasons": [],
+      "sideFeatures": 0,
+      "manufacturing": {
+        "accepted": true,
+        "diagnostics": [],
+        "costs": [
+          {
+            "name": "Plough drill operations",
+            "cost": 13.5,
+            "quantity": 9,
+            "op": "carrier_drill"
+          },
+          {
+            "name": "Plate through holes on one face",
+            "cost": 18,
+            "quantity": 12,
+            "op": "drill_face"
+          },
+          {
+            "name": "Plough fixture setup",
+            "op": "setup",
+            "process": "carrier_drill",
+            "quantity": 1,
+            "cost": 15
+          },
+          {
+            "name": "Plate machining setup",
+            "op": "setup",
+            "process": "drill_face",
+            "quantity": 1,
+            "cost": 18
+          }
+        ],
+        "sideFeatures": 0,
+        "setupGroups": [
+          {
+            "key": "carrier_drill|carrier|+Y|matching_carrier_drill_jig",
+            "process": "carrier_drill",
+            "stock": "carrier",
+            "normal": "+Y",
+            "fixture": "matching_carrier_drill_jig",
+            "parts": [
+              "plough.shoe.fixed",
+              "plough.shoe.moving",
+              "plough.carriage"
+            ],
+            "fee": 15
+          },
+          {
+            "key": "drill_face|flat_plate|+Y|matching_ear_plate_jig",
+            "process": "drill_face",
+            "stock": "flat_plate",
+            "normal": "+Y",
+            "fixture": "matching_ear_plate_jig",
+            "parts": [
+              "ear.fixed.left",
+              "ear.moving.left",
+              "ear.fixed.right",
+              "ear.moving.right"
+            ],
+            "fee": 18
+          }
+        ],
+        "expectedFeatures": [
+          {
+            "part": "ear.fixed.left",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.fixed.right",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.moving.left",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.moving.right",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.carriage",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.fixed",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.moving",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "8080-ear_plate-fdm",
+      "profile": "8080",
+      "architecture": "ear_plate",
+      "grip_route": "fdm",
+      "additive": {
+        "accepted": true,
+        "diagnostics": [],
+        "costs": [
+          {
+            "name": "FDM material",
+            "cost": 0.22,
+            "quantity": 5.54,
+            "op": "fdm_print"
+          },
+          {
+            "name": "FDM machine time",
+            "cost": 2.56,
+            "quantity": 16,
+            "op": "fdm_print"
+          },
+          {
+            "name": "FDM postprocessing",
+            "cost": 1.5,
+            "quantity": 3,
+            "op": "labor"
+          }
+        ],
+        "part": {
+          "id": "plough.knob.grip",
+          "type": "custom.printed.fdm",
+          "process": "fdm_print",
+          "material": "PCTG-LW",
+          "loadRole": "auxiliary_grip",
+          "orientation": "+Y",
+          "layerHeight": 0.2,
+          "estimatedSolidVolumeMM3": 7750.560403818306,
+          "estimatedMaterialFraction": 0.65,
+          "machineMinutes": 16,
+          "handlingMinutes": 3,
+          "minWallMM": 3
+        },
+        "mass_g": 5.54,
+        "basis": "Illustrative mass and time model, not sliced material/print time; no torque or layer-strength guarantee."
+      },
+      "L": 360,
+      "W": 80,
+      "H": 80,
+      "plate": 8,
+      "rodX": 195,
+      "rodLength": 270,
+      "gMin": 20,
+      "gMax": 60,
+      "nom": 30,
+      "deflection_mm": 0.00501,
+      "total_cost": 364.18,
+      "costs": [
+        {
+          "name": "Two stock profiles",
+          "cost": 90,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Saw cuts",
+          "cost": 6,
+          "quantity": 2,
+          "op": "cut_profile"
+        },
+        {
+          "name": "Guide strips",
+          "cost": 18.72,
           "quantity": 2,
           "op": "stock"
         },
@@ -783,22 +3096,22 @@
           "op": "stock"
         },
         {
+          "name": "Book plough blade",
+          "cost": 23,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Feed handwheel metal core",
+          "cost": 3,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
           "name": "Plough carrier stock",
           "cost": 12,
           "quantity": 3,
           "op": "stock"
-        },
-        {
-          "name": "Plough drill operations",
-          "cost": 13.5,
-          "quantity": 9,
-          "op": "drill_face"
-        },
-        {
-          "name": "Plough fixture setup",
-          "cost": 15,
-          "quantity": 1,
-          "op": "setup"
         },
         {
           "name": "Backing inserts",
@@ -825,33 +3138,422 @@
           "op": "stock"
         },
         {
+          "name": "T-slot fastener sets",
+          "cost": 12,
+          "quantity": 8,
+          "op": "stock"
+        },
+        {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "carrier_drill"
+        },
+        {
           "name": "Plate through holes on one face",
           "cost": 18,
           "quantity": 12,
           "op": "drill_face"
         },
         {
-          "name": "Plate batch one-face setup",
-          "cost": 18,
+          "name": "Plough fixture setup",
+          "op": "setup",
+          "process": "carrier_drill",
           "quantity": 1,
-          "op": "setup"
+          "cost": 15
+        },
+        {
+          "name": "Plate machining setup",
+          "op": "setup",
+          "process": "drill_face",
+          "quantity": 1,
+          "cost": 18
+        },
+        {
+          "name": "FDM material",
+          "cost": 0.22,
+          "quantity": 5.54,
+          "op": "fdm_print"
+        },
+        {
+          "name": "FDM machine time",
+          "cost": 2.56,
+          "quantity": 16,
+          "op": "fdm_print"
+        },
+        {
+          "name": "FDM postprocessing",
+          "cost": 1.5,
+          "quantity": 3,
+          "op": "labor"
+        }
+      ],
+      "accepted": true,
+      "reasons": [],
+      "sideFeatures": 0,
+      "manufacturing": {
+        "accepted": true,
+        "diagnostics": [],
+        "costs": [
+          {
+            "name": "Plough drill operations",
+            "cost": 13.5,
+            "quantity": 9,
+            "op": "carrier_drill"
+          },
+          {
+            "name": "Plate through holes on one face",
+            "cost": 18,
+            "quantity": 12,
+            "op": "drill_face"
+          },
+          {
+            "name": "Plough fixture setup",
+            "op": "setup",
+            "process": "carrier_drill",
+            "quantity": 1,
+            "cost": 15
+          },
+          {
+            "name": "Plate machining setup",
+            "op": "setup",
+            "process": "drill_face",
+            "quantity": 1,
+            "cost": 18
+          }
+        ],
+        "sideFeatures": 0,
+        "setupGroups": [
+          {
+            "key": "carrier_drill|carrier|+Y|matching_carrier_drill_jig",
+            "process": "carrier_drill",
+            "stock": "carrier",
+            "normal": "+Y",
+            "fixture": "matching_carrier_drill_jig",
+            "parts": [
+              "plough.shoe.fixed",
+              "plough.shoe.moving",
+              "plough.carriage"
+            ],
+            "fee": 15
+          },
+          {
+            "key": "drill_face|flat_plate|+Y|matching_ear_plate_jig",
+            "process": "drill_face",
+            "stock": "flat_plate",
+            "normal": "+Y",
+            "fixture": "matching_ear_plate_jig",
+            "parts": [
+              "ear.fixed.left",
+              "ear.moving.left",
+              "ear.fixed.right",
+              "ear.moving.right"
+            ],
+            "fee": 18
+          }
+        ],
+        "expectedFeatures": [
+          {
+            "part": "ear.fixed.left",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.fixed.right",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.moving.left",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.moving.right",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.carriage",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.fixed",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.moving",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "8080-ear_plate-stock",
+      "profile": "8080",
+      "architecture": "ear_plate",
+      "grip_route": "stock",
+      "additive": null,
+      "L": 360,
+      "W": 80,
+      "H": 80,
+      "plate": 8,
+      "rodX": 195,
+      "rodLength": 270,
+      "gMin": 20,
+      "gMax": 60,
+      "nom": 30,
+      "deflection_mm": 0.00501,
+      "total_cost": 368.9,
+      "costs": [
+        {
+          "name": "Two stock profiles",
+          "cost": 90,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Saw cuts",
+          "cost": 6,
+          "quantity": 2,
+          "op": "cut_profile"
+        },
+        {
+          "name": "Guide strips",
+          "cost": 18.72,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Threaded rods",
+          "cost": 6.48,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Nuts and washers",
+          "cost": 7.2,
+          "quantity": 4,
+          "op": "stock"
+        },
+        {
+          "name": "Support pair",
+          "cost": 15,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Plough hardware",
+          "cost": 24,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Book plough blade",
+          "cost": 23,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Feed handwheel metal core",
+          "cost": 3,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Plough carrier stock",
+          "cost": 12,
+          "quantity": 3,
+          "op": "stock"
+        },
+        {
+          "name": "Backing inserts",
+          "cost": 18,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Press plates",
+          "cost": 30,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Manual assembly",
+          "cost": 12,
+          "quantity": 24,
+          "op": "labor"
+        },
+        {
+          "name": "Four simple ear plates",
+          "cost": 18,
+          "quantity": 4,
+          "op": "stock"
         },
         {
           "name": "T-slot fastener sets",
           "cost": 12,
           "quantity": 8,
           "op": "stock"
+        },
+        {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "carrier_drill"
+        },
+        {
+          "name": "Plate through holes on one face",
+          "cost": 18,
+          "quantity": 12,
+          "op": "drill_face"
+        },
+        {
+          "name": "Plough fixture setup",
+          "op": "setup",
+          "process": "carrier_drill",
+          "quantity": 1,
+          "cost": 15
+        },
+        {
+          "name": "Plate machining setup",
+          "op": "setup",
+          "process": "drill_face",
+          "quantity": 1,
+          "cost": 18
+        },
+        {
+          "name": "Stock handwheel grip",
+          "cost": 9,
+          "quantity": 1,
+          "op": "stock"
         }
       ],
       "accepted": true,
       "reasons": [],
-      "sideFeatures": 0
+      "sideFeatures": 0,
+      "manufacturing": {
+        "accepted": true,
+        "diagnostics": [],
+        "costs": [
+          {
+            "name": "Plough drill operations",
+            "cost": 13.5,
+            "quantity": 9,
+            "op": "carrier_drill"
+          },
+          {
+            "name": "Plate through holes on one face",
+            "cost": 18,
+            "quantity": 12,
+            "op": "drill_face"
+          },
+          {
+            "name": "Plough fixture setup",
+            "op": "setup",
+            "process": "carrier_drill",
+            "quantity": 1,
+            "cost": 15
+          },
+          {
+            "name": "Plate machining setup",
+            "op": "setup",
+            "process": "drill_face",
+            "quantity": 1,
+            "cost": 18
+          }
+        ],
+        "sideFeatures": 0,
+        "setupGroups": [
+          {
+            "key": "carrier_drill|carrier|+Y|matching_carrier_drill_jig",
+            "process": "carrier_drill",
+            "stock": "carrier",
+            "normal": "+Y",
+            "fixture": "matching_carrier_drill_jig",
+            "parts": [
+              "plough.shoe.fixed",
+              "plough.shoe.moving",
+              "plough.carriage"
+            ],
+            "fee": 15
+          },
+          {
+            "key": "drill_face|flat_plate|+Y|matching_ear_plate_jig",
+            "process": "drill_face",
+            "stock": "flat_plate",
+            "normal": "+Y",
+            "fixture": "matching_ear_plate_jig",
+            "parts": [
+              "ear.fixed.left",
+              "ear.moving.left",
+              "ear.fixed.right",
+              "ear.moving.right"
+            ],
+            "fee": 18
+          }
+        ],
+        "expectedFeatures": [
+          {
+            "part": "ear.fixed.left",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.fixed.right",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.moving.left",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.moving.right",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.carriage",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.fixed",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.moving",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          }
+        ]
+      }
     }
   ],
   "costs": [
     {
       "name": "Two stock profiles",
-      "cost": 48.96,
+      "cost": 51.84,
       "quantity": 2,
       "op": "stock"
     },
@@ -863,7 +3565,7 @@
     },
     {
       "name": "Guide strips",
-      "cost": 17.68,
+      "cost": 18.72,
       "quantity": 2,
       "op": "stock"
     },
@@ -892,22 +3594,22 @@
       "op": "stock"
     },
     {
+      "name": "Book plough blade",
+      "cost": 23,
+      "quantity": 1,
+      "op": "stock"
+    },
+    {
+      "name": "Feed handwheel metal core",
+      "cost": 3,
+      "quantity": 1,
+      "op": "stock"
+    },
+    {
       "name": "Plough carrier stock",
       "cost": 12,
       "quantity": 3,
       "op": "stock"
-    },
-    {
-      "name": "Plough drill operations",
-      "cost": 13.5,
-      "quantity": 9,
-      "op": "drill_face"
-    },
-    {
-      "name": "Plough fixture setup",
-      "cost": 15,
-      "quantity": 1,
-      "op": "setup"
     },
     {
       "name": "Backing inserts",
@@ -934,22 +3636,54 @@
       "op": "stock"
     },
     {
+      "name": "T-slot fastener sets",
+      "cost": 12,
+      "quantity": 8,
+      "op": "stock"
+    },
+    {
+      "name": "Plough drill operations",
+      "cost": 13.5,
+      "quantity": 9,
+      "op": "carrier_drill"
+    },
+    {
       "name": "Plate through holes on one face",
       "cost": 18,
       "quantity": 12,
       "op": "drill_face"
     },
     {
-      "name": "Plate batch one-face setup",
-      "cost": 18,
+      "name": "Plough fixture setup",
+      "op": "setup",
+      "process": "carrier_drill",
       "quantity": 1,
-      "op": "setup"
+      "cost": 15
     },
     {
-      "name": "T-slot fastener sets",
-      "cost": 12,
-      "quantity": 8,
-      "op": "stock"
+      "name": "Plate machining setup",
+      "op": "setup",
+      "process": "drill_face",
+      "quantity": 1,
+      "cost": 18
+    },
+    {
+      "name": "FDM material",
+      "cost": 0.22,
+      "quantity": 5.54,
+      "op": "fdm_print"
+    },
+    {
+      "name": "FDM machine time",
+      "cost": 2.56,
+      "quantity": 16,
+      "op": "fdm_print"
+    },
+    {
+      "name": "FDM postprocessing",
+      "cost": 1.5,
+      "quantity": 3,
+      "op": "labor"
     }
   ],
   "checks": [
@@ -957,6 +3691,26 @@
       "name": "Feature and setup policy",
       "status": "pass",
       "detail": "Candidate selected from finite catalog under declared policy."
+    },
+    {
+      "name": "Machining feature manifest coverage",
+      "status": "pass",
+      "detail": {
+        "status": "pass",
+        "mismatches": [],
+        "unknown": [],
+        "expectedCount": 7,
+        "actualCount": 7
+      }
+    },
+    {
+      "name": "Additive manufacturing policy",
+      "status": "pass",
+      "detail": {
+        "material": "PCTG-LW",
+        "mass_g": 5.54,
+        "minutes": 16
+      }
     },
     {
       "name": "Trim travel interval",
@@ -970,14 +3724,28 @@
       "name": "Rod / workpiece interval",
       "status": "pass",
       "detail": {
-        "clearance_mm": 74
+        "clearance_mm": 84
       }
     },
     {
       "name": "Support / hanging book interval",
       "status": "pass",
       "detail": {
-        "clearance_mm": 20
+        "clearance_mm": 30
+      }
+    },
+    {
+      "name": "Backing shoulder tangent geometry",
+      "status": "pass",
+      "detail": {
+        "radius_mm": 39,
+        "sag_mm": 3,
+        "tangent_angle_deg": 22.619864948040426,
+        "slope": 0.4166666666666667,
+        "inner_rise_mm": 12,
+        "outer_rise_mm": 8.666666666666666,
+        "preform_exposure_mm": 3,
+        "meaning": "Nominal target arc tangent at raised jaw tip; the preform is lifted above that by shoulder allowance."
       }
     },
     {
@@ -991,7 +3759,7 @@
       "name": "Approximate jaw deflection",
       "status": "estimate",
       "detail": {
-        "mm": 0.03059,
+        "mm": 0.03582,
         "limit_mm": 0.15,
         "method": "simply supported beam, illustrative catalog inertia, excludes joint compliance"
       }
@@ -1002,8 +3770,8 @@
       "detail": {
         "status": "pass",
         "count": {
-          "broadphase": 231,
-          "booleanTests": 17
+          "broadphase": 300,
+          "booleanTests": 20
         },
         "hits": [],
         "invalid": []
@@ -1047,8 +3815,8 @@
         },
         "status": "pass",
         "count": {
-          "broadphase": 231,
-          "booleanTests": 17
+          "broadphase": 300,
+          "booleanTests": 20
         },
         "hits": [],
         "invalid": []
@@ -1066,8 +3834,8 @@
         },
         "status": "pass",
         "count": {
-          "broadphase": 231,
-          "booleanTests": 17
+          "broadphase": 300,
+          "booleanTests": 20
         },
         "hits": [],
         "invalid": []
@@ -1085,8 +3853,8 @@
         },
         "status": "pass",
         "count": {
-          "broadphase": 231,
-          "booleanTests": 17
+          "broadphase": 300,
+          "booleanTests": 20
         },
         "hits": [],
         "invalid": []
@@ -1138,7 +3906,7 @@
     "Catalog T-slot sections and mechanical properties are approximate placeholders.",
     "No material/contact FEA, screw preload or toleranced assembly-path certification in v0.1.",
     "Exact B-rep overlap checks are performed only at the listed poses; interval checks cover simple declared envelopes, NOT arbitrary continuous 6D collision or tolerance robustness.",
-    "Book, cutting-tool envelope and thread detail are references or simplified; excluded visual-only bodies are listed in scene and never exported as manufacturing geometry.",
+    "Book is reference only; cutter geometry is a blunt illustrative purchased-part blank and thread detail is simplified. Excluded visual-only bodies are listed in scene and never exported as manufacturing geometry.",
     "No actual blade, fastener detailed BOM, fixture safety, stock vendor dimensions, tolerance, wrench access or load certification. DO NOT fabricate without engineering review."
   ],
   "currency": "CNY",
@@ -1154,8 +3922,8 @@
       },
       "status": "pass",
       "count": {
-        "broadphase": 231,
-        "booleanTests": 17
+        "broadphase": 300,
+        "booleanTests": 20
       },
       "hits": [],
       "invalid": []
@@ -1200,8 +3968,8 @@
       },
       "status": "pass",
       "count": {
-        "broadphase": 231,
-        "booleanTests": 17
+        "broadphase": 300,
+        "booleanTests": 20
       },
       "hits": [],
       "invalid": []
@@ -1216,8 +3984,8 @@
       },
       "status": "pass",
       "count": {
-        "broadphase": 231,
-        "booleanTests": 17
+        "broadphase": 300,
+        "booleanTests": 20
       },
       "hits": [],
       "invalid": []
@@ -1232,8 +4000,8 @@
       },
       "status": "pass",
       "count": {
-        "broadphase": 231,
-        "booleanTests": 17
+        "broadphase": 300,
+        "booleanTests": 20
       },
       "hits": [],
       "invalid": []
@@ -1276,23 +4044,23 @@
       "mode": "trim",
       "step": "assembly.step",
       "scene": "scene.json",
-      "candidate": "4080-ear_plate",
-      "parts": 24,
-      "triangles": 8268
+      "candidate": "4080-ear_plate-fdm",
+      "parts": 26,
+      "triangles": 9092
     },
     {
       "mode": "backing",
       "step": "backing/assembly.step",
       "scene": "backing/scene.json",
-      "candidate": "4080-ear_plate",
+      "candidate": "4080-ear_plate-fdm",
       "parts": 19,
-      "triangles": 5772
+      "triangles": 5800
     },
     {
       "mode": "press",
       "step": "press/assembly.step",
       "scene": "press/scene.json",
-      "candidate": "4080-ear_plate",
+      "candidate": "4080-ear_plate-fdm",
       "parts": 19,
       "triangles": 5772
     }

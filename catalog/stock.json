@@ -1,18 +1,81 @@
 {
-  "schema":"mechanica.catalog/0.1",
-  "currency":"CNY",
-  "price_basis":"illustrative engineering estimates; NOT supplier quotations",
-  "geometry_basis":"nominal illustrative profile sections; replace with verified supplier drawings/STEP before fabrication",
-  "profiles":[
-    {"id":"4080","width":40,"height":80,"kg_per_m":2.5,"I_lateral_mm4":175000,"price_per_m":72,"slot_width":8,"slot_pitch":40,"side_hole_policy":"optional_drill"},
-    {"id":"40120","width":40,"height":120,"kg_per_m":3.8,"I_lateral_mm4":290000,"price_per_m":105,"slot_width":8,"slot_pitch":40,"side_hole_policy":"optional_drill"},
-    {"id":"8080","width":80,"height":80,"kg_per_m":4.3,"I_lateral_mm4":1250000,"price_per_m":125,"slot_width":8,"slot_pitch":40,"side_hole_policy":"optional_drill"}
+  "schema": "mechanica.catalog/0.1",
+  "currency": "CNY",
+  "price_basis": "illustrative engineering estimates; NOT supplier quotations",
+  "geometry_basis": "nominal illustrative profile sections; replace with verified supplier drawings/STEP before fabrication",
+  "profiles": [
+    {
+      "id": "4080",
+      "width": 40,
+      "height": 80,
+      "kg_per_m": 2.5,
+      "I_lateral_mm4": 175000,
+      "price_per_m": 72,
+      "slot_width": 8,
+      "slot_pitch": 40,
+      "side_hole_policy": "optional_drill",
+      "type": "stock.profile.tslot"
+    },
+    {
+      "id": "40120",
+      "width": 40,
+      "height": 120,
+      "kg_per_m": 3.8,
+      "I_lateral_mm4": 290000,
+      "price_per_m": 105,
+      "slot_width": 8,
+      "slot_pitch": 40,
+      "side_hole_policy": "optional_drill",
+      "type": "stock.profile.tslot"
+    },
+    {
+      "id": "8080",
+      "width": 80,
+      "height": 80,
+      "kg_per_m": 4.3,
+      "I_lateral_mm4": 1250000,
+      "price_per_m": 125,
+      "slot_width": 8,
+      "slot_pitch": 40,
+      "side_hole_policy": "optional_drill",
+      "type": "stock.profile.tslot"
+    }
   ],
-  "prices":{
-    "saw_per_cut":3,"stock_guide_strip_per_m":26,"threaded_rod_per_m":12,
-    "nut_washer_set":1.8,"t_slot_fastener_set":1.5,"flat_plate_blank":4.5,
-    "plate_hole":1.5,"plate_setup_batch":18,"profile_side_hole":3,"profile_side_setup_batch":24,
-    "support_pair":15,"plough_stock_set":24,"plough_cnc_blank":12,"plough_hole":1.5,"plough_setup_batch":15,
-    "backing_insert_pair":18,"press_plate_pair":30,"hand_assembly_per_min":0.5
+  "prices": {
+    "saw_per_cut": 3,
+    "stock_guide_strip_per_m": 26,
+    "threaded_rod_per_m": 12,
+    "nut_washer_set": 1.8,
+    "t_slot_fastener_set": 1.5,
+    "flat_plate_blank": 4.5,
+    "plate_hole": 1.5,
+    "plate_setup_batch": 18,
+    "profile_side_hole": 3,
+    "profile_side_setup_batch": 24,
+    "support_pair": 15,
+    "plough_stock_set": 24,
+    "plough_cnc_blank": 12,
+    "plough_hole": 1.5,
+    "plough_setup_batch": 15,
+    "backing_insert_pair": 18,
+    "press_plate_pair": 30,
+    "hand_assembly_per_min": 0.5,
+    "book_plough_blade": 23,
+    "metal_grip_core": 3,
+    "stock_grip": 9
+  },
+  "additive": {
+    "basis": "illustrative material and time rates, not a quotation or sliced estimate",
+    "materials": [
+      {
+        "id": "PCTG-LW",
+        "density_g_cm3": 1.1,
+        "price_cny_kg": 40
+      }
+    ],
+    "rates": {
+      "machine_cny_min": 0.16,
+      "handling_cny_min": 0.5
+    }
   }
 }

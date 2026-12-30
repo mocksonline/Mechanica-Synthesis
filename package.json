@@ -1,6 +1,6 @@
 {
   "name": "mechanica-synthesis",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Function-first mechanical assembly synthesis and manufacturing-cost aware compilation",
@@ -11,7 +11,8 @@
     "test": "node --test tests/*.test.mjs",
     "demo": "node src/cli.mjs compile examples/book_press/intent.json --out out",
     "viewer": "node src/build-viewer.mjs",
-    "serve": "node src/serve.mjs out"
+    "serve": "node src/serve.mjs out",
+    "simulate": "node src/simulate.mjs out examples/book_press/simulation-config.json"
   },
   "engines": {
     "node": ">=22"

@@ -16,6 +16,7 @@ export function normalize(i){
  number(t.min,"thickness.min",5,100);number(t.nominal,"thickness.nominal",t.min,100);number(t.max,"thickness.max",t.nominal,100);
  if(!Array.isArray(f.clamp.gap)||f.clamp.gap.length!==2)fail("INVALID_INTENT","clamp.gap must be a range");
  number(f.clamp.gap[0],"gap min",0,t.min);number(f.clamp.gap[1],"gap max",t.max,120);
+ number(f.clamp.minUnderBookClearanceMM??10,"minUnderBookClearanceMM",0,60);
  number(f.clamp.holdingForceN,"holdingForceN",10,1500);number(f.clamp.maxJawDeflectionMM,"maxJawDeflectionMM",.01,2);
  number(f.trim.travel,"trim.travel",len,550);number(f.trim.toolEnvelopeAlongTravel,"toolEnvelopeAlongTravel",100,160);
  number(f.trim.runwayEachEnd,"runwayEachEnd",5,50);number(f.trim.minToolClearanceMM,"minToolClearanceMM",.1,10);
@@ -29,6 +30,18 @@ export function normalize(i){
  if(typeof p.allowCustomFlatPlate!=="boolean")fail("INVALID_INTENT","allowCustomFlatPlate required");
  return i;
 }
+// Bench datum is the bottom of the 20mm support crossbars; Z=0 is the jaw base.
+// The working face should also extend below the full book, not merely clear the bench.
+export function heightEnvelope(intent,H){
+ const w=intent.workpiece,f=intent.functions,baseZ=0,benchZ=-20;
+ const required=f.clamp.minUnderBookClearanceMM??10;
+ const trimBottom=H+5-w.width;
+ const backingBottom=H+5+backingSpec(intent).inner_rise_mm+f.backing.shoulderExposure-w.width;
+ const pressBottom=H-w.width,pressPadBottom=H-f.press.faceWidth;
+ const minBookBottom=Math.min(trimBottom,backingBottom,pressBottom);
+ const available=minBookBottom-baseZ;
+ return {book_width_mm:w.width,jaw_height_mm:H,bench_z_mm:benchZ,base_z_mm:baseZ,trim_bottom_mm:trimBottom,backing_bottom_mm:backingBottom,press_bottom_mm:pressBottom,press_pad_bottom_mm:pressPadBottom,book_clearance_above_base_mm:available,book_clearance_above_bench_mm:minBookBottom-benchZ,required_clearance_mm:required,adequate:available>=required&&pressPadBottom>=baseZ};
+}
 export function enumerate(intent,catalog){
  const i=normalize(intent),{workpiece:w,functions:f,policy:p}=i,pr=catalog.prices;
  const L=Math.ceil(Math.max(f.trim.travel+f.trim.toolEnvelopeAlongTravel+2*f.trim.runwayEachEnd,w.length+100,f.press.faceLength+100)/20)*20;
@@ -39,6 +52,7 @@ export function enumerate(intent,catalog){
  for(const profile of typedProfiles.filter(s=>p.allowedProfiles.includes(s.id))){
   for(const architecture of ["ear_plate","side_drilled"]) for(const grip_route of ["stock","fdm"]){
    const H=profile.height,W=profile.width,plate=8,side=architecture==="side_drilled",rodX=side?L/2-22:L/2+15;
+   const height=heightEnvelope(i,H);
    const rodLength=Math.ceil((gMax+2*W+(side?0:2*plate)+30)/10)*10;
    // Simplified simply-supported central load, not a connection/section verification.
    const span=2*rodX;
@@ -70,8 +84,9 @@ export function enumerate(intent,catalog){
    if(total>p.maxEstimatedCostCNY)reasons.push({code:"COST_LIMIT",message:"Illustrative total exceeds cost policy",estimate:total,limit:p.maxEstimatedCostCNY});
    if(rodX-6 < w.length/2+f.trim.minToolClearanceMM)reasons.push({code:"ROD_WORKPIECE_INTERFERENCE",message:"Rod intersects workpiece envelope"});
    if(f.backing.insertThickness*2+w.clampThickness.max>gMax)reasons.push({code:"BACKING_GAP",message:"Backing inserts plus workpiece exceed clamp gap"});
-   if(L/2-20-w.length/2<5)reasons.push({code:"SUPPORT_KEEP_OUT",message:"Support overlaps workpiece envelope"});
-   out.push({id:profile.id+"-"+architecture+"-"+grip_route,profile:profile.id,architecture,grip_route,additive,L,W,H,plate,rodX,rodLength,gMin,gMax,nom,deflection_mm:round(deflection*1000)/1000,total_cost:total,costs:costs.map(c=>({...c,cost:round(c.cost)})),accepted:!reasons.length,reasons,sideFeatures:manufacturing.sideFeatures,manufacturing});
+   if(!height.adequate)reasons.push({code:"BOOK_HEIGHT",message:"Jaw height insufficient for book width and press-pad clearance",...height});
+   if(L/2-45-w.length/2<5)reasons.push({code:"SUPPORT_KEEP_OUT",message:"Support overlaps workpiece envelope"});
+   out.push({id:profile.id+"-"+architecture+"-"+grip_route,profile:profile.id,architecture,grip_route,additive,height,L,W,H,plate,rodX,rodLength,gMin,gMax,nom,deflection_mm:round(deflection*1000)/1000,total_cost:total,costs:costs.map(c=>({...c,cost:round(c.cost)})),accepted:!reasons.length,reasons,sideFeatures:manufacturing.sideFeatures,manufacturing});
   }
  }
  return out.sort((a,b)=>(a.total_cost-b.total_cost)||(p.preferFewerMachinedFeatures?(a.sideFeatures-b.sideFeatures):0)||a.id.localeCompare(b.id));

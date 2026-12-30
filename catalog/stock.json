@@ -39,6 +39,18 @@
       "slot_pitch": 40,
       "side_hole_policy": "optional_drill",
       "type": "stock.profile.tslot"
+    },
+    {
+      "id": "40160",
+      "width": 40,
+      "height": 160,
+      "kg_per_m": 5.1,
+      "I_lateral_mm4": 390000,
+      "price_per_m": 140,
+      "slot_width": 8,
+      "slot_pitch": 40,
+      "side_hole_policy": "optional_drill",
+      "type": "stock.profile.tslot"
     }
   ],
   "prices": {

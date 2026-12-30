@@ -7,7 +7,7 @@ import {auditFeatureCoverage} from "./manufacturing.mjs";
 import {backingSpec} from "./backing.mjs";
 import {localizeReport} from "./localize.mjs";
 import {defaultTypes,defaultComponents,externalSources} from "./catalog.mjs";
-import {init,createParts,verify,exportScene,stepBytes,disposeParts} from "./geometry.mjs";
+import {init,createParts,verify,checkBookHeight,exportScene,stepBytes,disposeParts} from "./geometry.mjs";
 const home=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const args=process.argv.slice(2);
 const get=(key,defaultValue)=>{let ix=args.indexOf(key);return ix<0?defaultValue:args[ix+1];};
@@ -73,6 +73,8 @@ async function main(){
  report.checks.push(check("Trim travel interval",runway>=f.trim.runwayEachEnd?"pass":"fail",{available_each_end_mm:runway,required_each_end_mm:f.trim.runwayEachEnd}));
  report.checks.push(check("Rod / workpiece interval",rodClear>=f.trim.minToolClearanceMM?"pass":"fail",{clearance_mm:rodClear}));
  report.checks.push(check("Support / hanging book interval",supportClear>=5?"pass":"fail",{clearance_mm:supportClear}));
+ report.checks.push(check("Book width / usable jaw height",chosen.height.adequate?"pass":"fail",chosen.height));
+ for(const n of nominal){const q=checkBookHeight(n.parts,chosen,n.mode);report.checks.push(check("Actual book height: "+n.mode,q.status,q));}
  report.checks.push(check("Backing shoulder tangent geometry","pass",{...backingSpec(intent),meaning:"Nominal target arc tangent at raised jaw tip; the preform is lifted above that by shoulder allowance."}));
  report.checks.push(check("Clamp span",chosen.gMax>=intent.workpiece.clampThickness.max+2*f.backing.insertThickness?"pass":"fail",{max_gap:chosen.gMax}));
  report.checks.push(check("Approximate jaw deflection","estimate",{mm:chosen.deflection_mm,limit_mm:f.clamp.maxJawDeflectionMM,method:"simply supported beam, illustrative catalog inertia, excludes joint compliance"}));

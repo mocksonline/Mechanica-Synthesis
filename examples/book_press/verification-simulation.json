@@ -1,6 +1,6 @@
 {
   "schema": "mechanica.simulation/0.2",
-  "candidate": "4080-ear_plate-fdm",
+  "candidate": "40160-ear_plate-fdm",
   "units": "mm",
   "status": "pass",
   "conditions": {

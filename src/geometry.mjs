@@ -118,6 +118,13 @@ export function createParts(plan,intent,{gap=plan.nom,travel=0,feed=gap/2,mode="
  return a;
 }
 function bbox(s){const b=s.boundingBox;try{return b.bounds.map(v=>Array.from(v));}finally{safe(b);}}
+export function checkBookHeight(parts,plan,mode){
+ const book=parts.find(p=>p.id==="workpiece"); if(!book)throw Error("Missing book reference for height verification");
+ const actual=bbox(book.shape)[0][2], expected=plan.height[mode+"_bottom_mm"];
+ const padBottom=mode==="press"?Math.min(...parts.filter(p=>p.id.startsWith("press.")).map(p=>bbox(p.shape)[0][2])):null;
+ const ok=Math.abs(actual-expected)<1e-4&&actual-plan.height.base_z_mm>=plan.height.required_clearance_mm-1e-4&&(padBottom===null||padBottom>=plan.height.base_z_mm-1e-4);
+ return {status:ok?"pass":"fail",mode,book_bottom_mm:actual,expected_bottom_mm:expected,clearance_mm:actual-plan.height.bench_z_mm,press_pad_bottom_mm:padBottom};
+}
 function aabbOverlap(a,b,t=.0002){return [0,1,2].every(k=>Math.min(a[1][k],b[1][k])-Math.max(a[0][k],b[0][k])>t);}
 export function verify(parts){
  const solids=parts.filter(p=>!p.visualOnly),bounds=solids.map(p=>bbox(p.shape)),hits=[],invalid=[],count={broadphase:0,booleanTests:0};

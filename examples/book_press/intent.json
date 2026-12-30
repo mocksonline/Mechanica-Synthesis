@@ -22,7 +22,8 @@
         60
       ],
       "holdingForceN": 350,
-      "maxJawDeflectionMM": 0.15
+      "maxJawDeflectionMM": 0.15,
+      "minUnderBookClearanceMM": 10
     },
     "trim": {
       "travel": 220,
@@ -45,7 +46,8 @@
     "allowedProfiles": [
       "4080",
       "40120",
-      "8080"
+      "8080",
+      "40160"
     ],
     "maxProfileSideFeatures": 0,
     "maxCncSetupDirectionsPerPart": 1,

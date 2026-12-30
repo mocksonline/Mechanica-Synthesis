@@ -61,6 +61,8 @@ node src/simulate.mjs out examples/book_press/simulation-config.json
 
 The viewer supports direct motion dragging and sliders, the three tool configurations, sample result review, and a Chinese acceptance report. A passed sampled check is not a continuous collision guarantee, and the simplified tolerance model is not a real toleranced assembly-path proof.
 
+For the book fixture, clamp height is a hard constraint derived from book width, required clearance above the jaw base and the press pad extent. Nominal 40×160 mm stock is an illustrative catalog option, not a supplier-confirmed extrusion. A wider book requires an appropriately tall validated catalog section; otherwise compilation returns infeasible.
+
 ## Compiler architecture
 
 1. **Intent IR**: type, functional geometry, ranges and limits; no entity-level CAD required.

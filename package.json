@@ -1,6 +1,6 @@
 {
   "name": "mechanica-synthesis",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "description": "Function-first mechanical assembly synthesis and manufacturing-cost aware compilation",

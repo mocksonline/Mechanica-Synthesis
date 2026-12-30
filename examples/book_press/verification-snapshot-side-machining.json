@@ -1,8 +1,8 @@
 {
   "status": "prototype_pass",
   "selected": {
-    "id": "4080-side_drilled-fdm",
-    "profile": "4080",
+    "id": "40160-side_drilled-fdm",
+    "profile": "40160",
     "architecture": "side_drilled",
     "grip_route": "fdm",
     "additive": {
@@ -45,21 +45,35 @@
       "mass_g": 5.54,
       "basis": "Illustrative mass and time model, not sliced material/print time; no torque or layer-strength guarantee."
     },
+    "height": {
+      "book_width_mm": 148,
+      "jaw_height_mm": 160,
+      "bench_z_mm": -20,
+      "base_z_mm": 0,
+      "trim_bottom_mm": 17,
+      "backing_bottom_mm": 32,
+      "press_bottom_mm": 12,
+      "press_pad_bottom_mm": 2,
+      "book_clearance_above_base_mm": 12,
+      "book_clearance_above_bench_mm": 32,
+      "required_clearance_mm": 10,
+      "adequate": true
+    },
     "L": 360,
     "W": 40,
-    "H": 80,
+    "H": 160,
     "plate": 8,
     "rodX": 158,
     "rodLength": 170,
     "gMin": 20,
     "gMax": 60,
     "nom": 30,
-    "deflection_mm": 0.01905,
-    "total_cost": 293.62,
+    "deflection_mm": 0.00855,
+    "total_cost": 342.58,
     "costs": [
       {
         "name": "Two stock profiles",
-        "cost": 51.84,
+        "cost": 100.8,
         "quantity": 2,
         "op": "stock"
       },
@@ -322,6 +336,20 @@
         "mass_g": 5.54,
         "basis": "Illustrative mass and time model, not sliced material/print time; no torque or layer-strength guarantee."
       },
+      "height": {
+        "book_width_mm": 148,
+        "jaw_height_mm": 80,
+        "bench_z_mm": -20,
+        "base_z_mm": 0,
+        "trim_bottom_mm": -63,
+        "backing_bottom_mm": -48,
+        "press_bottom_mm": -68,
+        "press_pad_bottom_mm": -78,
+        "book_clearance_above_base_mm": -68,
+        "book_clearance_above_bench_mm": -48,
+        "required_clearance_mm": 10,
+        "adequate": false
+      },
       "L": 360,
       "W": 40,
       "H": 80,
@@ -457,8 +485,25 @@
           "op": "labor"
         }
       ],
-      "accepted": true,
-      "reasons": [],
+      "accepted": false,
+      "reasons": [
+        {
+          "code": "BOOK_HEIGHT",
+          "message": "Jaw height insufficient for book width and press-pad clearance",
+          "book_width_mm": 148,
+          "jaw_height_mm": 80,
+          "bench_z_mm": -20,
+          "base_z_mm": 0,
+          "trim_bottom_mm": -63,
+          "backing_bottom_mm": -48,
+          "press_bottom_mm": -68,
+          "press_pad_bottom_mm": -78,
+          "book_clearance_above_base_mm": -68,
+          "book_clearance_above_bench_mm": -48,
+          "required_clearance_mm": 10,
+          "adequate": false
+        }
+      ],
       "sideFeatures": 4,
       "manufacturing": {
         "accepted": true,
@@ -559,6 +604,20 @@
       "architecture": "side_drilled",
       "grip_route": "stock",
       "additive": null,
+      "height": {
+        "book_width_mm": 148,
+        "jaw_height_mm": 80,
+        "bench_z_mm": -20,
+        "base_z_mm": 0,
+        "trim_bottom_mm": -63,
+        "backing_bottom_mm": -48,
+        "press_bottom_mm": -68,
+        "press_pad_bottom_mm": -78,
+        "book_clearance_above_base_mm": -68,
+        "book_clearance_above_bench_mm": -48,
+        "required_clearance_mm": 10,
+        "adequate": false
+      },
       "L": 360,
       "W": 40,
       "H": 80,
@@ -682,8 +741,25 @@
           "op": "stock"
         }
       ],
-      "accepted": true,
-      "reasons": [],
+      "accepted": false,
+      "reasons": [
+        {
+          "code": "BOOK_HEIGHT",
+          "message": "Jaw height insufficient for book width and press-pad clearance",
+          "book_width_mm": 148,
+          "jaw_height_mm": 80,
+          "bench_z_mm": -20,
+          "base_z_mm": 0,
+          "trim_bottom_mm": -63,
+          "backing_bottom_mm": -48,
+          "press_bottom_mm": -68,
+          "press_pad_bottom_mm": -78,
+          "book_clearance_above_base_mm": -68,
+          "book_clearance_above_bench_mm": -48,
+          "required_clearance_mm": 10,
+          "adequate": false
+        }
+      ],
       "sideFeatures": 4,
       "manufacturing": {
         "accepted": true,
@@ -823,6 +899,20 @@
         "mass_g": 5.54,
         "basis": "Illustrative mass and time model, not sliced material/print time; no torque or layer-strength guarantee."
       },
+      "height": {
+        "book_width_mm": 148,
+        "jaw_height_mm": 120,
+        "bench_z_mm": -20,
+        "base_z_mm": 0,
+        "trim_bottom_mm": -23,
+        "backing_bottom_mm": -8,
+        "press_bottom_mm": -28,
+        "press_pad_bottom_mm": -38,
+        "book_clearance_above_base_mm": -28,
+        "book_clearance_above_bench_mm": -8,
+        "required_clearance_mm": 10,
+        "adequate": false
+      },
       "L": 360,
       "W": 40,
       "H": 120,
@@ -958,8 +1048,25 @@
           "op": "labor"
         }
       ],
-      "accepted": true,
-      "reasons": [],
+      "accepted": false,
+      "reasons": [
+        {
+          "code": "BOOK_HEIGHT",
+          "message": "Jaw height insufficient for book width and press-pad clearance",
+          "book_width_mm": 148,
+          "jaw_height_mm": 120,
+          "bench_z_mm": -20,
+          "base_z_mm": 0,
+          "trim_bottom_mm": -23,
+          "backing_bottom_mm": -8,
+          "press_bottom_mm": -28,
+          "press_pad_bottom_mm": -38,
+          "book_clearance_above_base_mm": -28,
+          "book_clearance_above_bench_mm": -8,
+          "required_clearance_mm": 10,
+          "adequate": false
+        }
+      ],
       "sideFeatures": 4,
       "manufacturing": {
         "accepted": true,
@@ -1060,6 +1167,20 @@
       "architecture": "side_drilled",
       "grip_route": "stock",
       "additive": null,
+      "height": {
+        "book_width_mm": 148,
+        "jaw_height_mm": 120,
+        "bench_z_mm": -20,
+        "base_z_mm": 0,
+        "trim_bottom_mm": -23,
+        "backing_bottom_mm": -8,
+        "press_bottom_mm": -28,
+        "press_pad_bottom_mm": -38,
+        "book_clearance_above_base_mm": -28,
+        "book_clearance_above_bench_mm": -8,
+        "required_clearance_mm": 10,
+        "adequate": false
+      },
       "L": 360,
       "W": 40,
       "H": 120,
@@ -1183,8 +1304,25 @@
           "op": "stock"
         }
       ],
-      "accepted": true,
-      "reasons": [],
+      "accepted": false,
+      "reasons": [
+        {
+          "code": "BOOK_HEIGHT",
+          "message": "Jaw height insufficient for book width and press-pad clearance",
+          "book_width_mm": 148,
+          "jaw_height_mm": 120,
+          "bench_z_mm": -20,
+          "base_z_mm": 0,
+          "trim_bottom_mm": -23,
+          "backing_bottom_mm": -8,
+          "press_bottom_mm": -28,
+          "press_pad_bottom_mm": -38,
+          "book_clearance_above_base_mm": -28,
+          "book_clearance_above_bench_mm": -8,
+          "required_clearance_mm": 10,
+          "adequate": false
+        }
+      ],
       "sideFeatures": 4,
       "manufacturing": {
         "accepted": true,
@@ -1323,6 +1461,20 @@
         },
         "mass_g": 5.54,
         "basis": "Illustrative mass and time model, not sliced material/print time; no torque or layer-strength guarantee."
+      },
+      "height": {
+        "book_width_mm": 148,
+        "jaw_height_mm": 80,
+        "bench_z_mm": -20,
+        "base_z_mm": 0,
+        "trim_bottom_mm": -63,
+        "backing_bottom_mm": -48,
+        "press_bottom_mm": -68,
+        "press_pad_bottom_mm": -78,
+        "book_clearance_above_base_mm": -68,
+        "book_clearance_above_bench_mm": -48,
+        "required_clearance_mm": 10,
+        "adequate": false
       },
       "L": 360,
       "W": 40,
@@ -1471,8 +1623,25 @@
           "op": "labor"
         }
       ],
-      "accepted": true,
-      "reasons": [],
+      "accepted": false,
+      "reasons": [
+        {
+          "code": "BOOK_HEIGHT",
+          "message": "Jaw height insufficient for book width and press-pad clearance",
+          "book_width_mm": 148,
+          "jaw_height_mm": 80,
+          "bench_z_mm": -20,
+          "base_z_mm": 0,
+          "trim_bottom_mm": -63,
+          "backing_bottom_mm": -48,
+          "press_bottom_mm": -68,
+          "press_pad_bottom_mm": -78,
+          "book_clearance_above_base_mm": -68,
+          "book_clearance_above_bench_mm": -48,
+          "required_clearance_mm": 10,
+          "adequate": false
+        }
+      ],
       "sideFeatures": 0,
       "manufacturing": {
         "accepted": true,
@@ -1587,6 +1756,20 @@
       "architecture": "ear_plate",
       "grip_route": "stock",
       "additive": null,
+      "height": {
+        "book_width_mm": 148,
+        "jaw_height_mm": 80,
+        "bench_z_mm": -20,
+        "base_z_mm": 0,
+        "trim_bottom_mm": -63,
+        "backing_bottom_mm": -48,
+        "press_bottom_mm": -68,
+        "press_pad_bottom_mm": -78,
+        "book_clearance_above_base_mm": -68,
+        "book_clearance_above_bench_mm": -48,
+        "required_clearance_mm": 10,
+        "adequate": false
+      },
       "L": 360,
       "W": 40,
       "H": 80,
@@ -1722,8 +1905,25 @@
           "op": "stock"
         }
       ],
-      "accepted": true,
-      "reasons": [],
+      "accepted": false,
+      "reasons": [
+        {
+          "code": "BOOK_HEIGHT",
+          "message": "Jaw height insufficient for book width and press-pad clearance",
+          "book_width_mm": 148,
+          "jaw_height_mm": 80,
+          "bench_z_mm": -20,
+          "base_z_mm": 0,
+          "trim_bottom_mm": -63,
+          "backing_bottom_mm": -48,
+          "press_bottom_mm": -68,
+          "press_pad_bottom_mm": -78,
+          "book_clearance_above_base_mm": -68,
+          "book_clearance_above_bench_mm": -48,
+          "required_clearance_mm": 10,
+          "adequate": false
+        }
+      ],
       "sideFeatures": 0,
       "manufacturing": {
         "accepted": true,
@@ -1877,6 +2077,20 @@
         "mass_g": 5.54,
         "basis": "Illustrative mass and time model, not sliced material/print time; no torque or layer-strength guarantee."
       },
+      "height": {
+        "book_width_mm": 148,
+        "jaw_height_mm": 80,
+        "bench_z_mm": -20,
+        "base_z_mm": 0,
+        "trim_bottom_mm": -63,
+        "backing_bottom_mm": -48,
+        "press_bottom_mm": -68,
+        "press_pad_bottom_mm": -78,
+        "book_clearance_above_base_mm": -68,
+        "book_clearance_above_bench_mm": -48,
+        "required_clearance_mm": 10,
+        "adequate": false
+      },
       "L": 360,
       "W": 80,
       "H": 80,
@@ -1910,6 +2124,569 @@
         {
           "name": "Threaded rods",
           "cost": 6,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Nuts and washers",
+          "cost": 7.2,
+          "quantity": 4,
+          "op": "stock"
+        },
+        {
+          "name": "Support pair",
+          "cost": 15,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Plough hardware",
+          "cost": 24,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Book plough blade",
+          "cost": 23,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Feed handwheel metal core",
+          "cost": 3,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Plough carrier stock",
+          "cost": 12,
+          "quantity": 3,
+          "op": "stock"
+        },
+        {
+          "name": "Backing inserts",
+          "cost": 18,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Press plates",
+          "cost": 30,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Manual assembly",
+          "cost": 12,
+          "quantity": 24,
+          "op": "labor"
+        },
+        {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "carrier_drill"
+        },
+        {
+          "name": "Profile side drilling",
+          "cost": 12,
+          "quantity": 4,
+          "op": "profile_side_drill"
+        },
+        {
+          "name": "Plough fixture setup",
+          "op": "setup",
+          "process": "carrier_drill",
+          "quantity": 1,
+          "cost": 15
+        },
+        {
+          "name": "Profile side setup",
+          "op": "setup",
+          "process": "profile_side_drill",
+          "quantity": 1,
+          "cost": 24
+        },
+        {
+          "name": "FDM material",
+          "cost": 0.22,
+          "quantity": 5.54,
+          "op": "fdm_print"
+        },
+        {
+          "name": "FDM machine time",
+          "cost": 2.56,
+          "quantity": 16,
+          "op": "fdm_print"
+        },
+        {
+          "name": "FDM postprocessing",
+          "cost": 1.5,
+          "quantity": 3,
+          "op": "labor"
+        }
+      ],
+      "accepted": false,
+      "reasons": [
+        {
+          "code": "BOOK_HEIGHT",
+          "message": "Jaw height insufficient for book width and press-pad clearance",
+          "book_width_mm": 148,
+          "jaw_height_mm": 80,
+          "bench_z_mm": -20,
+          "base_z_mm": 0,
+          "trim_bottom_mm": -63,
+          "backing_bottom_mm": -48,
+          "press_bottom_mm": -68,
+          "press_pad_bottom_mm": -78,
+          "book_clearance_above_base_mm": -68,
+          "book_clearance_above_bench_mm": -48,
+          "required_clearance_mm": 10,
+          "adequate": false
+        }
+      ],
+      "sideFeatures": 4,
+      "manufacturing": {
+        "accepted": true,
+        "diagnostics": [],
+        "costs": [
+          {
+            "name": "Plough drill operations",
+            "cost": 13.5,
+            "quantity": 9,
+            "op": "carrier_drill"
+          },
+          {
+            "name": "Profile side drilling",
+            "cost": 12,
+            "quantity": 4,
+            "op": "profile_side_drill"
+          },
+          {
+            "name": "Plough fixture setup",
+            "op": "setup",
+            "process": "carrier_drill",
+            "quantity": 1,
+            "cost": 15
+          },
+          {
+            "name": "Profile side setup",
+            "op": "setup",
+            "process": "profile_side_drill",
+            "quantity": 1,
+            "cost": 24
+          }
+        ],
+        "sideFeatures": 4,
+        "setupGroups": [
+          {
+            "key": "carrier_drill|carrier|+Y|matching_carrier_drill_jig",
+            "process": "carrier_drill",
+            "stock": "carrier",
+            "normal": "+Y",
+            "fixture": "matching_carrier_drill_jig",
+            "parts": [
+              "plough.shoe.fixed",
+              "plough.shoe.moving",
+              "plough.carriage"
+            ],
+            "fee": 15
+          },
+          {
+            "key": "profile_side_drill|profile|+Y|matching_profile_drill_jig",
+            "process": "profile_side_drill",
+            "stock": "profile",
+            "normal": "+Y",
+            "fixture": "matching_profile_drill_jig",
+            "parts": [
+              "jaw.fixed",
+              "jaw.moving"
+            ],
+            "fee": 24
+          }
+        ],
+        "expectedFeatures": [
+          {
+            "part": "jaw.fixed",
+            "op": "profile_side_drill",
+            "normal": "+Y",
+            "count": 2
+          },
+          {
+            "part": "jaw.moving",
+            "op": "profile_side_drill",
+            "normal": "+Y",
+            "count": 2
+          },
+          {
+            "part": "plough.carriage",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.fixed",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.moving",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "8080-side_drilled-stock",
+      "profile": "8080",
+      "architecture": "side_drilled",
+      "grip_route": "stock",
+      "additive": null,
+      "height": {
+        "book_width_mm": 148,
+        "jaw_height_mm": 80,
+        "bench_z_mm": -20,
+        "base_z_mm": 0,
+        "trim_bottom_mm": -63,
+        "backing_bottom_mm": -48,
+        "press_bottom_mm": -68,
+        "press_pad_bottom_mm": -78,
+        "book_clearance_above_base_mm": -68,
+        "book_clearance_above_bench_mm": -48,
+        "required_clearance_mm": 10,
+        "adequate": false
+      },
+      "L": 360,
+      "W": 80,
+      "H": 80,
+      "plate": 8,
+      "rodX": 158,
+      "rodLength": 250,
+      "gMin": 20,
+      "gMax": 60,
+      "nom": 30,
+      "deflection_mm": 0.00267,
+      "total_cost": 338.42,
+      "costs": [
+        {
+          "name": "Two stock profiles",
+          "cost": 90,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Saw cuts",
+          "cost": 6,
+          "quantity": 2,
+          "op": "cut_profile"
+        },
+        {
+          "name": "Guide strips",
+          "cost": 18.72,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Threaded rods",
+          "cost": 6,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Nuts and washers",
+          "cost": 7.2,
+          "quantity": 4,
+          "op": "stock"
+        },
+        {
+          "name": "Support pair",
+          "cost": 15,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Plough hardware",
+          "cost": 24,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Book plough blade",
+          "cost": 23,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Feed handwheel metal core",
+          "cost": 3,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Plough carrier stock",
+          "cost": 12,
+          "quantity": 3,
+          "op": "stock"
+        },
+        {
+          "name": "Backing inserts",
+          "cost": 18,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Press plates",
+          "cost": 30,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Manual assembly",
+          "cost": 12,
+          "quantity": 24,
+          "op": "labor"
+        },
+        {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "carrier_drill"
+        },
+        {
+          "name": "Profile side drilling",
+          "cost": 12,
+          "quantity": 4,
+          "op": "profile_side_drill"
+        },
+        {
+          "name": "Plough fixture setup",
+          "op": "setup",
+          "process": "carrier_drill",
+          "quantity": 1,
+          "cost": 15
+        },
+        {
+          "name": "Profile side setup",
+          "op": "setup",
+          "process": "profile_side_drill",
+          "quantity": 1,
+          "cost": 24
+        },
+        {
+          "name": "Stock handwheel grip",
+          "cost": 9,
+          "quantity": 1,
+          "op": "stock"
+        }
+      ],
+      "accepted": false,
+      "reasons": [
+        {
+          "code": "BOOK_HEIGHT",
+          "message": "Jaw height insufficient for book width and press-pad clearance",
+          "book_width_mm": 148,
+          "jaw_height_mm": 80,
+          "bench_z_mm": -20,
+          "base_z_mm": 0,
+          "trim_bottom_mm": -63,
+          "backing_bottom_mm": -48,
+          "press_bottom_mm": -68,
+          "press_pad_bottom_mm": -78,
+          "book_clearance_above_base_mm": -68,
+          "book_clearance_above_bench_mm": -48,
+          "required_clearance_mm": 10,
+          "adequate": false
+        }
+      ],
+      "sideFeatures": 4,
+      "manufacturing": {
+        "accepted": true,
+        "diagnostics": [],
+        "costs": [
+          {
+            "name": "Plough drill operations",
+            "cost": 13.5,
+            "quantity": 9,
+            "op": "carrier_drill"
+          },
+          {
+            "name": "Profile side drilling",
+            "cost": 12,
+            "quantity": 4,
+            "op": "profile_side_drill"
+          },
+          {
+            "name": "Plough fixture setup",
+            "op": "setup",
+            "process": "carrier_drill",
+            "quantity": 1,
+            "cost": 15
+          },
+          {
+            "name": "Profile side setup",
+            "op": "setup",
+            "process": "profile_side_drill",
+            "quantity": 1,
+            "cost": 24
+          }
+        ],
+        "sideFeatures": 4,
+        "setupGroups": [
+          {
+            "key": "carrier_drill|carrier|+Y|matching_carrier_drill_jig",
+            "process": "carrier_drill",
+            "stock": "carrier",
+            "normal": "+Y",
+            "fixture": "matching_carrier_drill_jig",
+            "parts": [
+              "plough.shoe.fixed",
+              "plough.shoe.moving",
+              "plough.carriage"
+            ],
+            "fee": 15
+          },
+          {
+            "key": "profile_side_drill|profile|+Y|matching_profile_drill_jig",
+            "process": "profile_side_drill",
+            "stock": "profile",
+            "normal": "+Y",
+            "fixture": "matching_profile_drill_jig",
+            "parts": [
+              "jaw.fixed",
+              "jaw.moving"
+            ],
+            "fee": 24
+          }
+        ],
+        "expectedFeatures": [
+          {
+            "part": "jaw.fixed",
+            "op": "profile_side_drill",
+            "normal": "+Y",
+            "count": 2
+          },
+          {
+            "part": "jaw.moving",
+            "op": "profile_side_drill",
+            "normal": "+Y",
+            "count": 2
+          },
+          {
+            "part": "plough.carriage",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.fixed",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.moving",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "40160-side_drilled-fdm",
+      "profile": "40160",
+      "architecture": "side_drilled",
+      "grip_route": "fdm",
+      "additive": {
+        "accepted": true,
+        "diagnostics": [],
+        "costs": [
+          {
+            "name": "FDM material",
+            "cost": 0.22,
+            "quantity": 5.54,
+            "op": "fdm_print"
+          },
+          {
+            "name": "FDM machine time",
+            "cost": 2.56,
+            "quantity": 16,
+            "op": "fdm_print"
+          },
+          {
+            "name": "FDM postprocessing",
+            "cost": 1.5,
+            "quantity": 3,
+            "op": "labor"
+          }
+        ],
+        "part": {
+          "id": "plough.knob.grip",
+          "type": "custom.printed.fdm",
+          "process": "fdm_print",
+          "material": "PCTG-LW",
+          "loadRole": "auxiliary_grip",
+          "orientation": "+Y",
+          "layerHeight": 0.2,
+          "estimatedSolidVolumeMM3": 7750.560403818306,
+          "estimatedMaterialFraction": 0.65,
+          "machineMinutes": 16,
+          "handlingMinutes": 3,
+          "minWallMM": 3
+        },
+        "mass_g": 5.54,
+        "basis": "Illustrative mass and time model, not sliced material/print time; no torque or layer-strength guarantee."
+      },
+      "height": {
+        "book_width_mm": 148,
+        "jaw_height_mm": 160,
+        "bench_z_mm": -20,
+        "base_z_mm": 0,
+        "trim_bottom_mm": 17,
+        "backing_bottom_mm": 32,
+        "press_bottom_mm": 12,
+        "press_pad_bottom_mm": 2,
+        "book_clearance_above_base_mm": 12,
+        "book_clearance_above_bench_mm": 32,
+        "required_clearance_mm": 10,
+        "adequate": true
+      },
+      "L": 360,
+      "W": 40,
+      "H": 160,
+      "plate": 8,
+      "rodX": 158,
+      "rodLength": 170,
+      "gMin": 20,
+      "gMax": 60,
+      "nom": 30,
+      "deflection_mm": 0.00855,
+      "total_cost": 342.58,
+      "costs": [
+        {
+          "name": "Two stock profiles",
+          "cost": 100.8,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Saw cuts",
+          "cost": 6,
+          "quantity": 2,
+          "op": "cut_profile"
+        },
+        {
+          "name": "Guide strips",
+          "cost": 18.72,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Threaded rods",
+          "cost": 4.08,
           "quantity": 2,
           "op": "stock"
         },
@@ -2109,26 +2886,40 @@
       }
     },
     {
-      "id": "8080-side_drilled-stock",
-      "profile": "8080",
+      "id": "40160-side_drilled-stock",
+      "profile": "40160",
       "architecture": "side_drilled",
       "grip_route": "stock",
       "additive": null,
+      "height": {
+        "book_width_mm": 148,
+        "jaw_height_mm": 160,
+        "bench_z_mm": -20,
+        "base_z_mm": 0,
+        "trim_bottom_mm": 17,
+        "backing_bottom_mm": 32,
+        "press_bottom_mm": 12,
+        "press_pad_bottom_mm": 2,
+        "book_clearance_above_base_mm": 12,
+        "book_clearance_above_bench_mm": 32,
+        "required_clearance_mm": 10,
+        "adequate": true
+      },
       "L": 360,
-      "W": 80,
-      "H": 80,
+      "W": 40,
+      "H": 160,
       "plate": 8,
       "rodX": 158,
-      "rodLength": 250,
+      "rodLength": 170,
       "gMin": 20,
       "gMax": 60,
       "nom": 30,
-      "deflection_mm": 0.00267,
-      "total_cost": 338.42,
+      "deflection_mm": 0.00855,
+      "total_cost": 347.3,
       "costs": [
         {
           "name": "Two stock profiles",
-          "cost": 90,
+          "cost": 100.8,
           "quantity": 2,
           "op": "stock"
         },
@@ -2146,7 +2937,7 @@
         },
         {
           "name": "Threaded rods",
-          "cost": 6,
+          "cost": 4.08,
           "quantity": 2,
           "op": "stock"
         },
@@ -2378,6 +3169,20 @@
         "mass_g": 5.54,
         "basis": "Illustrative mass and time model, not sliced material/print time; no torque or layer-strength guarantee."
       },
+      "height": {
+        "book_width_mm": 148,
+        "jaw_height_mm": 120,
+        "bench_z_mm": -20,
+        "base_z_mm": 0,
+        "trim_bottom_mm": -23,
+        "backing_bottom_mm": -8,
+        "press_bottom_mm": -28,
+        "press_pad_bottom_mm": -38,
+        "book_clearance_above_base_mm": -28,
+        "book_clearance_above_bench_mm": -8,
+        "required_clearance_mm": 10,
+        "adequate": false
+      },
       "L": 360,
       "W": 40,
       "H": 120,
@@ -2525,8 +3330,25 @@
           "op": "labor"
         }
       ],
-      "accepted": true,
-      "reasons": [],
+      "accepted": false,
+      "reasons": [
+        {
+          "code": "BOOK_HEIGHT",
+          "message": "Jaw height insufficient for book width and press-pad clearance",
+          "book_width_mm": 148,
+          "jaw_height_mm": 120,
+          "bench_z_mm": -20,
+          "base_z_mm": 0,
+          "trim_bottom_mm": -23,
+          "backing_bottom_mm": -8,
+          "press_bottom_mm": -28,
+          "press_pad_bottom_mm": -38,
+          "book_clearance_above_base_mm": -28,
+          "book_clearance_above_bench_mm": -8,
+          "required_clearance_mm": 10,
+          "adequate": false
+        }
+      ],
       "sideFeatures": 0,
       "manufacturing": {
         "accepted": true,
@@ -2641,6 +3463,20 @@
       "architecture": "ear_plate",
       "grip_route": "stock",
       "additive": null,
+      "height": {
+        "book_width_mm": 148,
+        "jaw_height_mm": 120,
+        "bench_z_mm": -20,
+        "base_z_mm": 0,
+        "trim_bottom_mm": -23,
+        "backing_bottom_mm": -8,
+        "press_bottom_mm": -28,
+        "press_pad_bottom_mm": -38,
+        "book_clearance_above_base_mm": -28,
+        "book_clearance_above_bench_mm": -8,
+        "required_clearance_mm": 10,
+        "adequate": false
+      },
       "L": 360,
       "W": 40,
       "H": 120,
@@ -2776,8 +3612,25 @@
           "op": "stock"
         }
       ],
-      "accepted": true,
-      "reasons": [],
+      "accepted": false,
+      "reasons": [
+        {
+          "code": "BOOK_HEIGHT",
+          "message": "Jaw height insufficient for book width and press-pad clearance",
+          "book_width_mm": 148,
+          "jaw_height_mm": 120,
+          "bench_z_mm": -20,
+          "base_z_mm": 0,
+          "trim_bottom_mm": -23,
+          "backing_bottom_mm": -8,
+          "press_bottom_mm": -28,
+          "press_pad_bottom_mm": -38,
+          "book_clearance_above_base_mm": -28,
+          "book_clearance_above_bench_mm": -8,
+          "required_clearance_mm": 10,
+          "adequate": false
+        }
+      ],
       "sideFeatures": 0,
       "manufacturing": {
         "accepted": true,
@@ -2931,6 +3784,20 @@
         "mass_g": 5.54,
         "basis": "Illustrative mass and time model, not sliced material/print time; no torque or layer-strength guarantee."
       },
+      "height": {
+        "book_width_mm": 148,
+        "jaw_height_mm": 80,
+        "bench_z_mm": -20,
+        "base_z_mm": 0,
+        "trim_bottom_mm": -63,
+        "backing_bottom_mm": -48,
+        "press_bottom_mm": -68,
+        "press_pad_bottom_mm": -78,
+        "book_clearance_above_base_mm": -68,
+        "book_clearance_above_bench_mm": -48,
+        "required_clearance_mm": 10,
+        "adequate": false
+      },
       "L": 360,
       "W": 80,
       "H": 80,
@@ -2964,6 +3831,621 @@
         {
           "name": "Threaded rods",
           "cost": 6.48,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Nuts and washers",
+          "cost": 7.2,
+          "quantity": 4,
+          "op": "stock"
+        },
+        {
+          "name": "Support pair",
+          "cost": 15,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Plough hardware",
+          "cost": 24,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Book plough blade",
+          "cost": 23,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Feed handwheel metal core",
+          "cost": 3,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Plough carrier stock",
+          "cost": 12,
+          "quantity": 3,
+          "op": "stock"
+        },
+        {
+          "name": "Backing inserts",
+          "cost": 18,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Press plates",
+          "cost": 30,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Manual assembly",
+          "cost": 12,
+          "quantity": 24,
+          "op": "labor"
+        },
+        {
+          "name": "Four simple ear plates",
+          "cost": 18,
+          "quantity": 4,
+          "op": "stock"
+        },
+        {
+          "name": "T-slot fastener sets",
+          "cost": 12,
+          "quantity": 8,
+          "op": "stock"
+        },
+        {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "carrier_drill"
+        },
+        {
+          "name": "Plate through holes on one face",
+          "cost": 18,
+          "quantity": 12,
+          "op": "drill_face"
+        },
+        {
+          "name": "Plough fixture setup",
+          "op": "setup",
+          "process": "carrier_drill",
+          "quantity": 1,
+          "cost": 15
+        },
+        {
+          "name": "Plate machining setup",
+          "op": "setup",
+          "process": "drill_face",
+          "quantity": 1,
+          "cost": 18
+        },
+        {
+          "name": "FDM material",
+          "cost": 0.22,
+          "quantity": 5.54,
+          "op": "fdm_print"
+        },
+        {
+          "name": "FDM machine time",
+          "cost": 2.56,
+          "quantity": 16,
+          "op": "fdm_print"
+        },
+        {
+          "name": "FDM postprocessing",
+          "cost": 1.5,
+          "quantity": 3,
+          "op": "labor"
+        }
+      ],
+      "accepted": false,
+      "reasons": [
+        {
+          "code": "BOOK_HEIGHT",
+          "message": "Jaw height insufficient for book width and press-pad clearance",
+          "book_width_mm": 148,
+          "jaw_height_mm": 80,
+          "bench_z_mm": -20,
+          "base_z_mm": 0,
+          "trim_bottom_mm": -63,
+          "backing_bottom_mm": -48,
+          "press_bottom_mm": -68,
+          "press_pad_bottom_mm": -78,
+          "book_clearance_above_base_mm": -68,
+          "book_clearance_above_bench_mm": -48,
+          "required_clearance_mm": 10,
+          "adequate": false
+        }
+      ],
+      "sideFeatures": 0,
+      "manufacturing": {
+        "accepted": true,
+        "diagnostics": [],
+        "costs": [
+          {
+            "name": "Plough drill operations",
+            "cost": 13.5,
+            "quantity": 9,
+            "op": "carrier_drill"
+          },
+          {
+            "name": "Plate through holes on one face",
+            "cost": 18,
+            "quantity": 12,
+            "op": "drill_face"
+          },
+          {
+            "name": "Plough fixture setup",
+            "op": "setup",
+            "process": "carrier_drill",
+            "quantity": 1,
+            "cost": 15
+          },
+          {
+            "name": "Plate machining setup",
+            "op": "setup",
+            "process": "drill_face",
+            "quantity": 1,
+            "cost": 18
+          }
+        ],
+        "sideFeatures": 0,
+        "setupGroups": [
+          {
+            "key": "carrier_drill|carrier|+Y|matching_carrier_drill_jig",
+            "process": "carrier_drill",
+            "stock": "carrier",
+            "normal": "+Y",
+            "fixture": "matching_carrier_drill_jig",
+            "parts": [
+              "plough.shoe.fixed",
+              "plough.shoe.moving",
+              "plough.carriage"
+            ],
+            "fee": 15
+          },
+          {
+            "key": "drill_face|flat_plate|+Y|matching_ear_plate_jig",
+            "process": "drill_face",
+            "stock": "flat_plate",
+            "normal": "+Y",
+            "fixture": "matching_ear_plate_jig",
+            "parts": [
+              "ear.fixed.left",
+              "ear.moving.left",
+              "ear.fixed.right",
+              "ear.moving.right"
+            ],
+            "fee": 18
+          }
+        ],
+        "expectedFeatures": [
+          {
+            "part": "ear.fixed.left",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.fixed.right",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.moving.left",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.moving.right",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.carriage",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.fixed",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.moving",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "8080-ear_plate-stock",
+      "profile": "8080",
+      "architecture": "ear_plate",
+      "grip_route": "stock",
+      "additive": null,
+      "height": {
+        "book_width_mm": 148,
+        "jaw_height_mm": 80,
+        "bench_z_mm": -20,
+        "base_z_mm": 0,
+        "trim_bottom_mm": -63,
+        "backing_bottom_mm": -48,
+        "press_bottom_mm": -68,
+        "press_pad_bottom_mm": -78,
+        "book_clearance_above_base_mm": -68,
+        "book_clearance_above_bench_mm": -48,
+        "required_clearance_mm": 10,
+        "adequate": false
+      },
+      "L": 360,
+      "W": 80,
+      "H": 80,
+      "plate": 8,
+      "rodX": 195,
+      "rodLength": 270,
+      "gMin": 20,
+      "gMax": 60,
+      "nom": 30,
+      "deflection_mm": 0.00501,
+      "total_cost": 368.9,
+      "costs": [
+        {
+          "name": "Two stock profiles",
+          "cost": 90,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Saw cuts",
+          "cost": 6,
+          "quantity": 2,
+          "op": "cut_profile"
+        },
+        {
+          "name": "Guide strips",
+          "cost": 18.72,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Threaded rods",
+          "cost": 6.48,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Nuts and washers",
+          "cost": 7.2,
+          "quantity": 4,
+          "op": "stock"
+        },
+        {
+          "name": "Support pair",
+          "cost": 15,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Plough hardware",
+          "cost": 24,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Book plough blade",
+          "cost": 23,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Feed handwheel metal core",
+          "cost": 3,
+          "quantity": 1,
+          "op": "stock"
+        },
+        {
+          "name": "Plough carrier stock",
+          "cost": 12,
+          "quantity": 3,
+          "op": "stock"
+        },
+        {
+          "name": "Backing inserts",
+          "cost": 18,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Press plates",
+          "cost": 30,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Manual assembly",
+          "cost": 12,
+          "quantity": 24,
+          "op": "labor"
+        },
+        {
+          "name": "Four simple ear plates",
+          "cost": 18,
+          "quantity": 4,
+          "op": "stock"
+        },
+        {
+          "name": "T-slot fastener sets",
+          "cost": 12,
+          "quantity": 8,
+          "op": "stock"
+        },
+        {
+          "name": "Plough drill operations",
+          "cost": 13.5,
+          "quantity": 9,
+          "op": "carrier_drill"
+        },
+        {
+          "name": "Plate through holes on one face",
+          "cost": 18,
+          "quantity": 12,
+          "op": "drill_face"
+        },
+        {
+          "name": "Plough fixture setup",
+          "op": "setup",
+          "process": "carrier_drill",
+          "quantity": 1,
+          "cost": 15
+        },
+        {
+          "name": "Plate machining setup",
+          "op": "setup",
+          "process": "drill_face",
+          "quantity": 1,
+          "cost": 18
+        },
+        {
+          "name": "Stock handwheel grip",
+          "cost": 9,
+          "quantity": 1,
+          "op": "stock"
+        }
+      ],
+      "accepted": false,
+      "reasons": [
+        {
+          "code": "BOOK_HEIGHT",
+          "message": "Jaw height insufficient for book width and press-pad clearance",
+          "book_width_mm": 148,
+          "jaw_height_mm": 80,
+          "bench_z_mm": -20,
+          "base_z_mm": 0,
+          "trim_bottom_mm": -63,
+          "backing_bottom_mm": -48,
+          "press_bottom_mm": -68,
+          "press_pad_bottom_mm": -78,
+          "book_clearance_above_base_mm": -68,
+          "book_clearance_above_bench_mm": -48,
+          "required_clearance_mm": 10,
+          "adequate": false
+        }
+      ],
+      "sideFeatures": 0,
+      "manufacturing": {
+        "accepted": true,
+        "diagnostics": [],
+        "costs": [
+          {
+            "name": "Plough drill operations",
+            "cost": 13.5,
+            "quantity": 9,
+            "op": "carrier_drill"
+          },
+          {
+            "name": "Plate through holes on one face",
+            "cost": 18,
+            "quantity": 12,
+            "op": "drill_face"
+          },
+          {
+            "name": "Plough fixture setup",
+            "op": "setup",
+            "process": "carrier_drill",
+            "quantity": 1,
+            "cost": 15
+          },
+          {
+            "name": "Plate machining setup",
+            "op": "setup",
+            "process": "drill_face",
+            "quantity": 1,
+            "cost": 18
+          }
+        ],
+        "sideFeatures": 0,
+        "setupGroups": [
+          {
+            "key": "carrier_drill|carrier|+Y|matching_carrier_drill_jig",
+            "process": "carrier_drill",
+            "stock": "carrier",
+            "normal": "+Y",
+            "fixture": "matching_carrier_drill_jig",
+            "parts": [
+              "plough.shoe.fixed",
+              "plough.shoe.moving",
+              "plough.carriage"
+            ],
+            "fee": 15
+          },
+          {
+            "key": "drill_face|flat_plate|+Y|matching_ear_plate_jig",
+            "process": "drill_face",
+            "stock": "flat_plate",
+            "normal": "+Y",
+            "fixture": "matching_ear_plate_jig",
+            "parts": [
+              "ear.fixed.left",
+              "ear.moving.left",
+              "ear.fixed.right",
+              "ear.moving.right"
+            ],
+            "fee": 18
+          }
+        ],
+        "expectedFeatures": [
+          {
+            "part": "ear.fixed.left",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.fixed.right",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.moving.left",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "ear.moving.right",
+            "op": "drill_face",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.carriage",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.fixed",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          },
+          {
+            "part": "plough.shoe.moving",
+            "op": "carrier_drill",
+            "normal": "+Y",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "40160-ear_plate-fdm",
+      "profile": "40160",
+      "architecture": "ear_plate",
+      "grip_route": "fdm",
+      "additive": {
+        "accepted": true,
+        "diagnostics": [],
+        "costs": [
+          {
+            "name": "FDM material",
+            "cost": 0.22,
+            "quantity": 5.54,
+            "op": "fdm_print"
+          },
+          {
+            "name": "FDM machine time",
+            "cost": 2.56,
+            "quantity": 16,
+            "op": "fdm_print"
+          },
+          {
+            "name": "FDM postprocessing",
+            "cost": 1.5,
+            "quantity": 3,
+            "op": "labor"
+          }
+        ],
+        "part": {
+          "id": "plough.knob.grip",
+          "type": "custom.printed.fdm",
+          "process": "fdm_print",
+          "material": "PCTG-LW",
+          "loadRole": "auxiliary_grip",
+          "orientation": "+Y",
+          "layerHeight": 0.2,
+          "estimatedSolidVolumeMM3": 7750.560403818306,
+          "estimatedMaterialFraction": 0.65,
+          "machineMinutes": 16,
+          "handlingMinutes": 3,
+          "minWallMM": 3
+        },
+        "mass_g": 5.54,
+        "basis": "Illustrative mass and time model, not sliced material/print time; no torque or layer-strength guarantee."
+      },
+      "height": {
+        "book_width_mm": 148,
+        "jaw_height_mm": 160,
+        "bench_z_mm": -20,
+        "base_z_mm": 0,
+        "trim_bottom_mm": 17,
+        "backing_bottom_mm": 32,
+        "press_bottom_mm": 12,
+        "press_pad_bottom_mm": 2,
+        "book_clearance_above_base_mm": 12,
+        "book_clearance_above_bench_mm": 32,
+        "required_clearance_mm": 10,
+        "adequate": true
+      },
+      "L": 360,
+      "W": 40,
+      "H": 160,
+      "plate": 8,
+      "rodX": 195,
+      "rodLength": 190,
+      "gMin": 20,
+      "gMax": 60,
+      "nom": 30,
+      "deflection_mm": 0.01607,
+      "total_cost": 373.06,
+      "costs": [
+        {
+          "name": "Two stock profiles",
+          "cost": 100.8,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Saw cuts",
+          "cost": 6,
+          "quantity": 2,
+          "op": "cut_profile"
+        },
+        {
+          "name": "Guide strips",
+          "cost": 18.72,
+          "quantity": 2,
+          "op": "stock"
+        },
+        {
+          "name": "Threaded rods",
+          "cost": 4.56,
           "quantity": 2,
           "op": "stock"
         },
@@ -3189,26 +4671,40 @@
       }
     },
     {
-      "id": "8080-ear_plate-stock",
-      "profile": "8080",
+      "id": "40160-ear_plate-stock",
+      "profile": "40160",
       "architecture": "ear_plate",
       "grip_route": "stock",
       "additive": null,
+      "height": {
+        "book_width_mm": 148,
+        "jaw_height_mm": 160,
+        "bench_z_mm": -20,
+        "base_z_mm": 0,
+        "trim_bottom_mm": 17,
+        "backing_bottom_mm": 32,
+        "press_bottom_mm": 12,
+        "press_pad_bottom_mm": 2,
+        "book_clearance_above_base_mm": 12,
+        "book_clearance_above_bench_mm": 32,
+        "required_clearance_mm": 10,
+        "adequate": true
+      },
       "L": 360,
-      "W": 80,
-      "H": 80,
+      "W": 40,
+      "H": 160,
       "plate": 8,
       "rodX": 195,
-      "rodLength": 270,
+      "rodLength": 190,
       "gMin": 20,
       "gMax": 60,
       "nom": 30,
-      "deflection_mm": 0.00501,
-      "total_cost": 368.9,
+      "deflection_mm": 0.01607,
+      "total_cost": 377.78,
       "costs": [
         {
           "name": "Two stock profiles",
-          "cost": 90,
+          "cost": 100.8,
           "quantity": 2,
           "op": "stock"
         },
@@ -3226,7 +4722,7 @@
         },
         {
           "name": "Threaded rods",
-          "cost": 6.48,
+          "cost": 4.56,
           "quantity": 2,
           "op": "stock"
         },
@@ -3443,7 +4939,7 @@
   "costs": [
     {
       "name": "Two stock profiles",
-      "cost": 51.84,
+      "cost": 100.8,
       "quantity": 2,
       "op": "stock"
     },
@@ -3613,6 +5109,60 @@
       }
     },
     {
+      "name": "Book width / usable jaw height",
+      "status": "pass",
+      "detail": {
+        "book_width_mm": 148,
+        "jaw_height_mm": 160,
+        "bench_z_mm": -20,
+        "base_z_mm": 0,
+        "trim_bottom_mm": 17,
+        "backing_bottom_mm": 32,
+        "press_bottom_mm": 12,
+        "press_pad_bottom_mm": 2,
+        "book_clearance_above_base_mm": 12,
+        "book_clearance_above_bench_mm": 32,
+        "required_clearance_mm": 10,
+        "adequate": true
+      }
+    },
+    {
+      "name": "Actual book height: trim",
+      "status": "pass",
+      "detail": {
+        "status": "pass",
+        "mode": "trim",
+        "book_bottom_mm": 17,
+        "expected_bottom_mm": 17,
+        "clearance_mm": 37,
+        "press_pad_bottom_mm": null
+      }
+    },
+    {
+      "name": "Actual book height: backing",
+      "status": "pass",
+      "detail": {
+        "status": "pass",
+        "mode": "backing",
+        "book_bottom_mm": 32,
+        "expected_bottom_mm": 32,
+        "clearance_mm": 52,
+        "press_pad_bottom_mm": null
+      }
+    },
+    {
+      "name": "Actual book height: press",
+      "status": "pass",
+      "detail": {
+        "status": "pass",
+        "mode": "press",
+        "book_bottom_mm": 12,
+        "expected_bottom_mm": 12,
+        "clearance_mm": 32,
+        "press_pad_bottom_mm": 2
+      }
+    },
+    {
       "name": "Backing shoulder tangent geometry",
       "status": "pass",
       "detail": {
@@ -3637,7 +5187,7 @@
       "name": "Approximate jaw deflection",
       "status": "estimate",
       "detail": {
-        "mm": 0.01905,
+        "mm": 0.00855,
         "limit_mm": 0.15,
         "method": "simply supported beam, illustrative catalog inertia, excludes joint compliance"
       }
@@ -3922,25 +5472,25 @@
       "mode": "trim",
       "step": "assembly.step",
       "scene": "scene.json",
-      "candidate": "4080-side_drilled-fdm",
+      "candidate": "40160-side_drilled-fdm",
       "parts": 22,
-      "triangles": 7380
+      "triangles": 8468
     },
     {
       "mode": "backing",
       "step": "backing/assembly.step",
       "scene": "backing/scene.json",
-      "candidate": "4080-side_drilled-fdm",
+      "candidate": "40160-side_drilled-fdm",
       "parts": 15,
-      "triangles": 4088
+      "triangles": 5176
     },
     {
       "mode": "press",
       "step": "press/assembly.step",
       "scene": "press/scene.json",
-      "candidate": "4080-side_drilled-fdm",
+      "candidate": "40160-side_drilled-fdm",
       "parts": 15,
-      "triangles": 4060
+      "triangles": 5148
     }
   ]
 }

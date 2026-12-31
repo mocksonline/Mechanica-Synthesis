@@ -2,6 +2,18 @@
 
 AI-oriented mechanical design synthesis: compile compact functional requirements into cost-aware, checkable mechanical assemblies. Software prototype, **not a fabrication release**.
 
+## v0.10: unified AI-facing command
+
+The command selects one of six implemented schemas using a fixed allowlist, passes arguments directly to the trusted Node entry point, and preserves output contracts and exit codes. There are no external AI calls.
+
+```sh
+npm run ai -- --list
+npm run ai -- examples/route-standard.json out-ai-route
+npm run ai -- examples/tolerance-unknown.json out-ai-unresolved  # expected exit 5
+```
+
+[中文 AI 入口及范围](AI-CLI-zh.md). The assembly 0.3 entry produces a plan; the separate v0.4 CAD entry (see below) remains available for explicitly defined geometric assets. 86 repository regression tests passed. A prototype compiler result is not fabrication certification.
+
 ## v0.9: tolerance-driven manufacturing route optimization
 
 Enumerate machining, pin and installation options with explicit price, feature-side permission and dimensional-error bounds. Call the v0.8 verifier on each candidate; only proved and policy-compliant options are eligible. No nominal datum or linkage geometry is changed. Select the least expensive eligible route and retain rejection evidence.

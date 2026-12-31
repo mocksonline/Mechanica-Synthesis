@@ -2,6 +2,19 @@
 
 AI-oriented mechanical design synthesis: compile compact functional requirements into cost-aware, checkable mechanical assemblies. Software prototype, **not a fabrication release**.
 
+## v0.11: independent Lean 4 certificate checker
+
+A separate Python/Lean checker reconstructs original v0.8/v0.9 inputs without trusting the JavaScript verifier's eligibility, candidate list or price. The Lean 4.12.0 kernel verifies rational-grid quantified fit and plate clearance, conservative conditional triangular closure inequalities, complete enumeration and the minimum cost within the proved eligible set. A cheaper unresolved route blocks a global optimality claim. This is intentionally a bounded checker, not formal verification of continuous CAD geometry or of the compiler as a whole.
+
+```sh
+# Requires Python 3.10+ and Lean 4.12.0 on PATH (or set LEAN to its absolute path).
+npm run formal -- examples/route-standard.json out-lean-route
+npm run formal -- --check examples/route-standard.json out-lean-route
+npm run test:formal
+```
+
+[中文形式化核验说明](formal/README-zh.md) · [实际验收记录](formal/RESULT-zh.md). The Lean integration suite checked 7 original inputs and tampered examples. Exit code 0 means the supplied assumptions and conservative certificate hold; 4 is excluded; 5 is unresolved; 2 means invalid input or proof-check failure. No installed Lean is needed for the pre-existing `npm test` or `npm run ai` workflows.
+
 ## v0.10: unified AI-facing command
 
 The command selects one of six implemented schemas using a fixed allowlist, passes arguments directly to the trusted Node entry point, and preserves output contracts and exit codes. There are no external AI calls.

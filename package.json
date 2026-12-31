@@ -1,6 +1,6 @@
 {
   "name": "mechanica-synthesis",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "private": true,
   "type": "module",
   "description": "Function-first mechanical assembly synthesis and manufacturing-cost aware compilation",
@@ -13,7 +13,9 @@
     "demo": "node src/cli.mjs compile examples/book_press/intent.json --out out",
     "viewer": "node src/build-viewer.mjs",
     "serve": "node src/serve.mjs out",
-    "simulate": "node src/simulate.mjs out examples/book_press/simulation-config.json"
+    "simulate": "node src/simulate.mjs out examples/book_press/simulation-config.json",
+    "formal": "python3 formal/certify.py",
+    "test:formal": "python3 tests/lean-certificates.py"
   },
   "engines": {
     "node": ">=22"

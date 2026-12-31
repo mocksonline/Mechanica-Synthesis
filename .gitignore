@@ -6,3 +6,8 @@ out-*/
 *.pem
 *.log
 .DS_Store
+
+__pycache__/
+*.pyc
+*.olean
+*.ilean

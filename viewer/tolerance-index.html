@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mechanica · 公差验算</title>
+<style>body{font:15px system-ui,sans-serif;background:#f4f6f7;color:#23323a;margin:0}main{max-width:760px;margin:48px auto;padding:0 20px}a{color:#006e68}h1{font-size:28px}article{background:white;border:1px solid #dfe5e7;padding:18px;border-radius:12px;margin:12px 0}article h2{font-size:18px;margin:0}p{line-height:1.55}.muted{color:#667780}small{color:#63717a}.bad{color:#a7372f}.ok{color:#006e68}.warn{color:#956300}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6f7;padding:12px;font:12px/1.5 system-ui}</style>
+<main><a href="../">← 总览</a><h1>全行程公差验算 · v0.8</h1><p class="muted">有界尺寸与安装角误差，通过向外取整的数学外包证明。名义通过不代表公差通过；不将有限采样当作证明。</p>
+<div id="cases"></div><small>仅覆盖理想闭环、局部孔销配合及板板轴向分离。未证明非配合杆、游隙轨迹、承载及生产安全。</small></main>
+<script>
+const data=[['pass','整周有界误差','已证明','ok','内、外裕量至少44.72、24.72 mm；剩余径向间隙0.375 mm，板间1.75 mm。'],['interior','名义通过但中途失配','存在反例','bad','180°时距离137.85 mm，大于允许137.80 mm；无法闭合。'],['fit','孔销与板层失配','存在反例','bad','孔销剩余间隙−0.025 mm、层间−0.05 mm。'],['unknown','保守区间不足','未决','warn','内侧保守裕量−0.317746 mm，尚无确认反例；不判通过。']];
+for(const [id,title,status,cls,body] of data){const e=document.createElement('article');e.innerHTML='<h2><span class="'+cls+'">'+status+'</span> · '+title+'</h2><p>'+body+'</p><a href="'+id+'/tolerances.json">机器可读验算</a> · <button>展开中文证据</button><pre hidden></pre>';e.querySelector('button').onclick=async()=>{const p=e.querySelector('pre');if(!p.hidden){p.hidden=true;return}const r=await fetch(id+'/review.txt');p.textContent=r.ok?await r.text():'读取失败';p.hidden=false};document.querySelector('#cases').append(e)}
+</script></html>

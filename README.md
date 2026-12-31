@@ -2,6 +2,18 @@
 
 AI-oriented mechanical design synthesis: compile compact functional requirements into cost-aware, checkable mechanical assemblies. Software prototype, **not a fabrication release**.
 
+## v0.8: bounded tolerance verification
+
+Independently verify planar four-bar closure over the entire input range and declared independent dimensional/installation errors, with outward-rounded integer bounds. Also check local pin-hole radial fit and axial plate separation. The three-state result distinguishes proof, confirmed counterexample, and unresolved; a nominal pass is not approval.
+
+```sh
+node src/planar-tolerance-cli.mjs examples/tolerance-pass.json out-tolerance
+node src/planar-tolerance-cli.mjs examples/tolerance-interior.json out-fail  # expected exit 4
+node src/planar-tolerance-cli.mjs examples/tolerance-unknown.json out-unresolved  # expected exit 5
+```
+
+[中文公差数学说明](TOLERANCE-zh.md). 79 regression tests and four actual CLI examples passed their expected outcome. This verifies stated idealized obligations only, not the motion of joints with play, non-mating pin collisions, load, or fabrication.
+
 ## v0.7: planar closed-loop kinematics
 
 The independent four-revolute-joint solver computes continuous positive or negative assembly branches and checks full-range closure using extrema of the diagonal length. It diagnoses missing, redundant and conflicting constraints and singular or unreachable configurations. Real CAD is generated at the nominal pose and checked at discrete poses; the lightweight viewer recomputes the linkage for arbitrary driver angles.

@@ -1,0 +1,83 @@
+{
+  "schema": "mechanica.planar-tolerance/0.8",
+  "linkage": {
+    "schema": "mechanica.planar4r/0.7",
+    "title": "孔轴偏心与板层失配",
+    "units": "mm",
+    "joints": [
+      {
+        "id": "A",
+        "kind": "R",
+        "fixed": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "B",
+        "kind": "R"
+      },
+      {
+        "id": "C",
+        "kind": "R"
+      },
+      {
+        "id": "D",
+        "kind": "R",
+        "fixed": [
+          110,
+          0
+        ]
+      }
+    ],
+    "lengths": [
+      {
+        "between": "AB",
+        "mm": 28
+      },
+      {
+        "between": "BC",
+        "mm": 100
+      },
+      {
+        "between": "CD",
+        "mm": 63
+      },
+      {
+        "between": "AD",
+        "mm": 110
+      }
+    ],
+    "drivers": [
+      {
+        "link": "AB",
+        "rangeDeg": [
+          0,
+          360
+        ],
+        "valueDeg": 60
+      }
+    ],
+    "branch": "positive",
+    "samples": 13
+  },
+  "errors": {
+    "AB": 0.05,
+    "BC": 0.08,
+    "CD": 0.05,
+    "AD": 0.1,
+    "mountDeg": 0.2,
+    "zeroDeg": 0.15
+  },
+  "fit": {
+    "holeDiameter": 0.05,
+    "pinDiameter": 0.04,
+    "axisOffset": 0.48,
+    "requiredRadial": 0.15
+  },
+  "layers": {
+    "centerZ": 1,
+    "thickness": 0.05,
+    "requiredGap": 0.5
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "schema": "mechanica.tolerance-routes/0.9",
+  "linkage": {
+    "schema": "mechanica.planar4r/0.7",
+    "title": "提高径向余量",
+    "units": "mm",
+    "joints": [
+      {
+        "id": "A",
+        "kind": "R",
+        "fixed": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "B",
+        "kind": "R"
+      },
+      {
+        "id": "C",
+        "kind": "R"
+      },
+      {
+        "id": "D",
+        "kind": "R",
+        "fixed": [
+          110,
+          0
+        ]
+      }
+    ],
+    "lengths": [
+      {
+        "between": "AB",
+        "mm": 28
+      },
+      {
+        "between": "BC",
+        "mm": 75.1
+      },
+      {
+        "between": "CD",
+        "mm": 63
+      },
+      {
+        "between": "AD",
+        "mm": 110
+      }
+    ],
+    "drivers": [
+      {
+        "link": "AB",
+        "rangeDeg": [
+          30,
+          330
+        ],
+        "valueDeg": 60
+      }
+    ],
+    "branch": "positive",
+    "samples": 2
+  },
+  "requirements": {
+    "requiredRadial": 0.38,
+    "requiredGap": 0.5
+  },
+  "policy": {
+    "budgetFen": 15500,
+    "allow": [
+      "drill",
+      "ream",
+      "stock",
+      "fixture"
+    ],
+    "allowedFaces": [
+      "+Z"
+    ],
+    "maxFaces": 1
+  },
+  "options": {
+    "machining": [
+      {
+        "id": "basic",
+        "process": "drill",
+        "priceFen": 3500,
+        "faces": [
+          "+Z"
+        ],
+        "errors": {
+          "AB": 0.05,
+          "BC": 0.25,
+          "CD": 0.05,
+          "holeDiameter": 0.12,
+          "thickness": 0.15
+        }
+      },
+      {
+        "id": "precise",
+        "process": "ream",
+        "priceFen": 7800,
+        "faces": [
+          "+Z"
+        ],
+        "errors": {
+          "AB": 0.01,
+          "BC": 0.02,
+          "CD": 0.01,
+          "holeDiameter": 0.04,
+          "thickness": 0.05
+        }
+      },
+      {
+        "id": "flip",
+        "process": "ream",
+        "priceFen": 6200,
+        "faces": [
+          "+Z",
+          "-Z"
+        ],
+        "errors": {
+          "AB": 0.01,
+          "BC": 0.02,
+          "CD": 0.01,
+          "holeDiameter": 0.04,
+          "thickness": 0.05
+        }
+      }
+    ],
+    "pins": [
+      {
+        "id": "normal",
+        "process": "stock",
+        "priceFen": 800,
+        "faces": [],
+        "errors": {
+          "pinDiameter": 0.12
+        }
+      },
+      {
+        "id": "sorted",
+        "process": "stock",
+        "priceFen": 1750,
+        "faces": [],
+        "errors": {
+          "pinDiameter": 0.01
+        }
+      }
+    ],
+    "installation": [
+      {
+        "id": "manual",
+        "process": "manual",
+        "priceFen": 1500,
+        "faces": [],
+        "errors": {
+          "AD": 0.1,
+          "mountDeg": 0.2,
+          "zeroDeg": 0.15,
+          "axisOffset": 0.18,
+          "centerZ": 0.1
+        }
+      },
+      {
+        "id": "jig",
+        "process": "fixture",
+        "priceFen": 3400,
+        "faces": [],
+        "errors": {
+          "AD": 0.02,
+          "mountDeg": 0.1,
+          "zeroDeg": 0.1,
+          "axisOffset": 0.07,
+          "centerZ": 0.05
+        }
+      }
+    ]
+  }
+}

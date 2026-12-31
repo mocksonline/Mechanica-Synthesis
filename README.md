@@ -2,6 +2,18 @@
 
 AI-oriented mechanical design synthesis: compile compact functional requirements into cost-aware, checkable mechanical assemblies. Software prototype, **not a fabrication release**.
 
+## v0.9: tolerance-driven manufacturing route optimization
+
+Enumerate machining, pin and installation options with explicit price, feature-side permission and dimensional-error bounds. Call the v0.8 verifier on each candidate; only proved and policy-compliant options are eligible. No nominal datum or linkage geometry is changed. Select the least expensive eligible route and retain rejection evidence.
+
+```sh
+node src/tolerance-routes.mjs examples/route-standard.json out-route
+node src/tolerance-routes.mjs examples/route-tight.json out-tight
+node src/tolerance-routes.mjs examples/route-infeasible.json out-route-fail  # expected exit 4
+```
+
+[中文公差制造路线说明](ROUTES-zh.md). 83 regression tests and three CLI examples were independently replayed. The output is a decision report, not a machining package; costs and capabilities are illustrative.
+
 ## v0.8: bounded tolerance verification
 
 Independently verify planar four-bar closure over the entire input range and declared independent dimensional/installation errors, with outward-rounded integer bounds. Also check local pin-hole radial fit and axial plate separation. The three-state result distinguishes proof, confirmed counterexample, and unresolved; a nominal pass is not approval.

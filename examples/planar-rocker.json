@@ -1,0 +1,6 @@
+{
+  "schema":"mechanica.planar4r/0.7","title":"曲柄摇杆 · 整周驱动","units":"mm",
+  "joints":[{"id":"A","kind":"R","fixed":[0,0]},{"id":"B","kind":"R"},{"id":"C","kind":"R"},{"id":"D","kind":"R","fixed":[110,0]}],
+  "lengths":[{"between":"AB","mm":28},{"between":"BC","mm":100},{"between":"CD","mm":63},{"between":"AD","mm":110}],
+  "drivers":[{"link":"AB","rangeDeg":[0,360],"valueDeg":60}],"branch":"positive","samples":13
+}

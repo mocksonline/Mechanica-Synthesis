@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mechanica · 闭环运动</title>
+<style>body{font:15px system-ui,sans-serif;background:#f4f6f7;color:#23323a;margin:0}main{max-width:760px;margin:48px auto;padding:0 20px}a{color:#006e68}h1{font-size:28px}article{background:white;border:1px solid #dfe5e7;padding:18px;border-radius:12px;margin:12px 0;display:grid;grid-template-columns:1fr auto;gap:8px}article h2{font-size:18px;margin:0}p{line-height:1.55}.muted{color:#667780}small{color:#63717a}.bad{color:#a7372f} @media(max-width:500px){article{grid-template-columns:1fr}}</style>
+<main><a href="../">← 总览</a><h1>平面闭环运动 · v0.7</h1><p class="muted">从关节、杆长、主动角和装配分支求解。任意角度实时闭合，不用离散网格插值。全行程可达性解析检查与实体抽检分开报告。</p>
+<article><div><h2>曲柄摇杆 · 正分支</h2><p>13个实体姿态；全区间闭环可达。</p><a href="rocker/report.json">闭环证明和实体报告</a></div><a href="rocker/">实时运动 ↗</a></article>
+<article><div><h2>曲柄摇杆 · 负分支</h2><p>7个实体姿态；显式装配分支。</p><a href="negative/report.json">闭环报告</a></div><a href="negative/">实时运动 ↗</a></article>
+<article><div><h2>平行四边形平台</h2><p>9个实体姿态；同一个求解器。</p><a href="platform/report.json">闭环报告</a></div><a href="platform/">实时运动 ↗</a></article>
+<article><div><h2 class="bad">中途无法闭合</h2><p>两端可达；180° 时中心距138mm，超过上限133mm。</p><a href="unreachable/report.json">拒绝证据</a></div><span class="bad">不生成STEP</span></article>
+<small>全程运动学可达不等于连续实体无干涉；未验证承载、销轴保持或生产工艺。</small></main></html>

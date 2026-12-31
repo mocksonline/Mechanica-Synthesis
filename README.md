@@ -2,6 +2,18 @@
 
 AI-oriented mechanical design synthesis: compile compact functional requirements into cost-aware, checkable mechanical assemblies. Software prototype, **not a fabrication release**.
 
+## v0.7: planar closed-loop kinematics
+
+The independent four-revolute-joint solver computes continuous positive or negative assembly branches and checks full-range closure using extrema of the diagonal length. It diagnoses missing, redundant and conflicting constraints and singular or unreachable configurations. Real CAD is generated at the nominal pose and checked at discrete poses; the lightweight viewer recomputes the linkage for arbitrary driver angles.
+
+```sh
+node src/planar-cli.mjs examples/planar-rocker.json out-rocker
+node src/serve.mjs out-rocker
+node src/planar-cli.mjs examples/planar-unreachable.json out-unreachable  # expected exit 4
+```
+
+[中文平面闭环说明](PLANAR-zh.md). 70 regression tests, three browser examples and an unreachable between-endpoints counterexample passed. Continuous geometric collision clearance, load, and manufacturing tolerance are not established by this prototype.
+
 ## v0.6: composable functional modules
 
 A typed module graph connects a datum, motion guide, mount, optional structural extension and work surface. It enumerates compatible implementations, validates the requested output promises, and forwards only eligible assemblies to the existing CAD compiler. The original v0.5 positioning stop and an independent vertical positioning surface reuse the same modules.

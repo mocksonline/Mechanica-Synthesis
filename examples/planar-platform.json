@@ -1,0 +1,6 @@
+{
+  "schema":"mechanica.planar4r/0.7","title":"平行四边形 · 等姿态工作台","units":"mm",
+  "joints":[{"id":"A","kind":"R","fixed":[10,20]},{"id":"B","kind":"R"},{"id":"C","kind":"R"},{"id":"D","kind":"R","fixed":[120,20]}],
+  "lengths":[{"between":"AB","mm":55},{"between":"BC","mm":110},{"between":"CD","mm":55}],
+  "drivers":[{"link":"AB","rangeDeg":[25,145],"valueDeg":85}],"branch":"positive","samples":9
+}
